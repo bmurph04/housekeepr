@@ -4,7 +4,7 @@ from kivy.graphics.instructions import InstructionGroup
 from kivy.graphics import Color
 from kivy.core.window import Window
 
-from config import freeze_length
+from config import freeze_length, hit_window
 
 class GemDisplay(InstructionGroup):
     def __init__(self, key_times, track, ps=None):
@@ -76,6 +76,17 @@ class GemDisplay(InstructionGroup):
             self.first_hit = True
             return self.first_hit
         return False
+
+    
+    # TODO: move these into gem class in song_data
+    
+    def get_hit_window(self):
+        return (self.hit_time - hit_window / 2, self.hit_time + hit_window / 2)
+    
+    def get_lane(self):
+        # TODO: return lane index
+        return 0
+
     
     def on_pass(self):
         self.color.hsv = (0, 0, 0.5)

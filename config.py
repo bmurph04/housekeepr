@@ -1,6 +1,7 @@
 # configuration parameters:
-nowbar_h = 0.2        # height of nowbar from the bottom of screen (as proportion of window height)
-nowbar_w_margin = 0.1 # margin on either side of the nowbar (as proportion of window width)
-time_span = 2.0       # time (in seconds) that spans the full vertical height of the Window
-beat_marker_len = 0.4 # horizontal length of beat marker (as a proportion of window width)
+nowbar_h = 0.2         # height of nowbar from the bottom of screen (as proportion of window height)
+nowbar_w_margin = 0.1  # margin on either side of the nowbar (as proportion of window width)
+time_span = 2.0        # time (in seconds) that spans the full vertical height of the Window
+hit_window = 0.01      # time (in seconds) of leeway between when a note is scheduled to hit and when the user is allowed to hit it
+beat_marker_len = 0.4  # horizontal length of beat marker (as a proportion of window width)
 freeze_length = 0.05   # length of time (in seconds) that the gem freezes for at the priming times

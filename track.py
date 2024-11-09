@@ -1,3 +1,8 @@
+
+import sys, os
+sys.path.insert(0, os.path.abspath('..'))
+sys.path.insert(0, os.path.abspath('../housekeepr'))
+
 from imslib.gfxutil import topleft_label, resize_topleft_label, CLabelRect, CEllipse, CRectangle
 from imslib.kivyparticle import ParticleSystem
 
@@ -31,7 +36,7 @@ class Track(InstructionGroup):
         # Highlight the track boundaries
         self.border_color = Color(hsv=(0, 0, 1))
         self.add(self.border_color)
-        self.border = Rectangle(pos=pos, size=size)
+        self.border = Rectangle(pos=pos, size=size, source='../data/bg_1.png')
         self.add(self.border)
          
         # Nowbar buttons
