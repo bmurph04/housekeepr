@@ -32,13 +32,13 @@ class GemDisplay(InstructionGroup):
 
         # color is correlated to lane
         self.color = Color(hsv=(0.5, 1, 1))
-        self.ellipse = CEllipse(size=(50, 50))
+        self.ellipse = CEllipse(csize=(50, 50))
         
         self.first_hit = False
         self.add(self.color)
         self.add(self.ellipse)
 
-    def time_to_animation(self, time): # TODO
+    def time_to_animation(self, time):
         if time < self.appear_time:
             return
  
@@ -46,11 +46,13 @@ class GemDisplay(InstructionGroup):
                             [(bubble_time, bubble_time + freeze_length) for bubble_time in self.bubble_times]
         for anim_time_start, anim_time_end in anim_time_windows:
             if anim_time_start < time < anim_time_end:
-                self.color.hsv = (0.7, 1, 1) # right now, this just changes the color of the gem on the beat
+                # TODO
+                self.color.hsv = (0.7, 1, 1)
+                self.ellipse.csize = (60, 60)
                 return
 
+        self.ellipse.size = (50, 50)
         self.color.hsv = (0.5, 1, 1)
-        return
 
     def time_to_xpos(self, time):
         if time < self.appear_time:
@@ -94,6 +96,6 @@ class GemDisplay(InstructionGroup):
         if not self.first_hit:
             self.ellipse.cpos = (x, y)
 
-        if y > Window.height or y < 0:
+        if x > Window.width or x < 0:
             return False
         return True

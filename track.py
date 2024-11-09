@@ -39,12 +39,12 @@ class Track(InstructionGroup):
         self.add(self.nowbar)
 
         # Gems
-        self.gem = GemDisplay(key_times=[1, 1.5, 2, 2.5, 3], track=self)
-        self.dummy_gem = GemDisplay(key_times=[4, 5, 6], track=self)
-        self.gems = [self.gem, self.dummy_gem]
-        for gem in self.gems:
+        self.gems = []
+        for i in range(20):
+            appear_time = 2*i + 0.5
+            gem = GemDisplay(key_times=[appear_time, appear_time+0.5, appear_time+1, appear_time+1.5], track=self)
+            self.gems.append(gem)
             self.add(gem)
-
     
     def on_button_down(self, button):
         self.nowbar.on_button_down()
