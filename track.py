@@ -2,17 +2,12 @@ from imslib.gfxutil import topleft_label, resize_topleft_label, CLabelRect, CEll
 from imslib.kivyparticle import ParticleSystem
 
 from kivy.graphics.instructions import InstructionGroup
-from kivy.graphics import Color, Ellipse, Line, Rectangle
-from kivy.core.window import Window
-from kivy.uix.label import Label
+from kivy.graphics import Color, Rectangle
 
-from beat_display import BeatDisplay
-from gem_display import GemDisplay
-
-from config import time_span, nowbar_h, nowbar_w_margin, beat_marker_len
+from song_data import SongData
 
 class Track(InstructionGroup):
-    def __init__(self, pos, size, buttons):
+    def __init__(self, pos, size, buttons, annotations_path):
         """
         pos: tuple (x, y) of the lower left corner of the track
         size: tuple (width, height) of the track
@@ -44,9 +39,8 @@ class Track(InstructionGroup):
 
         # Gems
         self.gems = []
-        for i in range(20):
-            appear_time = 2*i
-            gem = GemDisplay(key_times=[appear_time, appear_time+0.5, appear_time+1, appear_time+1.5], track=self)
+        self.song_data = SongData(annotations_path, self)
+        for gem in self.song_data.gems:
             self.gems.append(gem)
             self.add(gem)
     

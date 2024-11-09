@@ -7,20 +7,21 @@ from kivy.core.window import Window
 from config import freeze_length, hit_window
 
 class GemDisplay(InstructionGroup):
-    def __init__(self, key_times, track, ps=None):
+    def __init__(self, g_idx, g_lane, key_times, track, ps=None):
         """
         key_times: a list of timestamps (in seconds) that the gem will hit the track
                    the first timestamp is the time the gem appears on the right side of the screen
                    the last timestamp is the time the gem overlaps the nowbar
                    the rest of the timestamps are the times the gem gets some propagating animation (usually corresponding to the kick drum)
 
-        track: the track this gem is on
-
         The gem moves from the right side of the screen to the nowbar on the left side in multiple phases (hitting beats along the way)
         """
         super(GemDisplay, self).__init__()
 
         assert len(key_times) >= 2
+        self.g_idx = g_idx
+        self.g_lane = g_lane
+
         self.appear_time = key_times[0]
         self.hit_time = key_times[-1]
         self.bubble_times = key_times[1:-1] # the timestamps (in seconds) of the gem hitting the track
@@ -56,7 +57,7 @@ class GemDisplay(InstructionGroup):
 
     def time_to_xpos(self, time):
         if time < self.appear_time:
-            return -1000 # TODO: appear off screen
+            return -1000 # appears off screen
 
         if time < self.bubble_times[-1]:
             xpos = self.x_pos_init
@@ -68,35 +69,25 @@ class GemDisplay(InstructionGroup):
         return xpos
  
     def on_hit(self):
-        if not self.first_hit:
-            self.remove(self.ellipse)
-            self.ps.emitter_x = self.ellipse.cpos[0]
-            self.ps.emitter_y = self.ellipse.cpos[1]
-            self.ps.start(duration=0.05)
-            self.first_hit = True
-            return self.first_hit
-        return False
-
+        self.remove(self.ellipse)
+        self.ps.emitter_x = self.ellipse.cpos[0]
+        self.ps.emitter_y = self.ellipse.cpos[1]
+        self.ps.start(duration=0.05)
     
-    # TODO: move these into gem class in song_data
+    def on_pass(self):
+        self.color.hsv = (0, 0, 0.5)
+    
+    def on_resize(self, win_size):
+        x = self.time_to_xpos(self.hit_time)
+        y = Window.height/2
+        self.ellipse.cpos = (x, y)
     
     def get_hit_window(self):
         return (self.hit_time - hit_window / 2, self.hit_time + hit_window / 2)
     
     def get_lane(self):
-        # TODO: return lane index
-        return 0
+        return self.g_lane
 
-    
-    def on_pass(self):
-        self.color.hsv = (0, 0, 0.5)
-        self.hittable = False
-    
-    # def on_resize(self, win_size):
-    #     x = self.time_to_xpos(self.hit_time)
-    #     y = Window.height/2
-    #     self.ellipse.cpos = (x, y)
-    
     def on_update(self, now_time):
         # update animations
         self.time_to_animation(now_time)
@@ -104,8 +95,7 @@ class GemDisplay(InstructionGroup):
         # update position
         x = self.time_to_xpos(now_time)
         y = self.track.pos[1] + self.track.size[1]/2
-        if not self.first_hit:
-            self.ellipse.cpos = (x, y)
+        self.ellipse.cpos = (x, y)
 
         if x > Window.width or x < 0:
             return False

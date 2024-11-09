@@ -1,5 +1,3 @@
-from config import hit_window, time_span
-
 # Handles game logic and keeps track of score.
 # Controls the GameDisplay and AudioCtrl based on what happens
 class Player(object):
