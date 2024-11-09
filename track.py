@@ -12,63 +12,6 @@ from button_display import ButtonDisplay
 
 from config import time_span, nowbar_h, nowbar_w_margin, beat_marker_len
 
-class GameDisplay(InstructionGroup):
-    def __init__(self, song_data, ps):
-        super(GameDisplay, self).__init__()
-        self.beat_data = song_data.get_beats()
-        self.gem_data = song_data.get_gems()
-        self.ps = ps
-
-        self.beats = [BeatDisplay(*b) for b in self.beat_data]
-        for b in self.beats:
-            self.add(b)
- 
-        self.gems = [GemDisplay(*g, self.ps) for g in self.gem_data]
-        for g in self.gems:
-            self.add(g)
-
-        self.buttons_map = {}
-        self.buttons = [] # list of buttons
-        for i in range(1):
-            b = ButtonDisplay((300, 300)) # hard corded pos for now
-            self.buttons_map[i] = b
-            self.buttons.append(b)
-
-        for b in self.buttons:
-            self.add(b)
-
-        # TODO write code to draw the nowbar here (make it a white line)
-        self.color = Color(hsv=(0, 0, 1)) # color of this beat line
-        self.add(self.color)
-
-        line_y = nowbar_h * Window.height
-        line_left_x = nowbar_w_margin * Window.width
-        line_right_x = (1 - nowbar_w_margin) * Window.width
-        self.nowbar = Line(points=[line_left_x, line_y, line_right_x, line_y], width=3)
-        self.add(self.nowbar)
-
-    def get_num_object(self):
-        return len(self.children)
-
-    def on_update(self, now_time):
-        for b in self.beats:
-            vis = b.on_update(now_time)
-            # TODO write optimization code here
-            if vis and b not in self.children:
-                self.add(b)
-            elif not vis and b in self.children:
-                self.remove(b)
-
-        for g in self.gems:
-            vis = g.on_update(now_time)
-            if vis and g not in self.children:
-                self.add(g)
-            elif not vis and g in self.children:
-                self.remove(g)
-            
-        for b in self.buttons:
-            b.on_update()
-
 class Track(InstructionGroup):
     def __init__(self, pos, size):
         """
@@ -81,6 +24,10 @@ class Track(InstructionGroup):
         self.pos = pos
         self.size = size
 
+        self.x_left = pos[0]
+        self.x_length = size[0]
+        self.x_right = self.x_left + self.x_length
+
         # Highlight the track boundaries
         self.border_color = Color(hsv=(0, 0, 1))
         self.add(self.border_color)
@@ -92,8 +39,12 @@ class Track(InstructionGroup):
         self.add(self.nowbar)
 
         # Gems
-        self.gem = GemDisplay(time=0.5, track=self)
-        self.add(self.gem)
+        self.gems = []
+        for i in range(20):
+            appear_time = 2*i
+            gem = GemDisplay(key_times=[appear_time, appear_time+0.5, appear_time+1, appear_time+1.5], track=self)
+            self.gems.append(gem)
+            self.add(gem)
     
     def on_button_down(self, button):
         self.nowbar.on_button_down()
@@ -106,4 +57,5 @@ class Track(InstructionGroup):
 
     def on_update(self, now_time):
         self.nowbar.on_update()
-        self.gem.on_update(now_time)
+        for gem in self.gems:
+            gem.on_update(now_time)
