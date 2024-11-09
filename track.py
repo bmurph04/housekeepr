@@ -41,7 +41,7 @@ class Track(InstructionGroup):
         # Gems
         self.gems = []
         for i in range(20):
-            appear_time = 2*i + 0.5
+            appear_time = 2*i
             gem = GemDisplay(key_times=[appear_time, appear_time+0.5, appear_time+1, appear_time+1.5], track=self)
             self.gems.append(gem)
             self.add(gem)
