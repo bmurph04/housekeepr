@@ -20,6 +20,8 @@ from track import Track
 # Audio controller
 # Screens: Main menu, game screen, end screen
 
+from button_display import ButtonDisplay
+
 class GameScreen(Screen):
     def __init__(self, **kwargs):
         super(GameScreen, self).__init__(always_update=False, **kwargs)
@@ -29,9 +31,12 @@ class GameScreen(Screen):
         track_height = 400
 
         # visual track 
-        self.track = Track((track_xpos, track_ypos), (track_width, track_height))
+        button1 = ButtonDisplay(pos=(0, 0), key='up')
+        button2 = ButtonDisplay(pos=(0, 0), key='down')
+        button3 = ButtonDisplay(pos=(0, 0), key='left')
+        self.track = Track((track_xpos, track_ypos), (track_width, track_height), [button1, button2, button3])
         self.canvas.add(self.track)
-    
+
     def on_key_down(self, keycode, modifiers):
         if keycode[1] == 'p':
             self.globals.audio_controller.toggle()
