@@ -1,6 +1,3 @@
-from imslib.gfxutil import topleft_label, resize_topleft_label, CLabelRect, CEllipse, CRectangle
-from imslib.kivyparticle import ParticleSystem
-
 from kivy.graphics.instructions import InstructionGroup
 from kivy.graphics import Color, Rectangle
 

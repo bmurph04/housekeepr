@@ -1,10 +1,9 @@
 from imslib.gfxutil import CEllipse, CRectangle
 
 from kivy.graphics.instructions import InstructionGroup
-from kivy.graphics import Color
 from kivy.core.window import Window
 
-from config import freeze_length, hit_window, time_span
+from config import freeze_length, hit_window, time_span, lane_to_source
 
 class GemDisplay(InstructionGroup):
     def __init__(self, g_idx, g_lane, key_times, track, ps=None):
@@ -26,18 +25,14 @@ class GemDisplay(InstructionGroup):
         self.hit_time = key_times[-1]
         self.bubble_times = key_times[:-1] # the timestamps (in seconds) of the gem hitting the track
 
-        print(f'Gem {g_idx} lane {g_lane} appear time {self.appear_time} hit time {self.hit_time} bubble times {self.bubble_times}')
         self.track = track
         self.ps = ps
 
         self.x_pos_init = self.track.x_right
 
-        # color is correlated to lane
-        self.color = Color(hsv=(0.5, 1, 1))
-        self.ellipse = CRectangle(csize=(50, 50), source='data/images/LightOrb-Blue.png')
+        self.ellipse = CRectangle(csize=(50, 50), source=lane_to_source[self.g_lane])
         
         self.first_hit = False
-        self.add(self.color)
         self.add(self.ellipse)
 
     def time_to_animation(self, time):
@@ -49,12 +44,10 @@ class GemDisplay(InstructionGroup):
         for anim_time_start, anim_time_end in anim_time_windows:
             if anim_time_start < time < anim_time_end:
                 # TODO
-                self.color.hsv = (0.7, 1, 1)
-                self.ellipse.csize = (60, 60)
+                self.ellipse.csize = (70, 70)
                 return
 
         self.ellipse.size = (50, 50)
-        self.color.hsv = (0.5, 1, 1)
 
     def time_to_xpos(self, time):
         if time < self.appear_time:
@@ -75,7 +68,7 @@ class GemDisplay(InstructionGroup):
         self.ps.start(duration=0.05)
     
     def on_pass(self):
-        self.color.hsv = (0, 0, 0.5)
+        pass # TODO
     
     def on_resize(self, win_size):
         x = self.time_to_xpos(self.hit_time)

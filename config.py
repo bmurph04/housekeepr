@@ -5,3 +5,9 @@ time_span = 0.1        # time (in seconds) that the gem takes to travel from the
 hit_window = 0.01      # time (in seconds) of leeway between when a note is scheduled to hit and when the user is allowed to hit it
 beat_marker_len = 0.4  # horizontal length of beat marker (as a proportion of window width)
 freeze_length = 0.05   # length of time (in seconds) that the gem freezes for at the priming times
+
+lane_to_source = {
+    0: 'data/images/LightOrb-Blue.png',
+    1: 'data/images/LightOrb-Green.png',
+    2: 'data/images/LightOrb-Red.png',
+}
