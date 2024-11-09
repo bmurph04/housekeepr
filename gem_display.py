@@ -1,4 +1,4 @@
-from imslib.gfxutil import CEllipse
+from imslib.gfxutil import CEllipse, CRectangle
 
 from kivy.graphics.instructions import InstructionGroup
 from kivy.graphics import Color
@@ -33,7 +33,7 @@ class GemDisplay(InstructionGroup):
 
         # color is correlated to lane
         self.color = Color(hsv=(0.5, 1, 1))
-        self.ellipse = CEllipse(csize=(50, 50))
+        self.ellipse = CRectangle(csize=(50, 50), source='data/images/LightOrb-Blue.png')
         
         self.first_hit = False
         self.add(self.color)
