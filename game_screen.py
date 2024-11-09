@@ -29,6 +29,9 @@ class GameScreen(Screen):
         track_xpos, track_ypos = 100, Window.height/2 - 50
         track_width = Window.width - 100
         track_height = 400
+        
+        # Hard code screen background
+        self.canvas.add(Rectangle(source='data/images/bg_1-large.png', pos=(0,0), size=(Window.width, Window.height)))
 
         # visual track 
         button1 = ButtonDisplay(pos=(0, 0), key='up')
