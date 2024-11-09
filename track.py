@@ -8,7 +8,6 @@ from kivy.uix.label import Label
 
 from beat_display import BeatDisplay
 from gem_display import GemDisplay
-from button_display import ButtonDisplay
 
 from config import time_span, nowbar_h, nowbar_w_margin, beat_marker_len
 
@@ -70,10 +69,11 @@ class GameDisplay(InstructionGroup):
             b.on_update()
 
 class Track(InstructionGroup):
-    def __init__(self, pos, size):
+    def __init__(self, pos, size, buttons):
         """
         pos: tuple (x, y) of the lower left corner of the track
         size: tuple (width, height) of the track
+        buttons: list of nowbar buttons. Must be InstructionGroup and implement set_pos(), on_button_down(), on_button_up(), on_update()
         """
         super(Track, self).__init__()
         
@@ -87,23 +87,30 @@ class Track(InstructionGroup):
         self.border = Rectangle(pos=pos, size=size)
         self.add(self.border)
          
-        # Nowbar element
-        self.nowbar = ButtonDisplay(pos=(pos[0], pos[1] + 0.5*size[1])) # nowbar is single button for now (single track) but could be a line for multi-track
-        self.add(self.nowbar)
+        # Nowbar buttons
+        self.buttons = buttons
+        for i, b in enumerate(self.buttons):
+            x = pos[0]
+            y = (pos[1] + 0.5 * size[1]) + 100 * (i - len(self.buttons) // 2)
+            b.set_pos((x, y))
+            self.add(b)
 
         # Gems
         self.gem = GemDisplay(time=0.5, track=self)
         self.add(self.gem)
     
     def on_button_down(self, button):
-        self.nowbar.on_button_down()
+        for b in self.buttons:
+            b.on_button_down(button)
 
     def on_button_up(self, button):
-        self.nowbar.on_button_up()
+        for b in self.buttons:
+            b.on_button_up(button)
 
     def on_resize(self, win_size):
         pass
 
     def on_update(self, now_time):
-        self.nowbar.on_update()
+        for b in self.buttons:
+            b.on_update()
         self.gem.on_update(now_time)
