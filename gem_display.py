@@ -11,8 +11,8 @@ class GemDisplay(InstructionGroup):
         """
         key_times: a list of timestamps (in seconds) that the gem will hit the track
                    the first timestamp is the time the gem appears on the right side of the screen
+                   the next timestamps are the times the gem gets some propagating animation (usually corresponding to the kick drum)
                    the last timestamp is the time the gem overlaps the nowbar
-                   the rest of the timestamps are the times the gem gets some propagating animation (usually corresponding to the kick drum)
 
         The gem moves from the right side of the screen to the nowbar on the left side in multiple phases (hitting beats along the way)
         """
