@@ -4,7 +4,7 @@ from kivy.graphics.instructions import InstructionGroup
 from kivy.graphics import Color
 from kivy.core.window import Window
 
-from config import freeze_length, hit_window
+from config import freeze_length, hit_window, time_span
 
 class GemDisplay(InstructionGroup):
     def __init__(self, g_idx, g_lane, key_times, track, ps=None):
@@ -24,8 +24,9 @@ class GemDisplay(InstructionGroup):
 
         self.appear_time = key_times[0]
         self.hit_time = key_times[-1]
-        self.bubble_times = key_times[1:-1] # the timestamps (in seconds) of the gem hitting the track
+        self.bubble_times = key_times[:-1] # the timestamps (in seconds) of the gem hitting the track
 
+        print(f'Gem {g_idx} lane {g_lane} appear time {self.appear_time} hit time {self.hit_time} bubble times {self.bubble_times}')
         self.track = track
         self.ps = ps
 
@@ -59,13 +60,12 @@ class GemDisplay(InstructionGroup):
         if time < self.appear_time:
             return -1000 # appears off screen
 
-        if time < self.bubble_times[-1]:
+        if time < self.hit_time - time_span:
             xpos = self.x_pos_init
             return xpos
 
         distance_to_cover = self.x_pos_init - self.track.x_left
-        time_span = self.hit_time - self.bubble_times[-1]
-        xpos = self.x_pos_init - distance_to_cover * (time - self.bubble_times[-1]) / time_span
+        xpos = self.x_pos_init - distance_to_cover * (time - self.hit_time) / time_span
         return xpos
  
     def on_hit(self):
