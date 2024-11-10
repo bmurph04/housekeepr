@@ -33,6 +33,7 @@ class SunRoom(Scene):
     def __init__(self, scene_pos, scene_size):
         super(SunRoom, self).__init__(scene_pos, scene_size)
         
+        scene_xpos, scene_ypos = scene_pos
         scene_width, scene_height = scene_size
         
         # SunRoom background
@@ -41,7 +42,7 @@ class SunRoom(Scene):
         # Hard code track position and buttons
         
         # track_xpos, track_ypos = 100, Window.height/2 - 50 without hard-coded values
-        track_xpos, track_ypos =  int(scene_width / 12), int(scene_height/2) - int(scene_height / 18)
+        track_xpos, track_ypos = scene_xpos + int(scene_width / 12), scene_ypos + int(scene_height/2) - int(scene_height / 18)
         # track_width = Window.width - 100 without hard-coded values
         track_width = scene_width - int(scene_width / 12)
         # track_height = 400 without hard-coded value
