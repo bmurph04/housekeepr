@@ -26,11 +26,17 @@ from scene import SunRoom
 class GameScreen(Screen):
     def __init__(self, **kwargs):
         super(GameScreen, self).__init__(always_update=False, **kwargs)
+        
+        self.scenes = [] # Initialize list of scenes that appear on this screen
 
         # Hard code one scene (sun room) for this screen
         self.sun_room_scene = SunRoom(scene_pos=(0,0), scene_size=(Window.width, Window.height))
-        self.canvas.add(self.sun_room_scene.bg)
-        self.canvas.add(self.sun_room_scene.track)
+        self.scenes.append(self.sun_room_scene)
+        
+        # Add each scene initialized to the canvas
+        for scene in self.scenes:
+            self.canvas.add(scene.bg)
+            self.canvas.add(scene.track)
         
     def on_key_down(self, keycode, modifiers):
         if keycode[1] == 'p':
