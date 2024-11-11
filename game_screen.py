@@ -18,8 +18,8 @@ from track import Track
 # Track
 # Audio controller
 # Screens: Main menu, game screen, end screen
-    # (Brendon) If we have multiple levels with different combinations of scenes, would these be different game screens?
-        # If so, should each GameScreen be initialized with Scene subclasses that hold track visual/gameplay info? Like GameScreen(SunRoom(scene_pos), Kitchen(scene_pos), ...)
+    # (Brendon) If we have multiple levels with different combinations of scenes, would each level be a different game screen?
+        # If so, should each GameScreen be initialized with Scene subclasses that hold visual/gameplay info? Like GameScreen(SunRoom(scene_pos, annotations), Kitchen(scene_pos, annotations), ...)
 from button_display import ButtonDisplay
 from scene import SunRoom
 
@@ -29,8 +29,8 @@ class GameScreen(Screen):
         
         self.scenes = [] # Initialize list of scenes that appear on this screen
 
-        # Hard code one scene (sun room) for this screen
-        self.sun_room_scene = SunRoom(scene_pos=(0,0), scene_size=(Window.width, Window.height))
+        # Hard code one scene (sun room) for this screen and a corresponding annotations path.
+        self.sun_room_scene = SunRoom(scene_pos=(0,0), scene_size=(Window.width, Window.height), annotations_path='data/annotations/misc_lvl_gems.txt')
         self.scenes.append(self.sun_room_scene)
         
         # Add each scene initialized to the canvas
@@ -42,15 +42,19 @@ class GameScreen(Screen):
         if keycode[1] == 'p':
             self.globals.audio_controller.toggle()
         else:
-            self.sun_room_scene.track.on_button_down(keycode[1])
+            for scene in self.scenes:
+                scene.on_button_down(keycode[1])
 
     def on_key_up(self, keycode):
-        self.sun_room_scene.track.on_button_up(keycode[1])
+        for scene in self.scenes:
+            scene.on_button_up(keycode[1])
 
     def on_update(self):
         time = self.globals.audio_controller.get_time() # time of song in seconds
         self.globals.on_update()
-        self.sun_room_scene.track.on_update(time)
+        # Update every track in every scene
+        for scene in self.scenes:
+            scene.on_update(time)
 
     def on_resize(self, win_size):
         self.sun_room_scene.track.on_resize(win_size)
