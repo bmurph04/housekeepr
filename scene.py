@@ -28,7 +28,7 @@ class Scene():
         """
         return None
 
-    def on_gem_hit(self, gem_idx):
+    def on_gem_hit(self, gem_idx, note_ps):
         pass
 
     def on_gem_pass(self, gem_idx):
@@ -66,7 +66,7 @@ class SunRoom(Scene):
         # track_xpos, track_ypos = 100, Window.height/2 - 50 without hard-coded values
         track_xpos, track_ypos = self.scene_xpos + int(self.scene_width / 12), self.scene_ypos + int(self.scene_height/2) - int(self.scene_height / 18)
         # track_width = Window.width - 100 without hard-coded values
-        track_width = self.scene_width - int(self.scene_width / 12)
+        track_width = self.scene_width - 2 * int(self.scene_width / 12)
         # track_height = 400 without hard-coded value
         track_height = int(self.scene_height / 2.25)
 
@@ -90,8 +90,12 @@ class SunRoom(Scene):
             return self.button_state
         return None
 
-    def on_gem_hit(self, gem_idx):
-        self.track.gems[gem_idx].on_hit()
+    def on_gem_hit(self, gem_idx, note_ps):
+        gem = self.track.gems[gem_idx]
+        gem.on_hit()
+        note_ps.emitter_x = self.button.pos[0]
+        note_ps.emitter_y = self.button.pos[1]
+        note_ps.start(duration=0.05)
 
     def on_gem_pass(self, gem_idx):
         self.track.gems[gem_idx].on_pass()

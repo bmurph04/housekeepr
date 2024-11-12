@@ -16,6 +16,7 @@ class ButtonDisplay(InstructionGroup):
         self.add(self.ellipse)
 
     def set_pos(self, pos):
+        self.pos = pos
         self.ellipse.cpos = pos
 
     # displays when button is pressed down
