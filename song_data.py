@@ -1,26 +1,17 @@
-def beat_from_line(line):
-    time, beat = line.strip().split('\t')
-    return (float(time), int(beat))
+from gem_display import GemDisplay
 
-def gem_from_line(line):
-    time, lane = line.strip().split('\t')
-    return (float(time), int(lane))
-
-# Holds data beats
 class SongData(object):
-    def __init__(self, song_base):
+    def __init__(self, gems_file, track):
         super(SongData, self).__init__()
-        self.beats = []
+        self.track=track
+        self.gems_file = gems_file
 
-        beats_file = '../data/Downbeats.txt'
-        beat_lines = open(beats_file).readlines()
-        gem_lines = open('../data/Gems.txt').readlines()
+        gem_lines = open(self.gems_file).readlines()
+        self.gems = [self.gem_from_line(i, l) for i, l in enumerate(gem_lines)]
 
-        self.beats = [beat_from_line(l) for l in beat_lines]
-        self.gems = [gem_from_line(l) for l in gem_lines]
-
-    def get_beats(self):
-        return self.beats
-
-    def get_gems(self):
-        return self.gems
+    def gem_from_line(self, i, line):
+        # space separated
+        contents = line.strip().split(' ')
+        g_lane = int(contents[0])
+        key_times = [float(t) for t in contents[1:]]
+        return GemDisplay(i, g_lane, key_times=key_times, track=self.track)

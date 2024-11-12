@@ -13,7 +13,6 @@ from kivy.core.window import Window
 from kivy.uix.label import Label
 
 from audio_controller import AudioController
-from song_data import SongData
 from track import Track
 
 # Track
@@ -29,12 +28,16 @@ class GameScreen(Screen):
         track_xpos, track_ypos = 100, Window.height/2 - 50
         track_width = Window.width - 100
         track_height = 400
+        
+        # Hard code screen background
+        self.canvas.add(Rectangle(source='data/images/bg_1-large.png', pos=(0,0), size=(Window.width, Window.height)))
 
         # visual track 
         button1 = ButtonDisplay(pos=(0, 0), key='up')
         button2 = ButtonDisplay(pos=(0, 0), key='down')
         button3 = ButtonDisplay(pos=(0, 0), key='left')
-        self.track = Track((track_xpos, track_ypos), (track_width, track_height), [button1, button2, button3])
+        self.track = Track((track_xpos, track_ypos), (track_width, track_height), [button1, button2, button3], 'data/annotations/misc_lvl_gems.txt')
+
         self.canvas.add(self.track)
 
     def on_key_down(self, keycode, modifiers):
