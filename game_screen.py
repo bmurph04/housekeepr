@@ -62,6 +62,7 @@ class GameScreen(Screen):
         time = self.globals.audio_controller.get_time() # time of song in seconds
         self.globals.on_update()
         # Update every track in every scene
+        self.player.on_update(time)
         for scene in self.scenes:
             scene.on_update(time)
 

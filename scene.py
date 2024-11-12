@@ -16,7 +16,16 @@ class Scene():
         self.scene_size = scene_size
         self.track = None # Defined within each scene subclass
 
-    def get_lane(self, button):
+    def transform_lane(self, lane):
+        """
+        Given a mapped gem lane, return a new lane based on this scene's gem transformation
+        """
+        return lane
+
+    def get_lane_from_button(self, button):
+        """
+        Given an input button, return the lane associated with it or None
+        """
         return None
 
     def on_gem_hit(self, gem_idx):
@@ -26,13 +35,17 @@ class Scene():
         pass
 
     def on_button_down(self, button):
-        self.track.on_button_down(button)
+        pass
 
     def on_button_up(self, button):
-        self.track.on_button_up(button)
+        pass
 
     def on_update(self, time):
-        self.track.on_update(time)
+        pass
+
+    def on_resize(self, win_size):
+        pass
+
 
 class SunRoom(Scene):
     """
@@ -57,14 +70,22 @@ class SunRoom(Scene):
         # track_height = 400 without hard-coded value
         track_height = int(self.scene_height / 2.25)
 
-        # SunRoom track buttons
-        button1 = ButtonDisplay(pos=(0, 0), key='up')
-        button2 = ButtonDisplay(pos=(0, 0), key='down')
-        button3 = ButtonDisplay(pos=(0, 0), key='left')
+        # SunRoom track button
+        self.button = ButtonDisplay(pos=(0, 0), key='spacebar')
 
-        self.track = Track((track_xpos, track_ypos), (track_width, track_height), [button1, button2, button3], annotations_path)
+        self.track = Track(
+            (track_xpos, track_ypos),
+            (track_width, track_height),
+            [self.button],
+            annotations_path
+        )
 
-    def get_lane(self, button):
+    def transform_lane(self, lane):
+        return 0
+
+    def get_lane_from_button(self, button):
+        if button == 'spacebar':
+            return 0
         return None
 
     def on_gem_hit(self, gem_idx):
@@ -72,6 +93,23 @@ class SunRoom(Scene):
 
     def on_gem_pass(self, gem_idx):
         pass
+
+    def on_button_down(self, button):
+        if button == 'up':
+            self.button.color.rgb = (1.0, 0.0, 0.0)
+        elif button == 'right':
+            self.button.color.rgb = (0.0, 1.0, 0.0)
+        elif button == 'down':
+            self.button.color.rgb = (1.0, 1.0, 0.0)
+        elif button == 'left':
+            self.button.color.rgb = (0.0, 0.0, 1.0)
+        self.track.on_button_down(button)
+
+    def on_button_up(self, button):
+        self.track.on_button_up(button)
+
+    def on_update(self, time):
+        self.track.on_update(time)
 
     def on_resize(self, win_size):
         self.track.on_resize(win_size)
