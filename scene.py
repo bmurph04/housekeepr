@@ -54,7 +54,7 @@ class SunRoom(Scene):
     """
     def __init__(self, scene_pos, scene_size, annotations_path):
         super(SunRoom, self).__init__(scene_pos, scene_size)
-
+    
         self.scene_xpos, self.scene_ypos = scene_pos
         self.scene_width, self.scene_height = scene_size
 
