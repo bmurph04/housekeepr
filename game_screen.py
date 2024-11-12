@@ -37,13 +37,16 @@ class GameScreen(Screen):
         # TODO: figure this out
         self.song_data = self.sun_room_scene.track.song_data
 
-        self.player = Player(self.song_data, globals.audio_controller)
+        self.note_ps = ParticleSystem("data/particles/stars.pex")
+        self.player = Player(self.song_data, globals.audio_controller, self.note_ps)
         self.player.set_active_scene(self.sun_room_scene)
 
         # Add each scene initialized to the canvas
         for scene in self.scenes:
             self.canvas.add(scene.bg)
             self.canvas.add(scene.track)
+
+        self.add_widget(self.note_ps)
 
     def on_key_down(self, keycode, modifiers):
         if keycode[1] == 'p':

@@ -1,6 +1,7 @@
 from kivy.graphics.instructions import InstructionGroup
-from kivy.graphics import Color, Rectangle
+from kivy.graphics import Color, Rectangle, Line
 
+from imslib.kivyparticle import ParticleSystem
 from song_data import SongData
 
 class Track(InstructionGroup):
@@ -20,8 +21,10 @@ class Track(InstructionGroup):
         self.x_length = size[0]
         self.x_right = self.x_left + self.x_length
 
+        self.lines = []
+        
         # Highlight the track boundaries
-        self.border_color = Color(hsv=(0, 0, 1))
+        self.border_color = Color(hsv=(0, 0, 1), a=0.2)
         self.add(self.border_color)
         self.border = Rectangle(pos=pos, size=size)
         self.add(self.border)
@@ -29,9 +32,17 @@ class Track(InstructionGroup):
         # Nowbar buttons
         self.buttons = buttons
         for i, b in enumerate(self.buttons):
+            # Set button position
             x = pos[0]
             y = (pos[1] + 0.5 * size[1]) + 100 * (i - len(self.buttons) // 2)
             b.set_pos((x, y))
+
+            # Make line for button
+            line = Line(points=(x, y, self.x_right, y), width=2)
+            self.add(Color(1,1,1))
+            self.lines.append(line)
+
+            self.add(line)         
             self.add(b)
 
         # Gems
