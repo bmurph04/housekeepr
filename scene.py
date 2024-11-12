@@ -1,8 +1,20 @@
 from track import Track
+from button_display import ButtonDisplay
+from kivy.core.window import Window
+from kivy.graphics import Rectangle
 
 class Scene():
-    def __init__(self):
-        self.track = Track()
+    """
+    Class defining a scene's visual/gameplay elements. A scene's subclass determines the layout of the track
+    as compared to the scene's given position on the screen.
+    Args:
+        scene_pos: tuple (x, y) position of the lower left corner of the scene on the curernt GameScreen.
+        scene_size: tuple (width, height) of the size of the scene on the game screen.
+    """
+    def __init__(self, scene_pos, scene_size):
+        self.scene_pos = scene_pos
+        self.scene_size = scene_size
+        self.track = None # Defined within each scene subclass
 
     def get_lane(self, button):
         return None
@@ -12,3 +24,54 @@ class Scene():
 
     def on_gem_pass(self, gem_idx):
         pass
+    
+    def on_button_down(self, button):
+        self.track.on_button_down(button)
+        
+    def on_button_up(self, button):
+        self.track.on_button_up(button)
+        
+    def on_update(self, time):
+        self.track.on_update(time)
+
+class SunRoom(Scene):
+    """
+    Class defining the SunRoom scene's visual/gameplay elements.
+    
+    """
+    def __init__(self, scene_pos, scene_size, annotations_path):
+        super(SunRoom, self).__init__(scene_pos, scene_size)
+        
+        self.scene_xpos, self.scene_ypos = scene_pos
+        self.scene_width, self.scene_height = scene_size
+        
+        # SunRoom background
+        self.bg = Rectangle(source='data/images/bg_1-large.png', pos=(self.scene_xpos, self.scene_ypos), size=(self.scene_width, self.scene_height))
+        
+        # SunRoom track
+        
+        # track_xpos, track_ypos = 100, Window.height/2 - 50 without hard-coded values
+        track_xpos, track_ypos = self.scene_xpos + int(self.scene_width / 12), self.scene_ypos + int(self.scene_height/2) - int(self.scene_height / 18)
+        # track_width = Window.width - 100 without hard-coded values
+        track_width = self.scene_width - int(self.scene_width / 12)
+        # track_height = 400 without hard-coded value
+        track_height = int(self.scene_height / 2.25)
+        
+        # SunRoom track buttons
+        button1 = ButtonDisplay(pos=(0, 0), key='up')
+        button2 = ButtonDisplay(pos=(0, 0), key='down')
+        button3 = ButtonDisplay(pos=(0, 0), key='left')
+        
+        self.track = Track((track_xpos, track_ypos), (track_width, track_height), [button1, button2, button3], annotations_path)
+
+    def get_lane(self, button):
+        return None
+    
+    def on_gem_hit(self, gem_idx):
+        pass
+
+    def on_gem_pass(self, gem_idx):
+        pass
+    
+    def on_resize(self, win_size):
+        self.track.on_resize(win_size)
