@@ -4,7 +4,7 @@ from imslib.gfxutil import CEllipse, CRectangle
 from kivy.graphics.instructions import InstructionGroup
 from kivy.core.window import Window
 
-from config import freeze_length, hit_window, time_span, lane_to_source
+from config import freeze_length, hit_window, lane_to_source
 
 class GemDisplay(InstructionGroup):
     def __init__(self, g_idx, g_lane, key_times, track, ps=None):
@@ -67,9 +67,10 @@ class GemDisplay(InstructionGroup):
 
     def on_hit(self):
         self.remove(self.ellipse)
-        self.ps.emitter_x = self.ellipse.cpos[0]
-        self.ps.emitter_y = self.ellipse.cpos[1]
-        self.ps.start(duration=0.05)
+        if self.ps:
+            self.ps.emitter_x = self.ellipse.cpos[0]
+            self.ps.emitter_y = self.ellipse.cpos[1]
+            self.ps.start(duration=0.05)
 
     def on_pass(self):
         pass # TODO
