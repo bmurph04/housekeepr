@@ -16,7 +16,7 @@ class Player(object):
 
     # called by MainWidget
     def on_button_down(self, button):
-        lane = self.active_scene.get_lane(button)
+        lane = self.active_scene.get_lane_from_button(button)
         if lane is None:
             return
 
@@ -24,22 +24,26 @@ class Player(object):
         hit_idx = -1
         for i in range(self.search_start, len(self.song_data.gems)):
             gem = self.song_data.gems[i]
+
+            g_lane = self.active_scene.transform_lane(gem.get_lane())
+            if g_lane is None or lane != g_lane:
+                continue
+
             hit_start, hit_end = gem.get_hit_window()
-            g_lane = gem.get_lane()
             if self.time < hit_start or self.time > hit_end:
                 continue
-            if lane != g_lane:
-                continue
+
             hit_idx = i
+
             break
 
         if hit_idx != -1:
             self.score += 100
             self.search_start = hit_idx + 1
             self.audio_ctrl.set_mute(False)
-            self.scene.on_gem_hit(hit_idx)
+            self.active_scene.on_gem_hit(hit_idx)
         else:
-            self.audio_ctrl.play_miss()
+            self.audio_ctrl.play_miss_fx()
 
     # called by MainWidget
     def on_button_up(self, button):
@@ -58,5 +62,6 @@ class Player(object):
 
             self.active_scene.on_gem_pass(i)
             self.audio_ctrl.set_mute(True)
-            self.audio_ctrl.play_miss()
+            self.audio_ctrl.play_miss_fx()
             self.search_start = i + 1
+

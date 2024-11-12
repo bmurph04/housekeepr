@@ -23,6 +23,7 @@ class ButtonDisplay(InstructionGroup):
         if button != self.key:
             return
 
+        self.old_color = self.color.hsv
         self.color.hsv = (.1, .3, 0.5)
         self.ellipse.csize = (30, 30)
 
@@ -31,7 +32,7 @@ class ButtonDisplay(InstructionGroup):
         if button != self.key:
             return
 
-        self.color.hsv = (.1, .2, 1)
+        self.color.hsv = self.old_color
         self.ellipse.csize = (50, 50)
 
     def on_update(self):

@@ -28,7 +28,11 @@ class AudioController(object):
     # needed to update audio
     def on_update(self):
         return True
-    
+
+    def set_mute(self, mute):
+        # TODO
+        pass
+
     def play_miss_fx(self):
         self.miss_fx = WaveGenerator(WaveFile("data/audio/miss_fx.wav"))
         self.mixer.add(self.miss_fx)

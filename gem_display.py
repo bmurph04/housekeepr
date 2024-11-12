@@ -1,9 +1,10 @@
+from kivy.graphics import Color
 from imslib.gfxutil import CEllipse, CRectangle
 
 from kivy.graphics.instructions import InstructionGroup
 from kivy.core.window import Window
 
-from config import freeze_length, hit_window, time_span, lane_to_source
+from config import freeze_length, hit_window, lane_to_source
 
 class GemDisplay(InstructionGroup):
     def __init__(self, g_idx, g_lane, key_times, track, ps=None):
@@ -30,15 +31,17 @@ class GemDisplay(InstructionGroup):
 
         self.x_pos_init = self.track.x_right
 
+        self.color = Color(1.0, 1.0, 1.0)
         self.ellipse = CRectangle(csize=(50, 50), source=lane_to_source[self.g_lane])
         
         self.first_hit = False
+        self.add(self.color)
         self.add(self.ellipse)
 
     def time_to_animation(self, time):
         if time < self.appear_time:
             return
- 
+
         anim_time_windows = [(self.appear_time, self.appear_time + freeze_length)] + \
                             [(bubble_time, bubble_time + freeze_length) for bubble_time in self.bubble_times]
         for anim_time_start, anim_time_end in anim_time_windows:
@@ -53,31 +56,33 @@ class GemDisplay(InstructionGroup):
         if time < self.appear_time:
             return -1000 # appears off screen
 
-        if time < self.hit_time - time_span:
+        start_time = self.appear_time + freeze_length
+        if time < start_time:
             xpos = self.x_pos_init
             return xpos
 
         distance_to_cover = self.x_pos_init - self.track.x_left
-        xpos = self.x_pos_init - distance_to_cover * (time - self.hit_time) / time_span
+        xpos = self.x_pos_init - distance_to_cover * (time - start_time) / (self.hit_time - start_time)
         return xpos
- 
+
     def on_hit(self):
         self.remove(self.ellipse)
-        self.ps.emitter_x = self.ellipse.cpos[0]
-        self.ps.emitter_y = self.ellipse.cpos[1]
-        self.ps.start(duration=0.05)
-    
+        if self.ps:
+            self.ps.emitter_x = self.ellipse.cpos[0]
+            self.ps.emitter_y = self.ellipse.cpos[1]
+            self.ps.start(duration=0.05)
+
     def on_pass(self):
         pass # TODO
-    
+
     def on_resize(self, win_size):
         x = self.time_to_xpos(self.hit_time)
         y = Window.height/2
         self.ellipse.cpos = (x, y)
-    
+
     def get_hit_window(self):
         return (self.hit_time - hit_window / 2, self.hit_time + hit_window / 2)
-    
+
     def get_lane(self):
         return self.g_lane
 

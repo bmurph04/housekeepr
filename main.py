@@ -20,6 +20,6 @@ class Globals():
 if __name__ == "__main__":
     sm = ScreenManager(globals=Globals())
 
-    sm.add_screen(GameScreen(name='game'))
+    sm.add_screen(GameScreen(sm.globals, name='game'))
 
     run(sm)
