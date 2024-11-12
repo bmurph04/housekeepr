@@ -2,16 +2,18 @@ from kivy.graphics.instructions import InstructionGroup
 from kivy.graphics import Color, Rectangle, Line
 
 from imslib.kivyparticle import ParticleSystem
-from song_data import SongData
 
 class Track(InstructionGroup):
-    def __init__(self, pos, size, buttons, annotations_path):
+    def __init__(self, pos, size, buttons, annotations_path, song_data):
         """
         pos: tuple (x, y) of the lower left corner of the track
         size: tuple (width, height) of the track
         buttons: list of nowbar buttons. Must be InstructionGroup and implement set_pos(), on_button_down(), on_button_up(), on_update()
         """
         super(Track, self).__init__()
+        
+        # Track song data info
+        self.song_data = song_data
         
         # Track line element
         self.pos = pos
@@ -47,7 +49,6 @@ class Track(InstructionGroup):
 
         # Gems
         self.gems = []
-        self.song_data = SongData(annotations_path, self)
         for gem in self.song_data.gems:
             self.gems.append(gem)
             self.add(gem)

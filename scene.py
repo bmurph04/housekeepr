@@ -2,6 +2,8 @@ from track import Track
 from button_display import ButtonDisplay
 from kivy.core.window import Window
 from kivy.graphics import Rectangle
+from song_data import SongData
+
 
 class Scene():
     """
@@ -57,6 +59,9 @@ class SunRoom(Scene):
     
         self.scene_xpos, self.scene_ypos = scene_pos
         self.scene_width, self.scene_height = scene_size
+        
+        # SunRoom song data
+        self.song_data = SongData(annotations_path, self)
 
         # SunRoom background
         self.bg = Rectangle(source='data/images/bg_1-large.png', pos=(self.scene_xpos, self.scene_ypos), size=(self.scene_width, self.scene_height))
@@ -79,7 +84,8 @@ class SunRoom(Scene):
             (track_xpos, track_ypos),
             (track_width, track_height),
             [self.button],
-            annotations_path
+            annotations_path,
+            self.song_data
         )
 
     def transform_lane(self, lane):
