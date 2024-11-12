@@ -60,3 +60,4 @@ class Player(object):
             self.audio_ctrl.set_mute(True)
             self.audio_ctrl.play_miss()
             self.search_start = i + 1
+

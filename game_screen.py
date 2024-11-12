@@ -14,6 +14,7 @@ from kivy.uix.label import Label
 
 from audio_controller import AudioController
 from track import Track
+from player import Player
 
 # Track
 # Audio controller
@@ -24,28 +25,36 @@ from button_display import ButtonDisplay
 from scene import SunRoom
 
 class GameScreen(Screen):
-    def __init__(self, **kwargs):
+    def __init__(self, globals, **kwargs):
         super(GameScreen, self).__init__(always_update=False, **kwargs)
-        
+
         self.scenes = [] # Initialize list of scenes that appear on this screen
 
         # Hard code one scene (sun room) for this screen and a corresponding annotations path.
         self.sun_room_scene = SunRoom(scene_pos=(0,0), scene_size=(Window.width, Window.height), annotations_path='data/annotations/misc_lvl_gems.txt')
         self.scenes.append(self.sun_room_scene)
-        
+
+        # TODO: figure this out
+        self.song_data = self.sun_room_scene.track.song_data
+
+        self.player = Player(self.song_data, globals.audio_controller)
+        self.player.set_active_scene(self.sun_room_scene)
+
         # Add each scene initialized to the canvas
         for scene in self.scenes:
             self.canvas.add(scene.bg)
             self.canvas.add(scene.track)
-        
+
     def on_key_down(self, keycode, modifiers):
         if keycode[1] == 'p':
             self.globals.audio_controller.toggle()
         else:
+            self.player.on_button_down(keycode[1])
             for scene in self.scenes:
                 scene.on_button_down(keycode[1])
 
     def on_key_up(self, keycode):
+        self.player.on_button_up(keycode[1])
         for scene in self.scenes:
             scene.on_button_up(keycode[1])
 
