@@ -15,12 +15,11 @@ from kivy.uix.label import Label
 from audio_controller import AudioController
 from track import Track
 from player import Player
+from song_data import SongData
 
 # Track
 # Audio controller
 # Screens: Main menu, game screen, end screen
-    # (Brendon) If we have multiple levels with different combinations of scenes, would each level be a different game screen?
-        # If so, should each GameScreen be initialized with Scene subclasses that hold visual/gameplay info? Like GameScreen(SunRoom(scene_pos, annotations), Kitchen(scene_pos, annotations), ...)
 from button_display import ButtonDisplay
 from scene import SunRoom
 
@@ -29,16 +28,17 @@ class GameScreen(Screen):
         super(GameScreen, self).__init__(always_update=False, **kwargs)
 
         self.scenes = [] # Initialize list of scenes that appear on this screen
+        
+        # Hard code song data for one screen
+        self.song_data = SongData(gems_file='data/annotations/misc_lvl_gems.txt', cues_file='data/annotations/misc_lvl_cues.txt')
 
         # Hard code one scene (sun room) for this screen and a corresponding annotations path.
-        self.sun_room_scene = SunRoom(scene_pos=(0,0), scene_size=(Window.width, Window.height), annotations_path='data/annotations/misc_lvl_gems.txt')
+        self.sun_room_scene = SunRoom(scene_pos=(0,0), scene_size=(Window.width, Window.height), song_data=self.song_data)
         self.scenes.append(self.sun_room_scene)
 
         # TODO: figure this out
-        self.song_data = self.sun_room_scene.track.song_data
-
         self.note_ps = ParticleSystem("data/particles/stars.pex")
-        self.player = Player(self.song_data, globals.audio_controller, self.note_ps)
+        self.player = Player(self.sun_room_scene.track.gems, globals.audio_controller, self.note_ps)
         self.player.set_active_scene(self.sun_room_scene)
 
         # Add each scene initialized to the canvas

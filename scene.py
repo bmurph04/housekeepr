@@ -52,8 +52,11 @@ class SunRoom(Scene):
     Class defining the SunRoom scene's visual/gameplay elements.
 
     """
-    def __init__(self, scene_pos, scene_size, annotations_path):
+    def __init__(self, scene_pos, scene_size, song_data):
         super(SunRoom, self).__init__(scene_pos, scene_size)
+        
+        # SunRoom song data
+        self.song_data = song_data
     
         self.scene_xpos, self.scene_ypos = scene_pos
         self.scene_width, self.scene_height = scene_size
@@ -79,7 +82,7 @@ class SunRoom(Scene):
             (track_xpos, track_ypos),
             (track_width, track_height),
             [self.button],
-            annotations_path
+            self.song_data.gem_data # Pass in gem data from song_data
         )
 
     def transform_lane(self, lane):

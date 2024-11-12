@@ -1,14 +1,14 @@
 # Handles game logic and keeps track of score.
 # Controls the GameDisplay and AudioCtrl based on what happens
 class Player(object):
-    def __init__(self, song_data, audio_ctrl, note_ps):
+    def __init__(self, gems, audio_ctrl, note_ps):
         super(Player, self).__init__()
 
         self.active_scene = None
         self.time = 0
         self.score = 0
         self.search_start = 0
-        self.song_data = song_data
+        self.gems = gems
         self.audio_ctrl = audio_ctrl
         self.note_ps = note_ps
 
@@ -23,8 +23,8 @@ class Player(object):
 
         # Check for correct note
         hit_idx = -1
-        for i in range(self.search_start, len(self.song_data.gems)):
-            gem = self.song_data.gems[i]
+        for i in range(self.search_start, len(self.gems)):
+            gem = self.gems[i]
 
             g_lane = self.active_scene.transform_lane(gem.get_lane())
             if g_lane is None or lane != g_lane:
@@ -55,8 +55,8 @@ class Player(object):
         self.time = time
 
         # Check for passed gems
-        for i in range(self.search_start, len(self.song_data.gems)):
-            gem = self.song_data.gems[i]
+        for i in range(self.search_start, len(self.gems)):
+            gem = self.gems[i]
             hit_start, hit_end = gem.get_hit_window()
             if self.time <= hit_end:
                 continue

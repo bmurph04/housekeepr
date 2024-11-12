@@ -3,15 +3,18 @@ from kivy.graphics import Color, Rectangle, Line
 
 from imslib.kivyparticle import ParticleSystem
 from song_data import SongData
+from gem_display import GemDisplay
 
 class Track(InstructionGroup):
-    def __init__(self, pos, size, buttons, annotations_path):
+    def __init__(self, pos, size, buttons, gem_data):
         """
         pos: tuple (x, y) of the lower left corner of the track
         size: tuple (width, height) of the track
         buttons: list of nowbar buttons. Must be InstructionGroup and implement set_pos(), on_button_down(), on_button_up(), on_update()
         """
         super(Track, self).__init__()
+        
+        self.gem_data = gem_data
         
         # Track line element
         self.pos = pos
@@ -47,8 +50,9 @@ class Track(InstructionGroup):
 
         # Gems
         self.gems = []
-        self.song_data = SongData(annotations_path, self)
-        for gem in self.song_data.gems:
+        for gem_info in self.gem_data:
+            i, g_lane, key_times = gem_info
+            gem = GemDisplay(i, g_lane, key_times, self) # Create each gem visually from the gem data
             self.gems.append(gem)
             self.add(gem)
     
