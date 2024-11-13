@@ -6,6 +6,8 @@ beat_marker_len = 0.4  # horizontal length of beat marker (as a proportion of wi
 freeze_length = 0.05   # length of time (in seconds) that the gem freezes for at the priming times
 time_span = 0.5        # length of time (in seconds) that the gem takes to travel from the right side of the screen to the nowbar
 
+SUN_ROOM = 0
+
 lane_to_source = {
     0: 'data/images/LightOrb-Blue.png',
     1: 'data/images/LightOrb-Green.png',

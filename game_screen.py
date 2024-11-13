@@ -33,7 +33,7 @@ class GameScreen(Screen):
         self.song_data = SongData(gems_file='data/annotations/misc_lvl_gems.txt', cues_file='data/annotations/misc_lvl_cues.txt')
 
         # Hard code one scene (sun room) for this screen and a corresponding annotations path.
-        self.sun_room_scene = SunRoom(scene_pos=(0,0), scene_size=(Window.width, Window.height), song_data=self.song_data)
+        self.sun_room_scene = SunRoom(scene_pos=(0,0), scene_size=(Window.width, Window.height), song_data=self.song_data, audio_ctrl=globals.audio_controller)
         self.scenes.append(self.sun_room_scene)
 
         # TODO: figure this out

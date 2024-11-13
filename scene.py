@@ -3,6 +3,8 @@ from button_display import ButtonDisplay
 from kivy.core.window import Window
 from kivy.graphics import Rectangle
 
+from audio_cue import AudioCue
+
 class Scene():
     """
     Class defining a scene's visual/gameplay elements. A scene's subclass determines the layout of the track
@@ -11,9 +13,10 @@ class Scene():
         scene_pos: tuple (x, y) position of the lower left corner of the scene on the curernt GameScreen.
         scene_size: tuple (width, height) of the size of the scene on the game screen.
     """
-    def __init__(self, scene_pos, scene_size):
+    def __init__(self, scene_pos, scene_size, audio_ctrl):
         self.scene_pos = scene_pos
         self.scene_size = scene_size
+        self.audio_ctrl = audio_ctrl
         self.track = None # Defined within each scene subclass
 
     def transform_lane(self, lane):
@@ -52,11 +55,13 @@ class SunRoom(Scene):
     Class defining the SunRoom scene's visual/gameplay elements.
 
     """
-    def __init__(self, scene_pos, scene_size, song_data):
-        super(SunRoom, self).__init__(scene_pos, scene_size)
+    def __init__(self, scene_pos, scene_size, song_data, audio_ctrl):
+        super(SunRoom, self).__init__(scene_pos, scene_size, audio_ctrl)
         
         # SunRoom song data
         self.song_data = song_data
+        self.gem_data = self.song_data.get_gem_data()
+        self.cue_data = self.song_data.get_cue_data()
     
         self.scene_xpos, self.scene_ypos = scene_pos
         self.scene_width, self.scene_height = scene_size
@@ -84,6 +89,9 @@ class SunRoom(Scene):
             [self.button],
             self.song_data.gem_data # Pass in gem data from song_data
         )
+        
+        # SunRoom cues
+        self.audio_cues = AudioCue(self.cue_data, self.audio_ctrl, bubble_cue_audio_path='data/audio/C4-tone.wav', hit_cue_audio_path='data/audio/C5-tone.wav')
 
     def transform_lane(self, lane):
         return lane
@@ -123,6 +131,7 @@ class SunRoom(Scene):
 
     def on_update(self, time):
         self.track.on_update(time)
+        self.audio_cues.on_update(time)
 
     def on_resize(self, win_size):
         self.track.on_resize(win_size)

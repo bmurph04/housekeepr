@@ -4,9 +4,13 @@ class SongData(object):
     def __init__(self, gems_file, cues_file):
         super(SongData, self).__init__()
         self.gems_file = gems_file
+        self.cues_file = cues_file
 
         gem_lines = open(self.gems_file).readlines()
         self.gem_data = [self.gem_from_line(i, l) for i, l in enumerate(gem_lines)]
+        
+        cue_lines = open(self.cues_file).readlines()
+        self.cue_data = [self.cue_from_line(l) for l in cue_lines]
 
     def gem_from_line(self, i, line):
         # space separated
@@ -14,6 +18,18 @@ class SongData(object):
         g_lane = int(contents[0])
         key_times = [float(t) for t in contents[1:]]
         return (i, g_lane, key_times)
+    
+    def cue_from_line(self, line):
+        contents = line.strip().split(' ')
+        cue_scene = int(contents[0])
+        key_times = [float(t) for t in contents[1:]]
+        return (cue_scene, key_times)
+    
+    def get_gem_data(self):
+        return self.gem_data
+    
+    def get_cue_data(self):
+        return self.cue_data
     
     # Eventually, each line in gem annotation layer should probably have:
         # scene, lane/color (rotation), key_times (gem bubbling + hit time)

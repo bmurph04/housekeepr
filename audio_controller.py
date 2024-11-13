@@ -38,3 +38,8 @@ class AudioController(object):
         self.mixer.add(self.miss_fx)
         self.miss_fx.reset()
         self.miss_fx.play()
+    
+    def play_audio_cue(self, path):
+        self.bubble_cue = WaveGenerator(WaveFile(path))
+        self.mixer.add(self.bubble_cue)
+        self.bubble_cue.play()
