@@ -4,8 +4,9 @@ nowbar_w_margin = 0.1  # margin on either side of the nowbar (as proportion of w
 hit_window = 0.1      # time (in seconds) of leeway between when a note is scheduled to hit and when the user is allowed to hit it
 beat_marker_len = 0.4  # horizontal length of beat marker (as a proportion of window width)
 freeze_length = 0.05   # length of time (in seconds) that the gem freezes for at the priming times
-time_span = 0.5        # length of time (in seconds) that the gem takes to travel from the right side of the screen to the nowbar
-
+time_span = 0.25        # length of time (in seconds) that the gem takes to travel from the right side of the screen to the nowbar
+# (Brendon) time_span probably should change depending on each song's tempo so the gem starts moving on some beat division (e.g. starts moving a 16th note before hit_time)
+    # probably should be some proportion of the tempo once we generalize it
 SUN_ROOM = 0
 
 lane_to_source = {

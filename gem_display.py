@@ -22,7 +22,8 @@ class GemDisplay(InstructionGroup):
         self.g_idx = g_idx
         self.g_lane = g_lane
 
-        self.appear_time = key_times[0]
+        self.appear_time = key_times[0] - 0.25 # appear a bit before the bubbling (on a beat division) to give players a chance + ability to see full bubbling
+        # (Brendon) should probably also make this hard-coded 0.25 number a proportion of the tempo as well
         self.hit_time = key_times[-1]
         self.bubble_times = key_times[:-1] # the timestamps (in seconds) of the gem hitting the track
 
@@ -42,7 +43,7 @@ class GemDisplay(InstructionGroup):
         if time < self.appear_time:
             return
 
-        anim_time_windows = [(self.appear_time, self.appear_time + freeze_length)] + \
+        anim_time_windows = \
                             [(bubble_time, bubble_time + freeze_length) for bubble_time in self.bubble_times]
         for anim_time_start, anim_time_end in anim_time_windows:
             if anim_time_start < time < anim_time_end:
