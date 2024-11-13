@@ -10,7 +10,7 @@ time_span = 0.25        # length of time (in seconds) that the gem takes to trav
 SUN_ROOM = 0
 
 lane_to_source = {
-    0: 'data/images/LightOrb-Blue.png',
-    1: 'data/images/LightOrb-Green.png',
-    2: 'data/images/LightOrb-Red.png',
+    0: 'data/images/LightOrb-Blue-smallres.png',
+    1: 'data/images/LightOrb-Green-smallres.png',
+    2: 'data/images/LightOrb-Red-smallres.png',
 }
