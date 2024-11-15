@@ -82,6 +82,7 @@ class SunRoom(Scene):
         self.button = ButtonDisplay(pos=(0, 0), key='spacebar')
         self.button_state = 0
         self.button.color.rgb = (1.0, 0.0, 0.0)
+        self.spacebar_pressed = False
 
         self.track = Track(
             (track_xpos, track_ypos),
@@ -98,6 +99,7 @@ class SunRoom(Scene):
 
     def get_lane_from_button(self, button):
         if button == 'spacebar':
+            self.spacebar_pressed = True
             return self.button_state
         return None
 
@@ -112,7 +114,9 @@ class SunRoom(Scene):
         self.track.gems[gem_idx].on_pass()
 
     def on_button_down(self, button):
-        if button == 'up':
+        if self.spacebar_pressed == True:
+            pass # Don't change color if spacebar is pressed
+        elif button == 'up':
             self.button_state = 0
             self.button.color.rgb = (0.0, 0.0, 1.0)
         elif button == 'right':
@@ -127,6 +131,8 @@ class SunRoom(Scene):
         self.track.on_button_down(button)
 
     def on_button_up(self, button):
+        if button == 'spacebar':
+            self.spacebar_pressed = False
         self.track.on_button_up(button)
 
     def on_update(self, time):
