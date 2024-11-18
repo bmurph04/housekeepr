@@ -17,6 +17,8 @@ from track import Track
 from player import Player
 from song_data import SongData
 
+from sprite import Sprite
+
 # Track
 # Audio controller
 # Screens: Main menu, game screen, end screen
@@ -61,6 +63,9 @@ class GameScreen(Screen):
 
         self.add_widget(self.note_ps)
 
+        self.sprite = Sprite((Window.width/2 - 200, Window.height/2 - 20), (160, 160), "rorb-anim", 28)
+        self.canvas.add(self.sprite)
+
     def on_key_down(self, keycode, modifiers):
         if keycode[1] == 'p':
             self.globals.audio_controller.toggle()
@@ -81,6 +86,8 @@ class GameScreen(Screen):
         self.player.on_update(time)
         for scene in self.scenes:
             scene.on_update(time)
+
+        self.sprite.on_update(time)
 
     def on_resize(self, win_size):
         self.sun_room_scene.track.on_resize(win_size)
