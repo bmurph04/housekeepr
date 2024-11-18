@@ -32,7 +32,7 @@ class GameScreen(Screen):
         self.scenes = [] # Initialize list of scenes that appear on this screen
         
         # Hard code song data for one screen
-        self.song_data = SongData(gems_file='data/annotations/lofi_gems.txt', cues_file='data/annotations/misc_lvl_cues.txt')
+        self.song_data = SongData(gems_file='data/annotations/misc_lvl_gems.txt', cues_file='data/annotations/misc_lvl_cues.txt')
 
         # Hard code one scene (sun room) for this screen and a corresponding annotations path.
         self.sun_room_scene = SunRoom(scene_pos=(0,0), scene_size=(Window.width, Window.height), song_data=self.song_data, audio_ctrl=globals.audio_controller)
@@ -40,9 +40,6 @@ class GameScreen(Screen):
 
         # TODO: figure this out
         self.note_ps = ParticleSystem("data/particles/stars.pex")
-
-
-
 
         # Add each scene initialized to the canvas
         for scene in self.scenes:

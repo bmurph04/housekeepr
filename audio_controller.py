@@ -8,7 +8,7 @@ class AudioController(object):
         self.mixer = mixer
 
         # song
-        self.bg_track = WaveGenerator(WaveFile("data/audio/inoffensive-lofi.wav"))
+        self.bg_track = WaveGenerator(WaveFile("data/audio/20241114_afxtypebeat.wav"))
         self.miss_fx = WaveGenerator(WaveFile("data/audio/miss_fx.wav"))
         self.mixer.add(self.bg_track)
         self.mixer.add(self.miss_fx)
