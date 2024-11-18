@@ -4,6 +4,7 @@ from kivy.core.window import Window
 from kivy.graphics import Rectangle
 
 from audio_cue import AudioCue
+from sprite import Sprite
 
 class Scene():
     """
@@ -103,12 +104,17 @@ class SunRoom(Scene):
             return self.button_state
         return None
 
-    def on_gem_hit(self, gem_idx, note_ps):
+    def on_gem_hit(self, gem_idx, fx: Sprite):
         gem = self.track.gems[gem_idx]
         gem.on_hit()
-        note_ps.emitter_x = self.button.pos[0]
-        note_ps.emitter_y = self.button.pos[1]
-        note_ps.start(duration=0.05)
+        # fx.emitter_x = self.button.pos[0]
+        # fx.emitter_y = self.button.pos[1]
+        # fx.start(duration=0.05)
+
+        # need to set fx position
+        fx.set_pos(self.track.buttons[0].pos)
+        fx.play()
+
 
     def on_gem_pass(self, gem_idx):
         self.track.gems[gem_idx].on_pass()

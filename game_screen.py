@@ -32,7 +32,7 @@ class GameScreen(Screen):
         self.scenes = [] # Initialize list of scenes that appear on this screen
         
         # Hard code song data for one screen
-        self.song_data = SongData(gems_file='data/annotations/misc_lvl_gems.txt', cues_file='data/annotations/misc_lvl_cues.txt')
+        self.song_data = SongData(gems_file='data/annotations/lofi_gems.txt', cues_file='data/annotations/misc_lvl_cues.txt')
 
         # Hard code one scene (sun room) for this screen and a corresponding annotations path.
         self.sun_room_scene = SunRoom(scene_pos=(0,0), scene_size=(Window.width, Window.height), song_data=self.song_data, audio_ctrl=globals.audio_controller)
@@ -40,8 +40,10 @@ class GameScreen(Screen):
 
         # TODO: figure this out
         self.note_ps = ParticleSystem("data/particles/stars.pex")
-        self.player = Player(self.sun_room_scene.track.gems, globals.audio_controller, self.note_ps)
-        self.player.set_active_scene(self.sun_room_scene)
+
+
+
+        # self.player = Player(self.sun_room_scene.track.gems, globals.audio_controller, self.note_ps)
 
         # Add each scene initialized to the canvas
         for scene in self.scenes:
@@ -63,8 +65,16 @@ class GameScreen(Screen):
 
         self.add_widget(self.note_ps)
 
-        self.sprite = Sprite((Window.width/2 - 200, Window.height/2 - 20), (160, 160), "rorb-anim", 28)
-        self.canvas.add(self.sprite)
+        self.vfx_test = Sprite((Window.width/2 - 200, Window.height/2 - 20), (320, 320), "vfx_ring", 50, True)
+        self.vfx_test.play()
+        # self.canvas.add(self.vfx_test)
+        
+        self.hit_effect = Sprite((Window.width/2, Window.height/2), (320, 320), "vfx_ring", 70, False)
+        self.hit_effect.set_pos(self.sun_room_scene.track.buttons[0].pos)
+        self.canvas.add(self.hit_effect)
+        
+        self.player = Player(self.sun_room_scene.track.gems, globals.audio_controller, self.hit_effect)
+        self.player.set_active_scene(self.sun_room_scene)
 
     def on_key_down(self, keycode, modifiers):
         if keycode[1] == 'p':
@@ -87,7 +97,11 @@ class GameScreen(Screen):
         for scene in self.scenes:
             scene.on_update(time)
 
-        self.sprite.on_update(time)
+        # self.sprite.on_update(time)
+        # self.vfx_test.on_update(time)
+
+        self.hit_effect.on_update(time)
+
 
     def on_resize(self, win_size):
         self.sun_room_scene.track.on_resize(win_size)
