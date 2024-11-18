@@ -43,7 +43,6 @@ class GameScreen(Screen):
 
 
 
-        # self.player = Player(self.sun_room_scene.track.gems, globals.audio_controller, self.note_ps)
 
         # Add each scene initialized to the canvas
         for scene in self.scenes:
@@ -65,14 +64,15 @@ class GameScreen(Screen):
 
         self.add_widget(self.note_ps)
 
-        self.vfx_test = Sprite((Window.width/2 - 200, Window.height/2 - 20), (320, 320), "vfx_ring", 50, True)
+        self.vfx_test = Sprite((Window.width/2 - 200, Window.height/2 - 20), (320, 320), "vfx_ring", 50, loop=True)
         self.vfx_test.play()
-        # self.canvas.add(self.vfx_test)
+        self.canvas.add(self.vfx_test)
         
-        self.hit_effect = Sprite((Window.width/2, Window.height/2), (320, 320), "vfx_ring", 70, False)
+        self.hit_effect = Sprite((Window.width/2, Window.height/2), (320, 320), "vfx_ring", 70, loop=False)
         self.hit_effect.set_pos(self.sun_room_scene.track.buttons[0].pos)
         self.canvas.add(self.hit_effect)
         
+        # self.player = Player(self.sun_room_scene.track.gems, globals.audio_controller, self.note_ps)
         self.player = Player(self.sun_room_scene.track.gems, globals.audio_controller, self.hit_effect)
         self.player.set_active_scene(self.sun_room_scene)
 
@@ -97,9 +97,7 @@ class GameScreen(Screen):
         for scene in self.scenes:
             scene.on_update(time)
 
-        # self.sprite.on_update(time)
-        # self.vfx_test.on_update(time)
-
+        self.vfx_test.on_update(time)
         self.hit_effect.on_update(time)
 
 
