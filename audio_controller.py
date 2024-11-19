@@ -36,6 +36,7 @@ class AudioController(object):
 
     def play_miss_fx(self):
         self.miss_fx = WaveGenerator(WaveFile("data/audio/miss_fx.wav"))
+        self.miss_fx.set_gain(0.3)
         self.mixer.add(self.miss_fx)
         self.miss_fx.reset()
         self.miss_fx.play()
