@@ -1,7 +1,7 @@
 # Handles game logic and keeps track of score.
 # Controls the GameDisplay and AudioCtrl based on what happens
 class Player(object):
-    def __init__(self, gems, audio_ctrl, hit_effect):
+    def __init__(self, gems, audio_ctrl, hit_effect, screen_callback):
         super(Player, self).__init__()
 
         self.active_scene = None
@@ -11,6 +11,7 @@ class Player(object):
         self.gems = gems
         self.audio_ctrl = audio_ctrl
         self.hit_effect = hit_effect
+        self.callback = screen_callback
 
     def set_active_scene(self, scene):
         self.active_scene = scene
@@ -43,6 +44,8 @@ class Player(object):
             self.search_start = hit_idx + 1
             self.audio_ctrl.set_mute(False)
             self.active_scene.on_gem_hit(hit_idx, self.hit_effect)
+            self.callback()
+            self.audio_ctrl.play_hit_fx()
         else:
             self.audio_ctrl.play_miss_fx()
 

@@ -61,7 +61,7 @@ class Sprite(InstructionGroup):
         #TODO: loop things, or not
         if self.looping:
             self.frame = int(( (time.time() - self.startTime) * self.fps)) % len(self.frames)
-        elif self.frame < len(self.frames) - 1:
+        elif self.frame < len(self.frames) - 2:
             self.frame = int(( (time.time() - self.startTime) * self.fps))
         else:
             self.frame = len(self.frames) - 1
