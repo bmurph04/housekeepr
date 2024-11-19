@@ -19,7 +19,7 @@ from song_data import SongData
 
 # VFX
 from sprite import Sprite
-from screen_fx import Vignette
+from screen_fx import Vignette, Laser
 
 # Track
 # Audio controller
@@ -88,6 +88,9 @@ class GameScreen(Screen):
         # vignette = Vignette(color=Color(1, 0.75, 0.3), start_alpha=1, duration=0.9)
         vignette = Vignette(random_color=True, start_alpha=1, duration=1.1)
         self.anim_group.add(vignette)
+
+        laser = Laser(random_color=True, start_alpha=0.6, duration=0.26)
+        self.anim_group.add(laser)
 
     def on_key_down(self, keycode, modifiers):
         if keycode[1] == 'p':

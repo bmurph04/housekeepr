@@ -44,6 +44,7 @@ class AudioController(object):
     def play_hit_fx(self):
         # perhaps color can correspond to one of three sounds ?
         self.hit_fx = WaveGenerator(WaveFile(f"data/audio/dubstep0{random.randint(1, 6)}.wav"))
+        # self.hit_fx = WaveGenerator(WaveFile(f"data/audio/dubstep0{5}.wav"))
         self.hit_fx.set_gain(0.7)
         self.mixer.add(self.hit_fx)
         self.hit_fx.reset()

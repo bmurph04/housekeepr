@@ -50,3 +50,44 @@ class Vignette(InstructionGroup):
 
         if self.time > self.duration:
             return False
+        
+class Laser(InstructionGroup):
+    def __init__(self, pos=(Window.width/12, Window.height/2), size=(100, Window.height), duration=0.4, color=Color(1, 0.5, 0), start_alpha = 0.5, random_color=False):
+        super(Laser, self).__init__()
+        
+        self.pos = pos
+        self.size = size
+        self.startWidth = size[0]
+
+        if random_color:
+            self.color = Color(hsv=(random.random(), 0.6, 1))
+        else:
+            self.color = color
+
+        self.add(self.color)
+        self.alpha = start_alpha
+        self.color.a = start_alpha
+        self.duration = duration
+
+        self.laser = CRectangle(cpos=self.pos, csize=self.size)
+        self.add(self.laser)
+
+        self.alpha_anim = KFAnim((0, start_alpha), (duration, 0))
+        self.width_anim = KFAnim((0, self.startWidth), (duration, self.startWidth * 2))
+
+        self.time = 0
+        self.on_update(0)
+
+
+    def on_update(self, dt):
+
+        alpha = self.alpha_anim.eval(self.time)
+        self.color.a = alpha
+
+        new_width = (self.width_anim.eval(self.time), self.laser.csize[1])
+        self.laser.csize = new_width
+
+        self.time += dt
+
+        if self.time > self.duration:
+            return False
