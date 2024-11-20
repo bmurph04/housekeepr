@@ -61,8 +61,11 @@ class SunRoom(Scene):
         super(SunRoom, self).__init__(scene_pos, scene_size, audio_ctrl)
 
         self.song_data = song_data
-        self.gem_data = self.song_data.get_gem_data()
-        self.cue_data = self.song_data.get_cue_data()
+        self.gem_data = self.song_data.get_gem_data_for_scene(SUN_ROOM)
+        self.cue_data = self.song_data.get_cue_data_for_scene(SUN_ROOM)
+    
+        self.scene_xpos, self.scene_ypos = scene_pos
+        self.scene_width, self.scene_height = scene_size
 
         crop_amnt = 0.25
         self.bg = Rectangle(
@@ -174,8 +177,8 @@ class LaundryRoom(Scene):
         
         # LaundryRoom song data
         self.song_data = song_data
-        self.gem_data = self.song_data.get_gem_data()
-        self.cue_data = self.song_data.get_cue_data()
+        self.gem_data = self.song_data.get_gem_data_for_scene(LAUNDRY_ROOM)
+        self.cue_data = self.song_data.get_cue_data_for_scene(LAUNDRY_ROOM)
     
         self.scene_xpos, self.scene_ypos = scene_pos
         self.scene_width, self.scene_height = scene_size

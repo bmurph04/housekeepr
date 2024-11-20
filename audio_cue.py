@@ -39,7 +39,6 @@ class AudioCue(object):
                         self.cue_data[cue_data_idx][1].pop(idx)
                     # If cue is done (this is the last key time), remove the cue from cue_data
                     else:
-                        print(self.cue_data)
                         self.cue_data.pop(cue_data_idx)
                     
                         
