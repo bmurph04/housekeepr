@@ -13,7 +13,7 @@ class GemDisplay(InstructionGroup):
                    the first timestamp is the time the gem appears on the right side of the screen
                    the next timestamps are the times the gem gets some propagating animation (usually corresponding to the kick drum)
                    the last timestamp is the time the gem overlaps the nowbar
-
+        type: 'sun' or 'laundry'
         The gem moves from the right side of the screen to the nowbar on the left side in multiple phases (hitting beats along the way)
         """
         super(GemDisplay, self).__init__()
@@ -110,7 +110,7 @@ class LaundryGemDisplay(GemDisplay):
 
         The gem moves from the right side of the screen to the nowbar on the left side in multiple phases (hitting beats along the way)
         """
-        super(LaundryGemDisplay, self).__init__()
+        super(LaundryGemDisplay, self).__init__(g_idx, g_lane, key_times, track, ps)
 
         # assert len(key_times) >= 2
         self.g_idx = g_idx
@@ -139,9 +139,9 @@ class LaundryGemDisplay(GemDisplay):
 
         actual_time_span = min(time_span, self.hit_time - self.appear_time)
         start_time = self.hit_time - actual_time_span
-        # if time < start_time:
-        #     xpos = self.x_pos_init
-        #     return xpos
+        if time < start_time:
+            xpos = self.x_pos_init + self.g_lane * 30
+            return xpos
 
         distance_to_cover = self.x_pos_init - self.track.x_left
         xpos = self.x_pos_init - distance_to_cover * (time - start_time) / actual_time_span

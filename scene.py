@@ -4,6 +4,7 @@ from kivy.core.window import Window
 from kivy.graphics import Rectangle
 
 from audio_cue import AudioCue
+from config import SUN_ROOM, LAUNDRY_ROOM
 
 class Scene():
     """
@@ -88,11 +89,22 @@ class SunRoom(Scene):
             (track_xpos, track_ypos),
             (track_width, track_height),
             [self.button],
-            self.song_data.gem_data # Pass in gem data from song_data
+            self.song_data.gem_data, # Pass in gem data from song_data
+            scene_name=SUN_ROOM
         )
         
         # SunRoom cues
-        self.audio_cues = AudioCue(self.cue_data, self.audio_ctrl, bubble_cue_audio_path='data/audio/C4-tone.wav', hit_cue_audio_path='data/audio/C5-tone.wav')
+        self.audio_cues = AudioCue(self.cue_data, self.audio_ctrl, func=self.sun_room_cue)
+
+    def sun_room_cue(self, idx, key_time_windows):
+        # If at the last key_time, which is the hit cue, play hit noise
+        if idx == len(key_time_windows) - 1:
+            self.audio_ctrl.play_audio_cue('data/audio/C5-tone.wav')
+            return False # Cue is over, continue_flag = False
+        # Otherwise play bubble noise
+        else:
+            self.audio_ctrl.play_audio_cue('data/audio/C4-tone.wav')
+            return True # Cue is still going, continue_flag = True
 
     def transform_lane(self, lane):
         return lane
@@ -180,12 +192,19 @@ class LaundryRoom(Scene):
             (track_xpos, track_ypos),
             (track_width, track_height),
             [self.button],
-            self.song_data.gem_data # Pass in gem data from song_data
+            self.song_data.gem_data, # Pass in gem data from song_data
+            scene_name=LAUNDRY_ROOM
         )
         
         # LaundryRoom cues
-        self.audio_cues = AudioCue(self.cue_data, self.audio_ctrl, bubble_cue_audio_path='TODO-path', hit_cue_audio_path='TODO-path')
+        self.audio_cues = AudioCue(self.cue_data, self.audio_ctrl, func=self.laundry_room_cue)
 
+    def laundry_room_cue(self, idx, key_time_windows):
+        # Only one key-time, play audio cue based on what number should be said
+        self.audio_ctrl.play_audio_cue('data/audio/C5-tone.wav')
+        return False
+
+    
     def transform_lane(self, lane):
         return lane
 
