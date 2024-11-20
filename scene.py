@@ -252,7 +252,18 @@ class LaundryRoom(Scene):
         self.track.on_update(time)
         self.audio_cues.on_update(time)
 
-    def on_resize(self, pos, size):
-        pass
-        # TODO: Fix
-        #self.track.on_resize(win_size)
+    def on_resize(self, new_pos, new_size):
+        self.scene_xpos, self.scene_ypos = new_pos
+        self.scene_width, self.scene_height = new_size
+
+        self.bg.pos = (self.scene_xpos, self.scene_ypos)
+        self.bg.size = (self.scene_width, self.scene_height)
+
+        # track_xpos, track_ypos = 100, Window.height/2 - 50 without hard-coded values
+        track_xpos, track_ypos = self.scene_xpos + int(self.scene_width / 12), self.scene_ypos + int(self.scene_height/2) - int(self.scene_height / 18)
+        # track_width = Window.width - 100 without hard-coded values
+        track_width = self.scene_width - 2 * int(self.scene_width / 12)
+        # track_height = 400 without hard-coded value
+        track_height = int(self.scene_height / 2.25)
+
+        self.track.on_resize((track_xpos, track_ypos), (track_width, track_height))

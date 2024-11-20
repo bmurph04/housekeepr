@@ -173,7 +173,7 @@ class GameScreen(Screen):
         self.canvas.add(self.vfx_test)
         
         self.hit_effect = Sprite((Window.width/2, Window.height/2), (320, 320), "vfx_ring", 70, loop=False)
-        self.hit_effect.set_pos(self.scene_display.sun_room_scene.track.buttons[0].pos)
+        self.hit_effect.set_pos(self.scene_display.scenes[0].track.buttons[0].pos)
         self.canvas.add(self.hit_effect)
 
         
@@ -182,8 +182,8 @@ class GameScreen(Screen):
         ##############
 
         # self.player = Player(self.sun_room_scene.track.gems, globals.audio_controller, self.note_ps)
-        self.player = Player(self.scene_display.sun_room_scene.track.gems, globals.audio_controller, self.hit_effect, self.instantiate_screen_fx)
-        self.player.set_active_scene(self.scene_display.sun_room_scene)
+        self.player = Player(self.scene_display.scenes[0].track.gems, globals.audio_controller, self.hit_effect, self.instantiate_screen_fx)
+        self.player.set_active_scene(self.scene_display.scenes[0])
 
         self.on_resize((Window.width, Window.height))
 
