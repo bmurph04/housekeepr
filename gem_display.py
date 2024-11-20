@@ -58,7 +58,7 @@ class GemDisplay(InstructionGroup):
         actual_time_span = min(time_span, self.hit_time - self.appear_time)
         start_time = self.hit_time - actual_time_span
         if time < start_time:
-            xpos = self.x_pos_init if self.g_lane == 0 else self.x_pos_init + 30
+            xpos = self.x_pos_init
             return xpos
 
         distance_to_cover = self.x_pos_init - self.track.pos[0]
@@ -113,14 +113,11 @@ class LaundryGemDisplay(GemDisplay):
         """
         super(LaundryGemDisplay, self).__init__(g_idx, g_lane, key_times, track, ps)
 
-        # assert len(key_times) >= 2
+        assert len(key_times) >= 2
         self.g_idx = g_idx
         self.g_lane = g_lane
 
-        self.appear_time = key_times[0] - 0.25 # appear a bit before the bubbling (on a beat division) to give players a chance + ability to see full bubbling
-        # TODO: should probably also make this hard-coded 0.25 number a proportion of the tempo as well
-        self.hit_time = key_times[-1]
-        self.bubble_times = key_times[:-1] # the timestamps (in seconds) of the gem hitting the track
+        self.key_times = key_times
 
         self.track = track
         self.ps = ps
@@ -135,18 +132,26 @@ class LaundryGemDisplay(GemDisplay):
         self.add(self.ellipse)
 
     def time_to_xpos(self, time):
-        if time < self.appear_time:
-            return -1000 # appears off screen
+        if time < self.key_times[0]:
+            return -1000  # appears off screen
+         
+        if time >= self.key_times[-1] + 0.25:
+            return -1000
 
-        actual_time_span = min(time_span, self.hit_time - self.appear_time)
-        start_time = self.hit_time - actual_time_span
-        if time < start_time:
-            xpos = self.x_pos_init + self.g_lane * 30
-            return xpos
+        # Find the closest preceding key_time
+        current_key_time = self.appear_time
+        for key_time in self.key_times:
+            if time >= key_time:
+                current_key_time = key_time
+            else:
+                break
 
-        distance_to_cover = self.x_pos_init - self.track.pos[0]
-        xpos = self.x_pos_init - distance_to_cover * (time - start_time) / actual_time_span
-        # TODO: don't hard code the 200
-        if xpos < self.track.pos[0] - 200: # this is needed if the scene's position does not touch the left edge of the screen
-            return -1000 # off screen
+        # Calculate the position for the current key_time
+        time_index = (self.key_times).index(current_key_time)
+        total_distance = self.x_pos_init - self.track.pos[0]
+        num_intervals = len(self.bubble_times)
+        distance_per_interval = total_distance / num_intervals
+
+        xpos = self.x_pos_init - distance_per_interval * time_index
+
         return xpos
