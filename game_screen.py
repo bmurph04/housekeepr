@@ -31,7 +31,8 @@ class SceneDisplay(InstructionGroup):
         self.pos_anims = []
         self.size_anims = []
         self.num_visible_scenes = 0
-        self.transition_time = 9999999
+        self.time = 0
+        self.transition_time = 0
         self.song_data = song_data
 
         self.sun_room_scene = SunRoom(
@@ -55,38 +56,71 @@ class SceneDisplay(InstructionGroup):
         self.scenes.append(self.sun_room_scene)
         self.scenes.append(self.living_room_scene)
         self.scenes.append(self.laundry_room_scene)
-        self.anims.append(KFAnim(), KFAnim(), KFAnim())
+        self.pos_anims.extend([KFAnim((0, 0)), KFAnim((0, 0)), KFAnim((0, 0))])
+        self.size_anims.extend([KFAnim((0, 0)), KFAnim((0, 0)), KFAnim((0, 0))])
 
         self.update_visible_scenes(1)
+        self.transition_time = 99999
 
         for scene in self.scenes:
             self.add(scene.bg)
             self.add(scene.track)
 
     def update_visible_scenes(self, num_visible):
-        old_visible = self.num_visible_scenes 
+        old_visible = self.num_visible_scenes
         self.num_visible_scenes = num_visible
         self.transition_time = 0
 
         anim_time = 1
-        self.anims[0] = KFAnim([ # Top left
-            (0, 0 if old_visible == 1 else Window.width/2),
-            (anim_time, 0 if num_visible == 1 else Window.width/2)
-        ])
-        self.anims[0] = KFAnim([ # Bottom
-            (0, 0),
-            (anim_time, 0 if num_visible == 1 else Window.width/2)
-        ])
+        self.pos_anims[0] = KFAnim( # Top left
+            (0, 0, 0 if old_visible == 1 else Window.height/2),
+            (anim_time, 0, 0 if num_visible == 1 else Window.height/2)
+        )
+        self.pos_anims[1] = KFAnim( # Top right
+            (0, Window.width if old_visible < 3 else Window.width/2, Window.height/2),
+            (anim_time, Window.width if num_visible < 3 else Window.width/2, Window.height/2)
+        )
+        self.pos_anims[2] = KFAnim( # Bottom
+            (0, 0, 0),
+            (anim_time, 0, 0)
+        )
+
+        self.size_anims[0] = KFAnim( # Top left
+            (0, Window.width if old_visible < 3 else Window.width/2,
+             Window.height if old_visible == 1 else Window.height/2),
+            (anim_time, Window.width if num_visible < 3 else Window.width/2,
+             Window.height if num_visible == 1 else Window.height/2)
+        )
+        self.size_anims[1] = KFAnim( # Top right
+            (0, 0 if old_visible < 3 else Window.width/2, Window.height/2),
+            (anim_time, 0 if num_visible < 3 else Window.width/2, Window.height/2)
+        )
+        self.size_anims[2] = KFAnim( # Bottom
+            (0, Window.width, 0 if old_visible == 1 else Window.height/2),
+            (anim_time, Window.width, 0 if num_visible == 1 else Window.height/2)
+        )
 
     def on_button_down(self, key):
         for scene in self.scenes:
             scene.on_button_down(key)
+
+        """
+        # Test
+        if key == 'w':
+            self.update_visible_scenes(self.num_visible_scenes + 1)
+        elif key == 's':
+            self.update_visible_scenes(self.num_visible_scenes - 1)
+        """
 
     def on_button_up(self, key):
         for scene in self.scenes:
             scene.on_button_up(key)
 
     def on_update(self, time):
+        dt = time - self.time
+        self.transition_time += dt
+        self.time = time
+
         # Update every track in every scene
         for scene in self.scenes:
             scene.on_update(time)
@@ -94,9 +128,10 @@ class SceneDisplay(InstructionGroup):
         self.on_resize((Window.width, Window.height))
 
     def on_resize(self, win_size):
-        self.scenes[0].on_resize((0, Window.height/2), (Window.width/2, Window.height/2))
-        self.scenes[1].on_resize((Window.width/2, Window.height/2), (Window.width/2, Window.height/2))
-        self.scenes[2].on_resize((0, 0), (Window.width, Window.height/2))
+        for i, scene in enumerate(self.scenes):
+            pos = self.pos_anims[i].eval(self.transition_time)
+            size = self.size_anims[i].eval(self.transition_time)
+            scene.on_resize(pos, size)
 
 
 class GameScreen(Screen):
