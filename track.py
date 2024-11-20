@@ -3,14 +3,16 @@ from kivy.graphics import Color, Rectangle, Line
 
 from imslib.kivyparticle import ParticleSystem
 from song_data import SongData
-from gem_display import GemDisplay
+from gem_display import GemDisplay, LaundryGemDisplay
+from config import SUN_ROOM, LAUNDRY_ROOM
 
 class Track(InstructionGroup):
-    def __init__(self, pos, size, buttons, gem_data):
+    def __init__(self, pos, size, buttons, gem_data, scene_name):
         """
         pos: tuple (x, y) of the lower left corner of the track
         size: tuple (width, height) of the track
         buttons: list of nowbar buttons. Must be InstructionGroup and implement set_pos(), on_button_down(), on_button_up(), on_update()
+        scene_name: Scene object that the track belongs to, determines the gem type to create
         """
         super(Track, self).__init__()
 
@@ -41,7 +43,12 @@ class Track(InstructionGroup):
         self.gems = []
         for gem_info in self.gem_data:
             i, g_lane, key_times = gem_info
-            gem = GemDisplay(i, g_lane, key_times, self) # Create each gem visually from the gem data
+            if scene_name == SUN_ROOM:
+                gem = GemDisplay(i, g_lane, key_times, self)
+            elif scene_name == LAUNDRY_ROOM:
+                gem = LaundryGemDisplay(i, g_lane, key_times, self)
+            else:
+                pass # TODO: living room gems
             self.gems.append(gem)
             self.add(gem)
 

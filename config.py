@@ -7,7 +7,10 @@ freeze_length = 0.05   # length of time (in seconds) that the gem freezes for at
 time_span = 0.25        # length of time (in seconds) that the gem takes to travel from the right side of the screen to the nowbar
 # (Brendon) time_span probably should change depending on each song's tempo so the gem starts moving on some beat division (e.g. starts moving a 16th note before hit_time)
     # probably should be some proportion of the tempo once we generalize it
+
 SUN_ROOM = 0
+LAUNDRY_ROOM = 1
+
 
 lane_to_source = {
     0: 'data/images/LightOrb-Blue-smallres.png',
