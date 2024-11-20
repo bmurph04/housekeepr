@@ -31,7 +31,7 @@ class GemDisplay(InstructionGroup):
         self.ps = ps
 
         self.color = Color(1.0, 1.0, 1.0)
-        self.gem_size = (80, 80)
+        self.gem_size = (160, 160)
         self.ellipse = CRectangle(csize=self.gem_size, source=lane_to_source[self.g_lane])
 
         self.add(self.color)

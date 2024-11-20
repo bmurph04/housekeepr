@@ -1,5 +1,6 @@
 from imslib.wavegen import WaveGenerator
 from imslib.wavesrc import WaveBuffer, WaveFile
+import random
 
 class AudioController(object):
     def __init__(self, mixer):
@@ -8,7 +9,7 @@ class AudioController(object):
         self.mixer = mixer
 
         # song
-        self.bg_track = WaveGenerator(WaveFile("data/audio/misc_lvl_v2.wav"))
+        self.bg_track = WaveGenerator(WaveFile("data/audio/20241114_afxtypebeat.wav"))
         self.miss_fx = WaveGenerator(WaveFile("data/audio/miss_fx.wav"))
         self.mixer.add(self.bg_track)
         self.mixer.add(self.miss_fx)
@@ -35,9 +36,19 @@ class AudioController(object):
 
     def play_miss_fx(self):
         self.miss_fx = WaveGenerator(WaveFile("data/audio/miss_fx.wav"))
+        self.miss_fx.set_gain(0.3)
         self.mixer.add(self.miss_fx)
         self.miss_fx.reset()
         self.miss_fx.play()
+
+    def play_hit_fx(self):
+        # perhaps color can correspond to one of three sounds ?
+        self.hit_fx = WaveGenerator(WaveFile(f"data/audio/dubstep0{random.randint(1, 6)}.wav"))
+        # self.hit_fx = WaveGenerator(WaveFile(f"data/audio/dubstep0{5}.wav"))
+        self.hit_fx.set_gain(0.7)
+        self.mixer.add(self.hit_fx)
+        self.hit_fx.reset()
+        self.hit_fx.play()
     
     def play_audio_cue(self, path):
         self.bubble_cue = WaveGenerator(WaveFile(path))

@@ -5,6 +5,7 @@ from kivy.core.window import Window
 
 from os import listdir
 from os.path import isfile, join
+import time
 
 
 class Sprite(InstructionGroup):
@@ -20,19 +21,36 @@ class Sprite(InstructionGroup):
 
         self.frames = [f"data/images/animation/{anim_folder}/{f}" for f in listdir(f"data/images/animation/{anim_folder}") if isfile(join(f"data/images/animation/{anim_folder}", f))] #list of file paths
         self.frames.sort()
-        self.frame = 0
+        self.frame = len(self.frames) - 1
 
         self.pos = pos
         self.size = size
         self.fps = fps
+        self.looping = loop
 
         self.sprite = CRectangle(cpos=self.pos, csize=self.size, source=self.frames[self.frame])
         self.add(self.sprite)
 
+        self.startTime = time.time()
+
+        self.playing = False
+
     def on_resize(self, win_size):
         pass
 
-    def on_update(self, now_time):
+    def set_pos(self, pos: "tuple"):
+        self.pos = pos
+        self.sprite.cpos = self.pos
+
+    def play(self):
+        self.frame = 0
+        self.startTime = time.time()
+        self.playing = True
+        
+
+    def on_update(self, song_time):
+        if not self.playing:
+            return
         # example: 
         # 10fps, 28 frame animation
         # loops at time== 2.8
@@ -41,7 +59,13 @@ class Sprite(InstructionGroup):
         # loops at time 28/8 == 3.5
 
         #TODO: loop things, or not
-        self.frame = int((now_time * self.fps)) % len(self.frames)
+        if self.looping:
+            self.frame = int(( (time.time() - self.startTime) * self.fps)) % len(self.frames)
+        elif self.frame < len(self.frames) - 2:
+            self.frame = int(( (time.time() - self.startTime) * self.fps))
+        else:
+            self.frame = len(self.frames) - 1
+        
         self.sprite.source = self.frames[self.frame]
 
 

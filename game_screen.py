@@ -3,7 +3,7 @@ from imslib.audio import Audio
 from imslib.mixer import Mixer
 from imslib.wavegen import WaveGenerator
 from imslib.wavesrc import WaveBuffer, WaveFile
-from imslib.gfxutil import topleft_label, resize_topleft_label, CLabelRect, CEllipse, CRectangle, KFAnim
+from imslib.gfxutil import topleft_label, resize_topleft_label, CLabelRect, CEllipse, CRectangle, KFAnim, AnimGroup
 from imslib.kivyparticle import ParticleSystem
 from imslib.screen import Screen
 
@@ -16,6 +16,10 @@ from audio_controller import AudioController
 from track import Track
 from player import Player
 from song_data import SongData
+
+# VFX
+from sprite import Sprite
+from screen_fx import Vignette, Laser
 
 # Track
 # Audio controller
@@ -146,8 +150,6 @@ class GameScreen(Screen):
 
         # TODO: figure this out
         self.note_ps = ParticleSystem("data/particles/stars.pex")
-        self.player = Player(self.scene_display.sun_room_scene.track.gems, globals.audio_controller, self.note_ps)
-        self.player.set_active_scene(self.scene_display.sun_room_scene)
 
         # Add visual mapping directions to colors for the user (can delete later)
         vis_help_x_axis = Line(points=(Window.width - 150, 150, Window.width - 100, 150), width=2.5)
@@ -164,7 +166,34 @@ class GameScreen(Screen):
 
         self.add_widget(self.note_ps)
 
+        ##### VFX ####
+
+        self.vfx_test = Sprite((Window.width/2 - 200, Window.height/2 - 20), (320, 320), "vfx_ring", 50, loop=True)
+        self.vfx_test.play()
+        self.canvas.add(self.vfx_test)
+        
+        self.hit_effect = Sprite((Window.width/2, Window.height/2), (320, 320), "vfx_ring", 70, loop=False)
+        self.hit_effect.set_pos(self.scene_display.sun_room_scene.track.buttons[0].pos)
+        self.canvas.add(self.hit_effect)
+
+        
+        self.anim_group = AnimGroup()
+        self.canvas.add(self.anim_group)
+        ##############
+
+        # self.player = Player(self.sun_room_scene.track.gems, globals.audio_controller, self.note_ps)
+        self.player = Player(self.scene_display.sun_room_scene.track.gems, globals.audio_controller, self.hit_effect, self.instantiate_screen_fx)
+        self.player.set_active_scene(self.scene_display.sun_room_scene)
+
         self.on_resize((Window.width, Window.height))
+
+    def instantiate_screen_fx(self):
+        # vignette = Vignette(color=Color(1, 0.75, 0.3), start_alpha=1, duration=0.9)
+        vignette = Vignette(random_color=True, start_alpha=1, duration=1.1)
+        self.anim_group.add(vignette)
+
+        laser = Laser(random_color=True, start_alpha=0.6, duration=0.26)
+        self.anim_group.add(laser)
 
     def on_key_down(self, keycode, modifiers):
         if keycode[1] == 'p':
@@ -182,6 +211,12 @@ class GameScreen(Screen):
         self.globals.on_update()
         self.player.on_update(time)
         self.scene_display.on_update(time)
+
+        # vfx update
+        self.vfx_test.on_update(time)
+        self.hit_effect.on_update(time)
+        self.anim_group.on_update()
+
 
     def on_resize(self, win_size):
         self.scene_display.on_resize(win_size)

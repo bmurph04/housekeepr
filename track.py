@@ -23,7 +23,7 @@ class Track(InstructionGroup):
         self.lines = []
 
         # Highlight the track boundaries
-        self.border_color = Color(hsv=(0, 0, 1), a=0.2)
+        self.border_color = Color(hsv=(0, 0, 1), a=0.05)
         self.border = Rectangle()
         self.add(self.border_color)
         self.add(self.border)
