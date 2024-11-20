@@ -30,12 +30,10 @@ class GemDisplay(InstructionGroup):
         self.track = track
         self.ps = ps
 
-        self.x_pos_init = self.track.x_right
-
         self.color = Color(1.0, 1.0, 1.0)
         self.gem_size = (80, 80)
         self.ellipse = CRectangle(csize=self.gem_size, source=lane_to_source[self.g_lane])
-        
+
         self.add(self.color)
         self.add(self.ellipse)
 
@@ -63,7 +61,7 @@ class GemDisplay(InstructionGroup):
             xpos = self.x_pos_init
             return xpos
 
-        distance_to_cover = self.x_pos_init - self.track.x_left
+        distance_to_cover = self.x_pos_init - self.track.pos[0]
         xpos = self.x_pos_init - distance_to_cover * (time - start_time) / actual_time_span
         return xpos
 
@@ -85,6 +83,9 @@ class GemDisplay(InstructionGroup):
         return self.g_lane
 
     def on_update(self, now_time):
+        # Update init pos in case of resize
+        self.x_pos_init = self.track.pos[0] + self.track.size[0]
+
         # update animations
         self.time_to_animation(now_time)
 
