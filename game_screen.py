@@ -21,7 +21,7 @@ from song_data import SongData
 # Audio controller
 # Screens: Main menu, game screen, end screen
 from button_display import ButtonDisplay
-from scene import SunRoom
+from scene import SunRoom, LaundryRoom
 
 class GameScreen(Screen):
     def __init__(self, globals, **kwargs):
@@ -30,11 +30,24 @@ class GameScreen(Screen):
         self.scenes = [] # Initialize list of scenes that appear on this screen
         
         # Hard code song data for one screen
-        self.song_data = SongData(gems_file='data/annotations/misc_lvl_gems.txt', cues_file='data/annotations/misc_lvl_cues.txt')
+        # self.song_data = SongData(gems_file='data/annotations/misc_lvl_gems.txt', cues_file='data/annotations/misc_lvl_cues.txt')
+        self.song_data = SongData(gems_file='data/annotations/epiano_gems.txt', cues_file='data/annotations/misc_lvl_cues.txt')
 
         # Hard code one scene (sun room) for this screen and a corresponding annotations path.
-        self.sun_room_scene = SunRoom(scene_pos=(0,0), scene_size=(Window.width, Window.height), song_data=self.song_data, audio_ctrl=globals.audio_controller)
+        self.sun_room_scene = SunRoom(
+            scene_pos=(0,0),
+            scene_size=(Window.width, Window.height/2),
+            song_data=self.song_data,
+            audio_ctrl=globals.audio_controller
+        )
+        self.laundry_room_scene = LaundryRoom(
+            scene_pos=(Window.width/2,Window.height/2),
+            scene_size=(Window.width/2, Window.height/2),
+            song_data=self.song_data,
+            audio_ctrl=globals.audio_controller
+        )
         self.scenes.append(self.sun_room_scene)
+        self.scenes.append(self.laundry_room_scene)
 
         # TODO: figure this out
         self.note_ps = ParticleSystem("data/particles/stars.pex")
