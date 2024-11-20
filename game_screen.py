@@ -3,7 +3,7 @@ from imslib.audio import Audio
 from imslib.mixer import Mixer
 from imslib.wavegen import WaveGenerator
 from imslib.wavesrc import WaveBuffer, WaveFile
-from imslib.gfxutil import topleft_label, resize_topleft_label, CLabelRect, CEllipse, CRectangle
+from imslib.gfxutil import topleft_label, resize_topleft_label, CLabelRect, CEllipse, CRectangle, KFAnim
 from imslib.kivyparticle import ParticleSystem
 from imslib.screen import Screen
 
@@ -23,35 +23,138 @@ from song_data import SongData
 from button_display import ButtonDisplay
 from scene import SunRoom
 
+class SceneDisplay(InstructionGroup):
+    def __init__(self, song_data, audio_ctrl):
+        super(SceneDisplay, self).__init__()
+
+        self.scenes = []
+        self.pos_anims = []
+        self.size_anims = []
+        self.num_visible_scenes = 0
+        self.time = 0
+        self.transition_time = 0
+        self.song_data = song_data
+
+        self.sun_room_scene = SunRoom(
+            scene_pos=(0, 0),
+            scene_size=(0, 0),
+            song_data=self.song_data,
+            audio_ctrl=audio_ctrl
+        )
+        self.living_room_scene = SunRoom(
+            scene_pos=(0, 0),
+            scene_size=(0, 0),
+            song_data=self.song_data,
+            audio_ctrl=audio_ctrl
+        )
+        self.laundry_room_scene = SunRoom(
+            scene_pos=(0, 0),
+            scene_size=(0, 0),
+            song_data=self.song_data,
+            audio_ctrl=audio_ctrl
+        )
+        self.scenes.append(self.sun_room_scene)
+        self.scenes.append(self.living_room_scene)
+        self.scenes.append(self.laundry_room_scene)
+        self.pos_anims.extend([KFAnim((0, 0)), KFAnim((0, 0)), KFAnim((0, 0))])
+        self.size_anims.extend([KFAnim((0, 0)), KFAnim((0, 0)), KFAnim((0, 0))])
+
+        self.update_visible_scenes(1)
+        self.transition_time = 99999
+
+        for scene in self.scenes:
+            self.add(scene.bg)
+            self.add(scene.track)
+
+    def update_visible_scenes(self, num_visible):
+        old_visible = self.num_visible_scenes
+        self.num_visible_scenes = num_visible
+        self.transition_time = 0
+
+        anim_time = 1
+        self.pos_anims[0] = KFAnim( # Top left
+            (0, 0, 0 if old_visible == 1 else Window.height/2),
+            (anim_time, 0, 0 if num_visible == 1 else Window.height/2)
+        )
+        self.pos_anims[1] = KFAnim( # Top right
+            (0, Window.width if old_visible < 3 else Window.width/2, Window.height/2),
+            (anim_time, Window.width if num_visible < 3 else Window.width/2, Window.height/2)
+        )
+        self.pos_anims[2] = KFAnim( # Bottom
+            (0, 0, 0),
+            (anim_time, 0, 0)
+        )
+
+        self.size_anims[0] = KFAnim( # Top left
+            (0, Window.width if old_visible < 3 else Window.width/2,
+             Window.height if old_visible == 1 else Window.height/2),
+            (anim_time, Window.width if num_visible < 3 else Window.width/2,
+             Window.height if num_visible == 1 else Window.height/2)
+        )
+        self.size_anims[1] = KFAnim( # Top right
+            (0, 0 if old_visible < 3 else Window.width/2, Window.height/2),
+            (anim_time, 0 if num_visible < 3 else Window.width/2, Window.height/2)
+        )
+        self.size_anims[2] = KFAnim( # Bottom
+            (0, Window.width, 0 if old_visible == 1 else Window.height/2),
+            (anim_time, Window.width, 0 if num_visible == 1 else Window.height/2)
+        )
+
+    def on_button_down(self, key):
+        for scene in self.scenes:
+            scene.on_button_down(key)
+
+        """
+        # Test
+        if key == 'w':
+            self.update_visible_scenes(self.num_visible_scenes + 1)
+        elif key == 's':
+            self.update_visible_scenes(self.num_visible_scenes - 1)
+        """
+
+    def on_button_up(self, key):
+        for scene in self.scenes:
+            scene.on_button_up(key)
+
+    def on_update(self, time):
+        dt = time - self.time
+        self.transition_time += dt
+        self.time = time
+
+        # Update every track in every scene
+        for scene in self.scenes:
+            scene.on_update(time)
+
+        self.on_resize((Window.width, Window.height))
+
+    def on_resize(self, win_size):
+        for i, scene in enumerate(self.scenes):
+            pos = self.pos_anims[i].eval(self.transition_time)
+            size = self.size_anims[i].eval(self.transition_time)
+            scene.on_resize(pos, size)
+
+
 class GameScreen(Screen):
     def __init__(self, globals, **kwargs):
         super(GameScreen, self).__init__(always_update=False, **kwargs)
 
-        self.scenes = [] # Initialize list of scenes that appear on this screen
-        
         # Hard code song data for one screen
         self.song_data = SongData(gems_file='data/annotations/misc_lvl_gems.txt', cues_file='data/annotations/misc_lvl_cues.txt')
 
-        # Hard code one scene (sun room) for this screen and a corresponding annotations path.
-        self.sun_room_scene = SunRoom(scene_pos=(0,0), scene_size=(Window.width, Window.height), song_data=self.song_data, audio_ctrl=globals.audio_controller)
-        self.scenes.append(self.sun_room_scene)
+        self.scene_display = SceneDisplay(self.song_data, globals.audio_controller)
+        self.canvas.add(self.scene_display)
 
         # TODO: figure this out
         self.note_ps = ParticleSystem("data/particles/stars.pex")
-        self.player = Player(self.sun_room_scene.track.gems, globals.audio_controller, self.note_ps)
-        self.player.set_active_scene(self.sun_room_scene)
+        self.player = Player(self.scene_display.sun_room_scene.track.gems, globals.audio_controller, self.note_ps)
+        self.player.set_active_scene(self.scene_display.sun_room_scene)
 
-        # Add each scene initialized to the canvas
-        for scene in self.scenes:
-            self.canvas.add(scene.bg)
-            self.canvas.add(scene.track)
-            
         # Add visual mapping directions to colors for the user (can delete later)
         vis_help_x_axis = Line(points=(Window.width - 150, 150, Window.width - 100, 150), width=2.5)
         vis_help_y_axis = Line(points=(Window.width - 150, 100, Window.width - 150, 200), width=2.5)
         self.canvas.add(vis_help_x_axis)
         self.canvas.add(vis_help_y_axis)
-        
+
         blue_orb = CRectangle(cpos=(Window.width-150, 200), csize=(50,50), source='data/images/LightOrb-Blue.png')
         green_orb = CRectangle(cpos=(Window.width-100, 150), csize=(50,50), source='data/images/LightOrb-Green.png')
         red_orb = CRectangle(cpos=(Window.width-150, 100), csize=(50,50), source='data/images/LightOrb-Red.png')
@@ -61,26 +164,24 @@ class GameScreen(Screen):
 
         self.add_widget(self.note_ps)
 
+        self.on_resize((Window.width, Window.height))
+
     def on_key_down(self, keycode, modifiers):
         if keycode[1] == 'p':
             self.globals.audio_controller.toggle()
         else:
             self.player.on_button_down(keycode[1])
-            for scene in self.scenes:
-                scene.on_button_down(keycode[1])
+            self.scene_display.on_button_down(keycode[1])
 
     def on_key_up(self, keycode):
         self.player.on_button_up(keycode[1])
-        for scene in self.scenes:
-            scene.on_button_up(keycode[1])
+        self.scene_display.on_button_up(keycode[1])
 
     def on_update(self):
         time = self.globals.audio_controller.get_time() # time of song in seconds
         self.globals.on_update()
-        # Update every track in every scene
         self.player.on_update(time)
-        for scene in self.scenes:
-            scene.on_update(time)
+        self.scene_display.on_update(time)
 
     def on_resize(self, win_size):
-        self.sun_room_scene.track.on_resize(win_size)
+        self.scene_display.on_resize(win_size)

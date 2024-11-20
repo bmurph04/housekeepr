@@ -57,42 +57,32 @@ class SunRoom(Scene):
     """
     def __init__(self, scene_pos, scene_size, song_data, audio_ctrl):
         super(SunRoom, self).__init__(scene_pos, scene_size, audio_ctrl)
-        
-        # SunRoom song data
+
         self.song_data = song_data
         self.gem_data = self.song_data.get_gem_data()
         self.cue_data = self.song_data.get_cue_data()
-    
-        self.scene_xpos, self.scene_ypos = scene_pos
-        self.scene_width, self.scene_height = scene_size
 
-        # SunRoom background
-        self.bg = Rectangle(source='data/images/bg_1-large.png', pos=(self.scene_xpos, self.scene_ypos), size=(self.scene_width, self.scene_height))
+        crop_amnt = 0.25
+        self.bg = Rectangle(
+            source='data/images/bg_1-large.png',
+            #tex_coords=[0, 1.0 - crop_amnt, 1.0, 1.0 - crop_amnt, 1.0, crop_amnt, 0, crop_amnt],
+        )
 
-        # SunRoom track
-
-        # track_xpos, track_ypos = 100, Window.height/2 - 50 without hard-coded values
-        track_xpos, track_ypos = self.scene_xpos + int(self.scene_width / 12), self.scene_ypos + int(self.scene_height/2) - int(self.scene_height / 18)
-        # track_width = Window.width - 100 without hard-coded values
-        track_width = self.scene_width - 2 * int(self.scene_width / 12)
-        # track_height = 400 without hard-coded value
-        track_height = int(self.scene_height / 2.25)
-
-        # SunRoom track button
         self.button = ButtonDisplay(pos=(0, 0), key='spacebar')
         self.button_state = 0
         self.button.color.rgb = (1.0, 0.0, 0.0)
         self.spacebar_pressed = False
 
         self.track = Track(
-            (track_xpos, track_ypos),
-            (track_width, track_height),
+            (0, 0),
+            (0, 0),
             [self.button],
             self.song_data.gem_data # Pass in gem data from song_data
         )
-        
-        # SunRoom cues
+
         self.audio_cues = AudioCue(self.cue_data, self.audio_ctrl, bubble_cue_audio_path='data/audio/C4-tone.wav', hit_cue_audio_path='data/audio/C5-tone.wav')
+
+        self.on_resize(scene_pos, scene_size)
 
     def transform_lane(self, lane):
         return lane
@@ -139,5 +129,18 @@ class SunRoom(Scene):
         self.track.on_update(time)
         self.audio_cues.on_update(time)
 
-    def on_resize(self, win_size):
-        self.track.on_resize(win_size)
+    def on_resize(self, new_pos, new_size):
+        self.scene_xpos, self.scene_ypos = new_pos
+        self.scene_width, self.scene_height = new_size
+
+        self.bg.pos = (self.scene_xpos, self.scene_ypos)
+        self.bg.size = (self.scene_width, self.scene_height)
+
+        # track_xpos, track_ypos = 100, Window.height/2 - 50 without hard-coded values
+        track_xpos, track_ypos = self.scene_xpos + int(self.scene_width / 12), self.scene_ypos + int(self.scene_height/2) - int(self.scene_height / 18)
+        # track_width = Window.width - 100 without hard-coded values
+        track_width = self.scene_width - 2 * int(self.scene_width / 12)
+        # track_height = 400 without hard-coded value
+        track_height = int(self.scene_height / 2.25)
+
+        self.track.on_resize((track_xpos, track_ypos), (track_width, track_height))
