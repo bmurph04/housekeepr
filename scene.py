@@ -5,7 +5,7 @@ from kivy.graphics import Rectangle
 
 from audio_cue import AudioCue
 from sprite import Sprite
-from config import SUN_ROOM, LAUNDRY_ROOM
+from config import SUN_ROOM, LAUNDRY_ROOM, LIVING_ROOM
 
 class Scene():
     """
@@ -252,6 +252,118 @@ class LaundryRoom(Scene):
         self.track.on_update(time)
         self.audio_cues.on_update(time)
 
+    def on_resize(self, new_pos, new_size):
+        self.scene_xpos, self.scene_ypos = new_pos
+        self.scene_width, self.scene_height = new_size
+
+        self.bg.pos = (self.scene_xpos, self.scene_ypos)
+        self.bg.size = (self.scene_width, self.scene_height)
+
+        # track_xpos, track_ypos = 100, Window.height/2 - 50 without hard-coded values
+        track_xpos, track_ypos = self.scene_xpos + int(self.scene_width / 12), self.scene_ypos + int(self.scene_height/2) - int(self.scene_height / 18)
+        # track_width = Window.width - 100 without hard-coded values
+        track_width = self.scene_width - 2 * int(self.scene_width / 12)
+        # track_height = 400 without hard-coded value
+        track_height = int(self.scene_height / 2.25)
+
+        self.track.on_resize((track_xpos, track_ypos), (track_width, track_height))
+
+class LivingRoom(Scene):
+    """
+    Class defining the LivingRoom scene's visual/gameplay elements.
+
+    """
+    def __init__(self, scene_pos, scene_size, song_data, audio_ctrl):
+        super(LivingRoom, self).__init__(scene_pos, scene_size, audio_ctrl)
+
+        self.song_data = song_data
+        self.gem_data = self.song_data.get_gem_data_for_scene(LIVING_ROOM)
+        self.cue_data = self.song_data.get_cue_data_for_scene(LIVING_ROOM)
+    
+        self.scene_xpos, self.scene_ypos = scene_pos
+        self.scene_width, self.scene_height = scene_size
+
+        crop_amnt = 0.25
+        self.bg = Rectangle(
+            source='data/images/living_room_temp.png',
+            #tex_coords=[0, 1.0 - crop_amnt, 1.0, 1.0 - crop_amnt, 1.0, crop_amnt, 0, crop_amnt],
+        )
+
+        self.button = ButtonDisplay(pos=(0, 0), key='spacebar')
+        self.button_state = 0
+        self.button.color.rgb = (1.0, 0.0, 0.0)
+        self.spacebar_pressed = False
+
+        self.track = Track(
+            (0, 0),
+            (0, 0),
+            [self.button],
+            self.song_data.gem_data, # Pass in gem data
+            scene_name=LIVING_ROOM
+        )
+
+        # LivingRoom cues
+        self.audio_cues = AudioCue(self.cue_data, self.audio_ctrl, func=self.living_room_cue)
+
+        self.on_resize(scene_pos, scene_size)
+
+    def living_room_cue(self, idx, key_time_windows):
+        if idx == len(key_time_windows) - 1:
+            self.audio_ctrl.play_audio_cue('data/audio/C5-tone.wav')
+            return False
+        else:
+            self.audio_ctrl.play_audio_cue('data/audio/C4-tone.wav')
+            return True
+        
+    def transform_lane(self, lane):
+        return lane
+    
+    def get_lane_from_button(self, button):
+        if button == 'spacebar':
+            self.spacebar_pressed = True
+            return self.button_state
+        return None
+    
+    def on_gem_hit(self, gem_idx, fx: Sprite):
+        gem = self.track.gems[gem_idx]
+        gem.on_hit()
+        # fx.emitter_x = self.button.pos[0]
+        # fx.emitter_y = self.button.pos[1]
+        # fx.start(duration=0.05)
+
+        # need to set fx position
+        fx.set_pos(self.track.buttons[0].pos)
+        fx.play()
+
+    def on_gem_pass(self, gem_idx):
+        self.track.gems[gem_idx].on_pass()
+
+    def on_button_down(self, button):
+        if self.spacebar_pressed == True:
+            pass # Don't change color if spacebar is pressed
+        elif button == 'up':
+            self.button_state = 0
+            self.button.color.rgb = (0.0, 0.0, 1.0)
+        elif button == 'right':
+            self.button_state = 1
+            self.button.color.rgb = (0.0, 1.0, 0.0)
+        elif button == 'down':
+            self.button_state = 2
+            self.button.color.rgb = (1.0, 0.0, 0.0)
+        elif button == 'left':
+            self.button_state = 3
+            self.button.color.rgb = (1.0, 1.0, 0.0)
+        self.track.on_button_down(button)
+    
+    def on_button_up(self, button):
+        if button == 'spacebar':
+            self.spacebar_pressed = False
+        self.track.on_button_up(button)
+
+    def on_update(self, time):
+        self.track.on_update(time)
+        self.audio_cues.on_update(time)
+    
     def on_resize(self, new_pos, new_size):
         self.scene_xpos, self.scene_ypos = new_pos
         self.scene_width, self.scene_height = new_size
