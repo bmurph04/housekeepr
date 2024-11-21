@@ -145,7 +145,7 @@ class GameScreen(Screen):
 
         self.sun_song_data = SongData(gems_file='data/annotations/misc_lvl_gems.txt', cues_file='data/annotations/misc_lvl_cues.txt')
         self.laundry_song_data = SongData(gems_file='data/annotations/epiano_gems.txt', cues_file='data/annotations/epiano_cues.txt')
-        self.living_song_data = SongData(gems_file='data/annotations/lofi_gems.txt', cues_file='data/annotations/lofi_cues.txt')
+        self.living_song_data = SongData(gems_file='data/annotations/afx_gems.txt', cues_file='data/annotations/afx_cues.txt')
 
         self.scene_display = SceneDisplay(self.sun_song_data, self.laundry_song_data, self.living_song_data, globals.audio_controller)
         self.canvas.add(self.scene_display)

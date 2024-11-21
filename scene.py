@@ -308,11 +308,9 @@ class LivingRoom(Scene):
         self.on_resize(scene_pos, scene_size)
 
     def living_room_cue(self, idx, key_time_windows):
-        # If at the last key_time, which is the hit cue, play hit noise
         if idx == len(key_time_windows) - 1:
             self.audio_ctrl.play_audio_cue('data/audio/C5-tone.wav')
             return False
-        # Otherwise play bubble noise
         else:
             self.audio_ctrl.play_audio_cue('data/audio/C4-tone.wav')
             return True
