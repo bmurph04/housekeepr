@@ -37,7 +37,7 @@ class SceneDisplay(InstructionGroup):
         self.num_visible_scenes = 0
         self.time = 0
         self.transition_time = 0
-        
+
         self.sun_song_data = sun_song_data
         self.laundry_song_data = laundry_song_data
 
@@ -47,48 +47,44 @@ class SceneDisplay(InstructionGroup):
             song_data=self.sun_song_data,
             audio_ctrl=audio_ctrl
         )
+        self.laundry_room_scene = LaundryRoom(
+            scene_pos=(Window.width/2, Window.height/2),
+            scene_size=(Window.width/2, Window.height/2),
+            song_data=self.laundry_song_data,
+            audio_ctrl=audio_ctrl
+        )
         self.living_room_scene = SunRoom(
             scene_pos=(0, 0),
             scene_size=(0, 0),
             song_data=self.sun_song_data,
             audio_ctrl=audio_ctrl
         )
-        self.laundry_room_scene = LaundryRoom(
-            scene_pos=(Window.width/2,Window.height/2),
-            scene_size=(Window.width/2, Window.height/2),
-            song_data=self.laundry_song_data,
-            audio_ctrl=audio_ctrl
-        )
         self.scenes.append(self.sun_room_scene)
-        self.scenes.append(self.living_room_scene)
         self.scenes.append(self.laundry_room_scene)
+        self.scenes.append(self.living_room_scene)
         self.pos_anims.extend([KFAnim((0, 0)), KFAnim((0, 0)), KFAnim((0, 0))])
         self.size_anims.extend([KFAnim((0, 0)), KFAnim((0, 0)), KFAnim((0, 0))])
 
         self.update_visible_scenes(1)
         self.transition_time = 99999
 
-        for scene in self.scenes:
-            self.add(scene.bg)
-            self.add(scene.track)
-
     def update_visible_scenes(self, num_visible):
         old_visible = self.num_visible_scenes
         self.num_visible_scenes = num_visible
         self.transition_time = 0
 
-        anim_time = 1
+        anim_time = 0.75
         self.pos_anims[0] = KFAnim( # Top left
             (0, 0, 0 if old_visible == 1 else Window.height/2),
             (anim_time, 0, 0 if num_visible == 1 else Window.height/2)
         )
-        self.pos_anims[1] = KFAnim( # Top right
-            (0, Window.width if old_visible < 3 else Window.width/2, Window.height/2),
-            (anim_time, Window.width if num_visible < 3 else Window.width/2, Window.height/2)
-        )
-        self.pos_anims[2] = KFAnim( # Bottom
+        self.pos_anims[1] = KFAnim( # Bottom
             (0, 0, 0),
             (anim_time, 0, 0)
+        )
+        self.pos_anims[2] = KFAnim( # Top right
+            (0, Window.width if old_visible < 3 else Window.width/2, Window.height/2),
+            (anim_time, Window.width if num_visible < 3 else Window.width/2, Window.height/2)
         )
 
         self.size_anims[0] = KFAnim( # Top left
@@ -97,14 +93,24 @@ class SceneDisplay(InstructionGroup):
             (anim_time, Window.width if num_visible < 3 else Window.width/2,
              Window.height if num_visible == 1 else Window.height/2)
         )
-        self.size_anims[1] = KFAnim( # Top right
-            (0, 0 if old_visible < 3 else Window.width/2, Window.height/2),
-            (anim_time, 0 if num_visible < 3 else Window.width/2, Window.height/2)
-        )
-        self.size_anims[2] = KFAnim( # Bottom
+        self.size_anims[1] = KFAnim( # Bottom
             (0, Window.width, 0 if old_visible == 1 else Window.height/2),
             (anim_time, Window.width, 0 if num_visible == 1 else Window.height/2)
         )
+        self.size_anims[2] = KFAnim( # Top right
+            (0, 0 if old_visible < 3 else Window.width/2, Window.height/2),
+            (anim_time, 0 if num_visible < 3 else Window.width/2, Window.height/2)
+        )
+
+        for i, scene in enumerate(self.scenes):
+            if scene.bg not in self.children:
+                self.add(scene.bg)
+
+            if i >= self.num_visible_scenes:
+                if scene.track in self.children:
+                    self.remove(scene.track)
+            elif scene.track not in self.children:
+                self.add(scene.track)
 
     def on_button_down(self, key):
         for scene in self.scenes:
