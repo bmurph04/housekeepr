@@ -21,12 +21,6 @@ class Scene():
         self.audio_ctrl = audio_ctrl
         self.track = None # Defined within each scene subclass
 
-    def transform_lane(self, lane):
-        """
-        Given a mapped gem lane, return a new lane based on this scene's gem transformation
-        """
-        return lane
-
     def get_lane_from_button(self, button):
         """
         Given an input button, return the lane associated with it or None
@@ -100,9 +94,6 @@ class SunRoom(Scene):
         else:
             self.audio_ctrl.play_audio_cue('data/audio/C4-tone.wav')
             return True # Cue is still going, continue_flag = True
-
-    def transform_lane(self, lane):
-        return lane
 
     def get_lane_from_button(self, button):
         if button == 'spacebar':
@@ -221,9 +212,6 @@ class LaundryRoom(Scene):
         self.audio_ctrl.play_audio_cue('data/audio/C5-tone.wav')
         return False
 
-    def transform_lane(self, lane):
-        return lane
-
     def get_lane_from_button(self, button):
         if button == 'left':
             return 0
@@ -305,9 +293,6 @@ class LivingRoom(Scene):
         else:
             self.audio_ctrl.play_audio_cue('data/audio/C4-tone.wav')
             return True
-        
-    def transform_lane(self, lane):
-        return lane
     
     def get_lane_from_button(self, button):
         if button == 'spacebar':

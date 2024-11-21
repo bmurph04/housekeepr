@@ -29,7 +29,7 @@ class Player(object):
         for i in range(self.search_start, len(self.gems)):
             gem = self.gems[i]
 
-            g_lane = self.active_scene.transform_lane(gem.get_lane())
+            g_lane = gem.get_lane()
             if g_lane is None or lane != g_lane:
                 continue
 
