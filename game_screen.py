@@ -25,10 +25,10 @@ from screen_fx import Vignette, Laser
 # Audio controller
 # Screens: Main menu, game screen, end screen
 from button_display import ButtonDisplay
-from scene import SunRoom, LaundryRoom
+from scene import SunRoom, LaundryRoom, LivingRoom
 
 class SceneDisplay(InstructionGroup):
-    def __init__(self, sun_song_data, laundry_song_data, audio_ctrl):
+    def __init__(self, sun_song_data, laundry_song_data, living_song_data, audio_ctrl):
         super(SceneDisplay, self).__init__()
 
         self.scenes = []
@@ -40,28 +40,29 @@ class SceneDisplay(InstructionGroup):
         
         self.sun_song_data = sun_song_data
         self.laundry_song_data = laundry_song_data
+        self.living_song_data = living_song_data
 
-        self.sun_room_scene = SunRoom(
+        # self.sun_room_scene = SunRoom(
+        #     scene_pos=(0, 0),
+        #     scene_size=(0, 0),
+        #     song_data=self.sun_song_data,
+        #     audio_ctrl=audio_ctrl
+        # )
+        self.living_room_scene = LivingRoom(
             scene_pos=(0, 0),
             scene_size=(0, 0),
-            song_data=self.sun_song_data,
+            song_data=self.living_song_data,
             audio_ctrl=audio_ctrl
         )
-        self.living_room_scene = SunRoom(
-            scene_pos=(0, 0),
-            scene_size=(0, 0),
-            song_data=self.sun_song_data,
-            audio_ctrl=audio_ctrl
-        )
-        self.laundry_room_scene = LaundryRoom(
-            scene_pos=(Window.width/2,Window.height/2),
-            scene_size=(Window.width/2, Window.height/2),
-            song_data=self.laundry_song_data,
-            audio_ctrl=audio_ctrl
-        )
-        self.scenes.append(self.sun_room_scene)
+        # self.laundry_room_scene = LaundryRoom(
+        #     scene_pos=(Window.width/2,Window.height/2),
+        #     scene_size=(Window.width/2, Window.height/2),
+        #     song_data=self.laundry_song_data,
+        #     audio_ctrl=audio_ctrl
+        # )
+        # self.scenes.append(self.sun_room_scene)
         self.scenes.append(self.living_room_scene)
-        self.scenes.append(self.laundry_room_scene)
+        # self.scenes.append(self.laundry_room_scene)
         self.pos_anims.extend([KFAnim((0, 0)), KFAnim((0, 0)), KFAnim((0, 0))])
         self.size_anims.extend([KFAnim((0, 0)), KFAnim((0, 0)), KFAnim((0, 0))])
 
@@ -144,8 +145,9 @@ class GameScreen(Screen):
 
         self.sun_song_data = SongData(gems_file='data/annotations/misc_lvl_gems.txt', cues_file='data/annotations/misc_lvl_cues.txt')
         self.laundry_song_data = SongData(gems_file='data/annotations/epiano_gems.txt', cues_file='data/annotations/epiano_cues.txt')
+        self.living_song_data = SongData(gems_file='data/annotations/lofi_gems.txt', cues_file='data/annotations/lofi_cues.txt')
 
-        self.scene_display = SceneDisplay(self.sun_song_data, self.laundry_song_data, globals.audio_controller)
+        self.scene_display = SceneDisplay(self.sun_song_data, self.laundry_song_data, self.living_song_data, globals.audio_controller)
         self.canvas.add(self.scene_display)
 
         # TODO: figure this out

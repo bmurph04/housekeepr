@@ -4,7 +4,7 @@ from kivy.graphics import Color, Rectangle, Line
 from imslib.kivyparticle import ParticleSystem
 from song_data import SongData
 from gem_display import GemDisplay, LaundryGemDisplay
-from config import SUN_ROOM, LAUNDRY_ROOM
+from config import SUN_ROOM, LAUNDRY_ROOM, LIVING_ROOM
 
 class Track(InstructionGroup):
     def __init__(self, pos, size, buttons, gem_data, scene_name):
@@ -47,8 +47,8 @@ class Track(InstructionGroup):
                 gem = GemDisplay(i, g_lane, key_times, self)
             elif scene_name == LAUNDRY_ROOM:
                 gem = LaundryGemDisplay(i, g_lane, key_times, self)
-            else:
-                pass # TODO: living room gems
+            elif scene_name == LIVING_ROOM:
+                gem = GemDisplay(i, g_lane, key_times, self)
             self.gems.append(gem)
             self.add(gem)
 
