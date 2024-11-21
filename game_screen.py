@@ -32,11 +32,10 @@ class SceneDisplay(InstructionGroup):
         super(SceneDisplay, self).__init__()
 
         self.scenes = []
-        self.pos_anims = []
-        self.size_anims = []
         self.num_visible_scenes = 0
         self.time = 0
         self.transition_time = 0
+        self.active_scene = 0
 
         self.sun_song_data = sun_song_data
         self.laundry_song_data = laundry_song_data
@@ -62,8 +61,10 @@ class SceneDisplay(InstructionGroup):
         self.scenes.append(self.sun_room_scene)
         self.scenes.append(self.laundry_room_scene)
         self.scenes.append(self.living_room_scene)
-        self.pos_anims.extend([KFAnim((0, 0)), KFAnim((0, 0)), KFAnim((0, 0))])
-        self.size_anims.extend([KFAnim((0, 0)), KFAnim((0, 0)), KFAnim((0, 0))])
+        self.pos_anims = [KFAnim((0, 0)), KFAnim((0, 0)), KFAnim((0, 0))]
+        self.size_anims = [KFAnim((0, 0)), KFAnim((0, 0)), KFAnim((0, 0))]
+        self.dark_color = Color(0, 0, 0, 0.75)
+        self.overlays = [Rectangle(), Rectangle(), Rectangle()]
 
         self.update_visible_scenes(1)
         self.transition_time = 99999
@@ -102,6 +103,7 @@ class SceneDisplay(InstructionGroup):
             (anim_time, 0 if num_visible < 3 else Window.width/2, Window.height/2)
         )
 
+        # Update visible canvas elements
         for i, scene in enumerate(self.scenes):
             if scene.bg not in self.children:
                 self.add(scene.bg)
@@ -112,10 +114,21 @@ class SceneDisplay(InstructionGroup):
             elif scene.track not in self.children:
                 self.add(scene.track)
 
+        # Restore overlays at the end of the draw list
+        if self.dark_color in self.children:
+            self.remove(self.dark_color)
+        self.add(self.dark_color)
+        for overlay in self.overlays:
+            if overlay in self.children:
+                self.remove(overlay)
+            self.add(overlay)
+
+    def set_active_scene(self, idx):
+        self.active_scene = idx
+
     def on_button_down(self, key):
-        for scene in self.scenes:
-            scene.on_button_down(key)
- 
+        self.scenes[self.active_scene].on_button_down(key)
+
         # Test
         if key == 'w':
             self.update_visible_scenes(self.num_visible_scenes + 1)
@@ -123,8 +136,7 @@ class SceneDisplay(InstructionGroup):
             self.update_visible_scenes(self.num_visible_scenes - 1)
 
     def on_button_up(self, key):
-        for scene in self.scenes:
-            scene.on_button_up(key)
+        self.scenes[self.active_scene].on_button_up(key)
 
     def on_update(self, time):
         dt = time - self.time
@@ -132,16 +144,21 @@ class SceneDisplay(InstructionGroup):
         self.time = time
 
         # Update every track in every scene
-        for scene in self.scenes:
-            scene.on_update(time)
+        self.scenes[self.active_scene].on_update(time)
 
         self.on_resize((Window.width, Window.height))
 
     def on_resize(self, win_size):
         for i, scene in enumerate(self.scenes):
+            overlay = self.overlays[i]
             pos = self.pos_anims[i].eval(self.transition_time)
             size = self.size_anims[i].eval(self.transition_time)
             scene.on_resize(pos, size)
+            if i != self.active_scene:
+                overlay.pos = pos
+                overlay.size = size
+            else:
+                overlay.size = (0, 0)
 
 
 class GameScreen(Screen):
@@ -187,8 +204,7 @@ class GameScreen(Screen):
         self.canvas.add(self.anim_group)
         ##############
 
-        # self.player = Player(self.sun_room_scene.track.gems, globals.audio_controller, self.note_ps)
-        self.player = Player(self.scene_display.scenes[0].track.gems, globals.audio_controller, self.hit_effect, self.instantiate_screen_fx)
+        self.player = Player(globals.audio_controller, self.hit_effect, self.instantiate_screen_fx)
         self.player.set_active_scene(self.scene_display.scenes[0])
 
         self.on_resize((Window.width, Window.height))
@@ -198,15 +214,23 @@ class GameScreen(Screen):
         vignette = Vignette(random_color=True, start_alpha=1, duration=1.1)
         self.anim_group.add(vignette)
 
-        laser = Laser(random_color=True, start_alpha=0.6, duration=0.26)
-        self.anim_group.add(laser)
+        # TODO: revisit
+        #laser = Laser(random_color=True, start_alpha=0.6, duration=0.26)
+        #self.anim_group.add(laser)
 
     def on_key_down(self, keycode, modifiers):
         if keycode[1] == 'p':
             self.globals.audio_controller.toggle()
-        else:
-            self.player.on_button_down(keycode[1])
-            self.scene_display.on_button_down(keycode[1])
+            return
+
+        for i, k in enumerate(['1', '2', '3']):
+            if keycode[1] == k:
+                self.player.set_active_scene(self.scene_display.scenes[i])
+                self.scene_display.set_active_scene(i)
+                break
+
+        self.player.on_button_down(keycode[1])
+        self.scene_display.on_button_down(keycode[1])
 
     def on_key_up(self, keycode):
         self.player.on_button_up(keycode[1])
@@ -222,7 +246,6 @@ class GameScreen(Screen):
         self.vfx_test.on_update(time)
         self.hit_effect.on_update(time)
         self.anim_group.on_update()
-
 
     def on_resize(self, win_size):
         self.scene_display.on_resize(win_size)
