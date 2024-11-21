@@ -174,12 +174,12 @@ class LaundryRoom(Scene):
     """
     def __init__(self, scene_pos, scene_size, song_data, audio_ctrl):
         super(LaundryRoom, self).__init__(scene_pos, scene_size, audio_ctrl)
-        
+
         # LaundryRoom song data
         self.song_data = song_data
         self.gem_data = self.song_data.get_gem_data_for_scene(LAUNDRY_ROOM)
         self.cue_data = self.song_data.get_cue_data_for_scene(LAUNDRY_ROOM)
-    
+
         self.scene_xpos, self.scene_ypos = scene_pos
         self.scene_width, self.scene_height = scene_size
 
@@ -196,19 +196,23 @@ class LaundryRoom(Scene):
         track_height = int(self.scene_height / 2.25)
 
         # LaundryRoom track button
-        self.button = ButtonDisplay(pos=(0, 0), key='spacebar')
-        self.button_state = 0
-        self.button.color.rgb = (1.0, 0.0, 0.0)
-        self.spacebar_pressed = False
+        self.buttons = [
+            ButtonDisplay(pos=(0, 0), key='left'),
+            ButtonDisplay(pos=(0, 0), key='up'),
+            ButtonDisplay(pos=(0, 0), key='right')
+        ]
+        self.buttons[0].color.rgb = (1.0, 0.0, 0.0)
+        self.buttons[1].color.rgb = (0.0, 1.0, 0.0)
+        self.buttons[2].color.rgb = (0.0, 0.0, 1.0)
 
         self.track = Track(
             (track_xpos, track_ypos),
             (track_width, track_height),
-            [self.button],
+            self.buttons,
             self.song_data.gem_data, # Pass in gem data from song_data
             scene_name=LAUNDRY_ROOM
         )
-        
+
         # LaundryRoom cues
         self.audio_cues = AudioCue(self.cue_data, self.audio_ctrl, func=self.laundry_room_cue)
 
@@ -217,35 +221,22 @@ class LaundryRoom(Scene):
         self.audio_ctrl.play_audio_cue('data/audio/C5-tone.wav')
         return False
 
-    
     def transform_lane(self, lane):
         return lane
 
     def get_lane_from_button(self, button):
-        if button == 'spacebar':
-            self.spacebar_pressed = True
-            return self.button_state
+        if button == 'left':
+            return 0
+        elif button == 'up':
+            return 1
+        elif button == 'right':
+            return 2
+        return None
 
     def on_button_down(self, button):
-        if self.spacebar_pressed == True:
-            pass # Don't change color if spacebar is pressed
-        elif button == 'up':
-            self.button_state = 0
-            self.button.color.rgb = (0.0, 0.0, 1.0)
-        elif button == 'right':
-            self.button_state = 1
-            self.button.color.rgb = (0.0, 1.0, 0.0)
-        elif button == 'down':
-            self.button_state = 2
-            self.button.color.rgb = (1.0, 0.0, 0.0)
-        elif button == 'left':
-            self.button_state = 3
-            self.button.color.rgb = (1.0, 1.0, 0.0)
         self.track.on_button_down(button)
 
     def on_button_up(self, button):
-        if button == 'spacebar':
-            self.spacebar_pressed = False
         self.track.on_button_up(button)
 
     def on_update(self, time):

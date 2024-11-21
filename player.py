@@ -1,20 +1,22 @@
 # Handles game logic and keeps track of score.
 # Controls the GameDisplay and AudioCtrl based on what happens
 class Player(object):
-    def __init__(self, gems, audio_ctrl, hit_effect, screen_callback):
+    def __init__(self, audio_ctrl, hit_effect, screen_callback):
         super(Player, self).__init__()
 
         self.active_scene = None
+        self.gems = None
+
         self.time = 0
         self.score = 0
         self.search_start = 0
-        self.gems = gems
         self.audio_ctrl = audio_ctrl
         self.hit_effect = hit_effect
         self.callback = screen_callback
 
     def set_active_scene(self, scene):
         self.active_scene = scene
+        self.gems = scene.track.gems
 
     # called by MainWidget
     def on_button_down(self, button):
