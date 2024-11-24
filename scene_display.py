@@ -49,6 +49,8 @@ class SceneDisplay(InstructionGroup):
         self.transition_time = 99999
 
     def update_visible_scenes(self, num_visible):
+        num_visible = min(max(num_visible, 0), len(self.scenes))
+
         old_visible = self.num_visible_scenes
         self.num_visible_scenes = num_visible
         self.transition_time = 0
@@ -106,7 +108,7 @@ class SceneDisplay(InstructionGroup):
             self.add(overlay)
 
     def set_active_scene(self, idx):
-        self.active_scene = idx
+        self.active_scene = min(idx, self.num_visible_scenes - 1)
 
     def on_button_down(self, key):
         self.scenes[self.active_scene].on_button_down(key)
@@ -125,8 +127,9 @@ class SceneDisplay(InstructionGroup):
         self.transition_time += dt
         self.time = time
 
-        # Update every track in every scene
-        self.scenes[self.active_scene].on_update(time, dt)
+        # Update all visible scenes
+        for i in range(self.num_visible_scenes):
+            self.scenes[i].on_update(time, dt)
 
         self.on_resize((Window.width, Window.height))
 

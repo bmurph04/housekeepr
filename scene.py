@@ -22,6 +22,7 @@ class Scene():
         self.scene_pos = scene_pos
         self.scene_size = scene_size
         self.audio_ctrl = audio_ctrl
+        self.is_active = False
         self.track = None # Defined within each scene subclass
         self.meter = None # Defined within each scene subclass
         self.bg = None # Defined within each scene subclass
@@ -53,6 +54,10 @@ class Scene():
         self.trash_meter += dt * self.trash_rate
         self.meter.set_value(self.trash_meter)
         self.meter.on_update(time)
+
+        if self.trash_meter >= trash_limit:
+            # TODO
+            print("GAME OVER")
 
     def on_resize(self, new_pos, new_size):
         pass
@@ -126,6 +131,8 @@ class SunRoom(Scene):
         return [self.track, self.meter] + self.mapping_elems
 
     def on_gem_hit(self, gem_idx, fx: Sprite):
+        self.trash_meter = max(self.trash_meter - 5, 0)
+
         gem = self.track.gems[gem_idx]
         gem.on_hit()
         # fx.emitter_x = self.button.pos[0]
@@ -164,6 +171,8 @@ class SunRoom(Scene):
 
     def on_update(self, time, dt):
         super(SunRoom, self).on_update(time, dt)
+        if not self.is_active:
+            return
         self.track.on_update(time)
         self.audio_cues.on_update(time)
 
@@ -257,6 +266,9 @@ class LaundryRoom(Scene):
     def get_canvas_elements(self):
         return [self.track, self.meter]
 
+    def on_gem_hit(self, gem_idx, fx: Sprite):
+        self.trash_meter = max(self.trash_meter - 1, 0)
+
     def on_button_down(self, button):
         self.track.on_button_down(button)
 
@@ -265,6 +277,8 @@ class LaundryRoom(Scene):
 
     def on_update(self, time, dt):
         super(LaundryRoom, self).on_update(time, dt)
+        if not self.is_active:
+            return
         self.track.on_update(time)
         self.audio_cues.on_update(time)
 
@@ -347,6 +361,8 @@ class LivingRoom(Scene):
         return [self.track, self.meter]
 
     def on_gem_hit(self, gem_idx, fx: Sprite):
+        self.trash_meter = max(self.trash_meter - 1, 0)
+
         gem = self.track.gems[gem_idx]
         gem.on_hit()
         # fx.emitter_x = self.button.pos[0]
@@ -384,6 +400,8 @@ class LivingRoom(Scene):
 
     def on_update(self, time, dt):
         super(LivingRoom, self).on_update(time, dt)
+        if not self.is_active:
+            return
         self.track.on_update(time)
         self.audio_cues.on_update(time)
 

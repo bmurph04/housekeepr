@@ -34,7 +34,8 @@ class Meter(InstructionGroup):
 
         ratio = max(min(val / self.max_val, 1.0), 0.0)
         if ratio >= self.blink_threshold: # Blink once past threshold
-            self.color_anim = KFAnim((0.0, 1.0), (1 - ratio, 0.5))
+            blink_time = max((1 - ratio) * 4, 0.2)
+            self.color_anim = KFAnim((0.0, 0.6), (blink_time, 1.0))
         else:
             self.color_anim = KFAnim((0.0, 1.0), (1.0, 1.0))
 
@@ -42,7 +43,8 @@ class Meter(InstructionGroup):
 
     def on_update(self, time):
         # Mod time such that the blink repeats
-        blink_time = max(self.color_anim.time[-1] * 4, 0.2)
+        # TODO: fix weird anim
+        blink_time = self.color_anim.time[-1] * 2
         self.fg_color.a = self.color_anim.eval(time % blink_time)
 
     def on_resize(self, new_pos, new_size):
