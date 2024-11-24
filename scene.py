@@ -228,9 +228,9 @@ class LaundryRoom(Scene):
 
         # LaundryRoom track button
         self.buttons = [
-            ButtonDisplay(pos=(0, 0), key=None),
-            ButtonDisplay(pos=(0, 0), key=None),
-            ButtonDisplay(pos=(0, 0), key=None)
+            ButtonDisplay(pos=(0, 0), key='down'),
+            ButtonDisplay(pos=(0, 0), key='right'),
+            ButtonDisplay(pos=(0, 0), key='up')
         ]
 
         self.track = Track(
@@ -268,11 +268,11 @@ class LaundryRoom(Scene):
         return False
 
     def get_lane_from_button(self, button):
-        if button == 'left':
+        if button == 'down':
             return 0
-        elif button == 'up':
-            return 1
         elif button == 'right':
+            return 1
+        elif button == 'up':
             return 2
         return None
 
