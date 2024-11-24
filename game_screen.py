@@ -27,8 +27,6 @@ from button_display import ButtonDisplay
 from scene_display import SceneDisplay
 
 
-
-
 class GameScreen(Screen):
     def __init__(self, globals, **kwargs):
         super(GameScreen, self).__init__(always_update=False, **kwargs)

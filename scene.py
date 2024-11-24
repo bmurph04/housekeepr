@@ -1,11 +1,13 @@
 from track import Track
 from button_display import ButtonDisplay
 from kivy.core.window import Window
-from kivy.graphics import Rectangle
+from kivy.graphics import Rectangle, Color
 
 from audio_cue import AudioCue
 from sprite import Sprite
-from config import SUN_ROOM, LAUNDRY_ROOM, LIVING_ROOM
+from meter import Meter
+from config import SUN_ROOM, LAUNDRY_ROOM, LIVING_ROOM, trash_limit
+
 
 class Scene():
     """
@@ -20,12 +22,18 @@ class Scene():
         self.scene_size = scene_size
         self.audio_ctrl = audio_ctrl
         self.track = None # Defined within each scene subclass
+        self.bg = None # Defined within each scene subclass
+        self.trash_meter = 0 # Amount of trash built up
+        self.trash_rate = 1 # Amount of trash gained per second
 
     def get_lane_from_button(self, button):
         """
         Given an input button, return the lane associated with it or None
         """
         return None
+
+    def get_canvas_elements(self):
+        return []
 
     def on_gem_hit(self, gem_idx, note_ps):
         pass
@@ -39,7 +47,7 @@ class Scene():
     def on_button_up(self, button):
         pass
 
-    def on_update(self, time):
+    def on_update(self, time, dt):
         pass
 
     def on_resize(self, win_size):
@@ -57,7 +65,7 @@ class SunRoom(Scene):
         self.song_data = song_data
         self.gem_data = self.song_data.get_gem_data_for_scene(SUN_ROOM)
         self.cue_data = self.song_data.get_cue_data_for_scene(SUN_ROOM)
-    
+
         self.scene_xpos, self.scene_ypos = scene_pos
         self.scene_width, self.scene_height = scene_size
 
@@ -79,7 +87,8 @@ class SunRoom(Scene):
             self.song_data.gem_data, # Pass in gem data from song_data
             scene_name=SUN_ROOM
         )
-        
+        self.meter = Meter((0, 0), (0, 0), trash_limit, self.trash_meter)
+
         # SunRoom cues
         self.audio_cues = AudioCue(self.cue_data, self.audio_ctrl, func=self.sun_room_cue)
 
@@ -100,6 +109,9 @@ class SunRoom(Scene):
             self.spacebar_pressed = True
             return self.button_state
         return None
+
+    def get_canvas_elements(self):
+        return [self.track, self.meter]
 
     def on_gem_hit(self, gem_idx, fx: Sprite):
         gem = self.track.gems[gem_idx]
@@ -138,7 +150,9 @@ class SunRoom(Scene):
             self.spacebar_pressed = False
         self.track.on_button_up(button)
 
-    def on_update(self, time):
+    def on_update(self, time, dt):
+        self.trash_meter += dt * self.trash_rate
+        self.meter.set_value(self.trash_meter)
         self.track.on_update(time)
         self.audio_cues.on_update(time)
 
@@ -155,8 +169,13 @@ class SunRoom(Scene):
         track_width = self.scene_width - 2 * int(self.scene_width / 12)
         # track_height = 400 without hard-coded value
         track_height = int(self.scene_height / 2.25)
-
         self.track.on_resize((track_xpos, track_ypos), (track_width, track_height))
+
+        meter_xpos, meter_ypos = self.scene_xpos + 50, self.scene_ypos + 50
+        meter_width = self.scene_width / 20
+        meter_height = self.scene_height / 4
+        self.meter.on_resize((meter_xpos, meter_ypos), (meter_width, meter_height))
+
 
 class LaundryRoom(Scene):
     """
@@ -221,13 +240,17 @@ class LaundryRoom(Scene):
             return 2
         return None
 
+    def get_canvas_elements(self):
+        return [self.track]
+
     def on_button_down(self, button):
         self.track.on_button_down(button)
 
     def on_button_up(self, button):
         self.track.on_button_up(button)
 
-    def on_update(self, time):
+    def on_update(self, time, dt):
+        self.trash_meter += dt * self.trash_rate
         self.track.on_update(time)
         self.audio_cues.on_update(time)
 
@@ -293,13 +316,16 @@ class LivingRoom(Scene):
         else:
             self.audio_ctrl.play_audio_cue('data/audio/C4-tone.wav')
             return True
-    
+
     def get_lane_from_button(self, button):
         if button == 'spacebar':
             self.spacebar_pressed = True
             return self.button_state
         return None
-    
+
+    def get_canvas_elements(self):
+        return [self.track]
+
     def on_gem_hit(self, gem_idx, fx: Sprite):
         gem = self.track.gems[gem_idx]
         gem.on_hit()
@@ -336,7 +362,8 @@ class LivingRoom(Scene):
             self.spacebar_pressed = False
         self.track.on_button_up(button)
 
-    def on_update(self, time):
+    def on_update(self, time, dt):
+        self.trash_meter += dt * self.trash_rate
         self.track.on_update(time)
         self.audio_cues.on_update(time)
     
