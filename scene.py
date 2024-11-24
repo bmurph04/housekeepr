@@ -22,6 +22,7 @@ class Scene():
         self.scene_size = scene_size
         self.audio_ctrl = audio_ctrl
         self.track = None # Defined within each scene subclass
+        self.meter = None # Defined within each scene subclass
         self.bg = None # Defined within each scene subclass
         self.trash_meter = 0 # Amount of trash built up
         self.trash_rate = 1 # Amount of trash gained per second
@@ -48,9 +49,11 @@ class Scene():
         pass
 
     def on_update(self, time, dt):
-        pass
+        self.trash_meter += dt * self.trash_rate
+        self.meter.set_value(self.trash_meter)
+        self.meter.on_update(time)
 
-    def on_resize(self, win_size):
+    def on_resize(self, new_pos, new_size):
         pass
 
 
@@ -151,12 +154,12 @@ class SunRoom(Scene):
         self.track.on_button_up(button)
 
     def on_update(self, time, dt):
-        self.trash_meter += dt * self.trash_rate
-        self.meter.set_value(self.trash_meter)
+        super(SunRoom, self).on_update(time, dt)
         self.track.on_update(time)
         self.audio_cues.on_update(time)
 
     def on_resize(self, new_pos, new_size):
+        super(SunRoom, self).on_resize(new_pos, new_size)
         self.scene_xpos, self.scene_ypos = new_pos
         self.scene_width, self.scene_height = new_size
 
@@ -198,13 +201,6 @@ class LaundryRoom(Scene):
 
         # LaundryRoom track
 
-        # track_xpos, track_ypos = 100, Window.height/2 - 50 without hard-coded values
-        track_xpos, track_ypos = self.scene_xpos + int(self.scene_width / 12), self.scene_ypos + int(self.scene_height/2) - int(self.scene_height / 18)
-        # track_width = Window.width - 100 without hard-coded values
-        track_width = self.scene_width - 2 * int(self.scene_width / 12)
-        # track_height = 400 without hard-coded value
-        track_height = int(self.scene_height / 2.25)
-
         # LaundryRoom track button
         self.buttons = [
             ButtonDisplay(pos=(0, 0), key='left'),
@@ -216,15 +212,18 @@ class LaundryRoom(Scene):
         self.buttons[2].color.rgb = (0.0, 0.0, 1.0)
 
         self.track = Track(
-            (track_xpos, track_ypos),
-            (track_width, track_height),
+            (0, 0),
+            (0, 0),
             self.buttons,
             self.song_data.gem_data, # Pass in gem data from song_data
             scene_name=LAUNDRY_ROOM
         )
+        self.meter = Meter((0, 0), (0, 0), trash_limit, self.trash_meter)
 
         # LaundryRoom cues
         self.audio_cues = AudioCue(self.cue_data, self.audio_ctrl, func=self.laundry_room_cue)
+
+        self.on_resize(scene_pos, scene_size)
 
     def laundry_room_cue(self, idx, key_time_windows):
         # Only one key-time, play audio cue based on what number should be said
@@ -241,7 +240,7 @@ class LaundryRoom(Scene):
         return None
 
     def get_canvas_elements(self):
-        return [self.track]
+        return [self.track, self.meter]
 
     def on_button_down(self, button):
         self.track.on_button_down(button)
@@ -250,11 +249,12 @@ class LaundryRoom(Scene):
         self.track.on_button_up(button)
 
     def on_update(self, time, dt):
-        self.trash_meter += dt * self.trash_rate
+        super(LaundryRoom, self).on_update(time, dt)
         self.track.on_update(time)
         self.audio_cues.on_update(time)
 
     def on_resize(self, new_pos, new_size):
+        super(LaundryRoom, self).on_resize(new_pos, new_size)
         self.scene_xpos, self.scene_ypos = new_pos
         self.scene_width, self.scene_height = new_size
 
@@ -267,8 +267,12 @@ class LaundryRoom(Scene):
         track_width = self.scene_width - 2 * int(self.scene_width / 12)
         # track_height = 400 without hard-coded value
         track_height = int(self.scene_height / 2.25)
-
         self.track.on_resize((track_xpos, track_ypos), (track_width, track_height))
+
+        meter_xpos, meter_ypos = self.scene_xpos + 50, self.scene_ypos + 50
+        meter_width = self.scene_width / 20
+        meter_height = self.scene_height / 4
+        self.meter.on_resize((meter_xpos, meter_ypos), (meter_width, meter_height))
 
 class LivingRoom(Scene):
     """
@@ -303,6 +307,7 @@ class LivingRoom(Scene):
             self.song_data.gem_data, # Pass in gem data
             scene_name=LIVING_ROOM
         )
+        self.meter = Meter((0, 0), (0, 0), trash_limit, self.trash_meter)
 
         # LivingRoom cues
         self.audio_cues = AudioCue(self.cue_data, self.audio_ctrl, func=self.living_room_cue)
@@ -324,7 +329,7 @@ class LivingRoom(Scene):
         return None
 
     def get_canvas_elements(self):
-        return [self.track]
+        return [self.track, self.meter]
 
     def on_gem_hit(self, gem_idx, fx: Sprite):
         gem = self.track.gems[gem_idx]
@@ -356,18 +361,19 @@ class LivingRoom(Scene):
             self.button_state = 3
             self.button.color.rgb = (1.0, 1.0, 0.0)
         self.track.on_button_down(button)
-    
+
     def on_button_up(self, button):
         if button == 'spacebar':
             self.spacebar_pressed = False
         self.track.on_button_up(button)
 
     def on_update(self, time, dt):
-        self.trash_meter += dt * self.trash_rate
+        super(LivingRoom, self).on_update(time, dt)
         self.track.on_update(time)
         self.audio_cues.on_update(time)
-    
+
     def on_resize(self, new_pos, new_size):
+        super(LivingRoom, self).on_resize(new_pos, new_size)
         self.scene_xpos, self.scene_ypos = new_pos
         self.scene_width, self.scene_height = new_size
 
@@ -380,5 +386,9 @@ class LivingRoom(Scene):
         track_width = self.scene_width - 2 * int(self.scene_width / 12)
         # track_height = 400 without hard-coded value
         track_height = int(self.scene_height / 2.25)
-
         self.track.on_resize((track_xpos, track_ypos), (track_width, track_height))
+
+        meter_xpos, meter_ypos = self.scene_xpos + 50, self.scene_ypos + 50
+        meter_width = self.scene_width / 20
+        meter_height = self.scene_height / 4
+        self.meter.on_resize((meter_xpos, meter_ypos), (meter_width, meter_height))

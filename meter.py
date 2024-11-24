@@ -5,13 +5,14 @@ from kivy.graphics import Color, Rectangle
 
 
 class Meter(InstructionGroup):
-    def __init__(self, pos, size, max_val, init_val):
+    def __init__(self, pos, size, max_val, init_val, blink_threshold=0.5):
         super(Meter, self).__init__()
 
         self.pos = pos
         self.size = size
         self.max_val = max_val
         self.val = init_val
+        self.blink_threshold = blink_threshold
 
         self.bg_color = Color(0.3, 0.3, 0.3, 0.8)
         self.bg_rect = Rectangle(pos=pos, size=size)
@@ -24,13 +25,25 @@ class Meter(InstructionGroup):
         self.add(self.fg_rect)
         self.add(Color(1.0, 1.0, 1.0)) # Reset color
 
+        self.color_anim = KFAnim((0.0, 1.0), (1.0, 1.0))
+
         self.set_value(init_val)
 
     def set_value(self, val):
         self.val = val
 
         ratio = max(min(val / self.max_val, 1.0), 0.0)
+        if ratio >= self.blink_threshold: # Blink once past threshold
+            self.color_anim = KFAnim((0.0, 1.0), (1 - ratio, 0.5))
+        else:
+            self.color_anim = KFAnim((0.0, 1.0), (1.0, 1.0))
+
         self.fg_rect.size = (self.size[0], self.size[1] * ratio)
+
+    def on_update(self, time):
+        # Mod time such that the blink repeats
+        blink_time = max(self.color_anim.time[-1] * 4, 0.2)
+        self.fg_color.a = self.color_anim.eval(time % blink_time)
 
     def on_resize(self, new_pos, new_size):
         self.pos = new_pos
