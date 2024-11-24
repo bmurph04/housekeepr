@@ -10,7 +10,6 @@ class Player(object):
 
         self.time = 0
         self.score = 0
-        self.search_start = 0
         self.audio_ctrl = audio_ctrl
         self.hit_effect = hit_effect
         self.callback = screen_callback
@@ -24,18 +23,13 @@ class Player(object):
 
     # called by MainWidget
     def on_button_down(self, button):
-        # if self.active_scene.name == LAUNDRY_ROOM:
-        #     self.search_start, points = self.active_scene.scene_hit(self.time, self.search_start, self.gems, self.hit_effect, self.callback)
-        #     self.score += points
-        #     return
-        
         lane = self.active_scene.get_lane_from_button(button)
         if lane is None:
             return
 
         # Check for correct note
         hit_idx = -1
-        for i in range(self.search_start, len(self.gems)):
+        for i in range(self.active_scene.gem_start, len(self.gems)):
             gem = self.gems[i]
 
             g_lane = gem.get_lane()
@@ -52,7 +46,7 @@ class Player(object):
 
         if hit_idx != -1:
             self.score += 100
-            self.search_start = hit_idx + 1
+            self.active_scene.gem_start = hit_idx + 1
             self.audio_ctrl.set_mute(False)
             self.active_scene.on_gem_hit(hit_idx, self.hit_effect)
             self.callback()
@@ -69,7 +63,7 @@ class Player(object):
         self.time = time
 
         # Check for passed gems
-        for i in range(self.search_start, len(self.gems)):
+        for i in range(self.active_scene.gem_start, len(self.gems)):
             gem = self.gems[i]
             hit_start, hit_end = gem.get_hit_window()
             if self.time <= hit_end:
@@ -78,5 +72,5 @@ class Player(object):
             self.active_scene.on_gem_pass(i)
             self.audio_ctrl.set_mute(True)
             self.audio_ctrl.play_miss_fx()
-            self.search_start = i + 1
+            self.active_scene.gem_start = i + 1
 

@@ -22,6 +22,7 @@ class Scene():
         self.scene_pos = scene_pos
         self.scene_size = scene_size
         self.audio_ctrl = audio_ctrl
+        self.gem_start = 0 # Index of the first gem to search at
         self.is_active = False
         self.track = None # Defined within each scene subclass
         self.meter = None # Defined within each scene subclass
