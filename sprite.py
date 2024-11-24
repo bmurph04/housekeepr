@@ -2,6 +2,7 @@ from imslib.gfxutil import CRectangle
 
 from kivy.graphics.instructions import InstructionGroup
 from kivy.core.window import Window
+from kivy.graphics import Color
 
 from os import listdir
 from os.path import isfile, join
@@ -28,7 +29,9 @@ class Sprite(InstructionGroup):
         self.fps = fps
         self.looping = loop
 
+        self.color = Color(1.0, 1.0, 1.0, 1.0)
         self.sprite = CRectangle(cpos=self.pos, csize=self.size, source=self.frames[self.frame])
+        self.add(self.color)
         self.add(self.sprite)
 
         self.startTime = time.time()

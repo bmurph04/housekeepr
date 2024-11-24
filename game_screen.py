@@ -49,17 +49,12 @@ class GameScreen(Screen):
         self.canvas.add(self.scene_display)
 
         ##### VFX ####
-
-        self.vfx_test = Sprite((Window.width/2 - 200, Window.height/2 - 20), (320, 320), "vfx_ring", 50, loop=True)
-        self.vfx_test.play()
-        self.canvas.add(self.vfx_test)
-
         self.hit_effect = Sprite((Window.width/2, Window.height/2), (320, 320), "vfx_ring", 70, loop=False)
         self.hit_effect.set_pos(self.scene_display.scenes[0].track.buttons[0].pos)
-        self.canvas.add(self.hit_effect)
 
-        self.anim_group = AnimGroup()
-        self.canvas.add(self.anim_group)
+        self.vfx_anim_group = AnimGroup()
+        self.vfx_anim_group.add(self.hit_effect)
+        self.canvas.add(self.vfx_anim_group)
         ##############
 
         self.player = Player(globals.audio_controller, self.hit_effect, self.instantiate_screen_fx)
@@ -70,7 +65,7 @@ class GameScreen(Screen):
     def instantiate_screen_fx(self):
         # vignette = Vignette(color=Color(1, 0.75, 0.3), start_alpha=1, duration=0.9)
         vignette = Vignette(random_color=True, start_alpha=1, duration=1.1)
-        self.anim_group.add(vignette)
+        self.vfx_anim_group.add(vignette)
 
         # TODO: revisit
         #laser = Laser(random_color=True, start_alpha=0.6, duration=0.26)
@@ -109,9 +104,7 @@ class GameScreen(Screen):
                 self.switch_to("gameover")
 
         # vfx update
-        self.vfx_test.on_update(time)
-        self.hit_effect.on_update(time)
-        self.anim_group.on_update()
+        self.vfx_anim_group.on_update()
 
     def on_resize(self, win_size):
         self.scene_display.on_resize(win_size)
