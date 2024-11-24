@@ -10,6 +10,7 @@ time_span = 0.25        # length of time (in seconds) that the gem takes to trav
 
 SUN_ROOM = 0
 LAUNDRY_ROOM = 1
+LIVING_ROOM = 2
 
 
 lane_to_source = {
