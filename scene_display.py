@@ -19,12 +19,12 @@ class SceneDisplay(InstructionGroup):
         self.laundry_song_data = laundry_song_data
         self.living_song_data = living_song_data
 
-        # self.sun_room_scene = SunRoom(
-        #     scene_pos=(0, 0),
-        #     scene_size=(0, 0),
-        #     song_data=self.sun_song_data,
-        #     audio_ctrl=audio_ctrl
-        # )
+        self.sun_room_scene = SunRoom(
+            scene_pos=(0, 0),
+            scene_size=(0, 0),
+            song_data=self.sun_song_data,
+            audio_ctrl=audio_ctrl
+        )
         # self.laundry_room_scene = LaundryRoom(
         #     scene_pos=(0, 0),
         #     scene_size=(0, 0),
@@ -37,7 +37,7 @@ class SceneDisplay(InstructionGroup):
             song_data=self.living_song_data,
             audio_ctrl=audio_ctrl
         )
-        # self.scenes.append(self.sun_room_scene)
+        self.scenes.append(self.sun_room_scene)
         # self.scenes.append(self.laundry_room_scene)
         self.scenes.append(self.living_room_scene)
         self.pos_anims = [KFAnim((0, 0)), KFAnim((0, 0)), KFAnim((0, 0))]
