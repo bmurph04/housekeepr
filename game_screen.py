@@ -32,16 +32,21 @@ class GameScreen(Screen):
     def __init__(self, globals, **kwargs):
         super(GameScreen, self).__init__(always_update=False, **kwargs)
 
+        self.note_ps = ParticleSystem("data/particles/stars.pex")
+        self.add_widget(self.note_ps)
+
+        self.reset(globals)
+
+    def reset(self, globals):
+        globals.audio_controller.reset()
+        self.canvas.clear()
+
         self.sun_song_data = SongData(gems_file='data/annotations/misc_lvl_gems.txt', cues_file='data/annotations/misc_lvl_cues.txt')
         self.laundry_song_data = SongData(gems_file='data/annotations/epiano_gems.txt', cues_file='data/annotations/epiano_cues.txt')
         self.living_song_data = SongData(gems_file='data/annotations/afx_gems.txt', cues_file='data/annotations/afx_cues.txt')
 
         self.scene_display = SceneDisplay(self.sun_song_data, self.laundry_song_data, self.living_song_data, globals.audio_controller)
         self.canvas.add(self.scene_display)
-
-        # TODO: figure this out
-        self.note_ps = ParticleSystem("data/particles/stars.pex")
-        self.add_widget(self.note_ps)
 
         ##### VFX ####
 
@@ -70,6 +75,9 @@ class GameScreen(Screen):
         # TODO: revisit
         #laser = Laser(random_color=True, start_alpha=0.6, duration=0.26)
         #self.anim_group.add(laser)
+
+    def on_enter(self):
+        self.reset(self.globals)
 
     def on_key_down(self, keycode, modifiers):
         if keycode[1] == 'p':
