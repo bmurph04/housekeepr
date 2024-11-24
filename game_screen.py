@@ -40,20 +40,6 @@ class GameScreen(Screen):
 
         # TODO: figure this out
         self.note_ps = ParticleSystem("data/particles/stars.pex")
-
-        # Add visual mapping directions to colors for the user (can delete later)
-        vis_help_x_axis = Line(points=(Window.width - 150, 150, Window.width - 100, 150), width=2.5)
-        vis_help_y_axis = Line(points=(Window.width - 150, 100, Window.width - 150, 200), width=2.5)
-        self.canvas.add(vis_help_x_axis)
-        self.canvas.add(vis_help_y_axis)
-
-        blue_orb = CRectangle(cpos=(Window.width-150, 200), csize=(50,50), source='data/images/LightOrb-Blue.png')
-        green_orb = CRectangle(cpos=(Window.width-100, 150), csize=(50,50), source='data/images/LightOrb-Green.png')
-        red_orb = CRectangle(cpos=(Window.width-150, 100), csize=(50,50), source='data/images/LightOrb-Red.png')
-        self.canvas.add(blue_orb)
-        self.canvas.add(green_orb)
-        self.canvas.add(red_orb)
-
         self.add_widget(self.note_ps)
 
         ##### VFX ####

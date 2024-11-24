@@ -1,7 +1,8 @@
 from track import Track
 from button_display import ButtonDisplay
 from kivy.core.window import Window
-from kivy.graphics import Rectangle, Color
+from kivy.graphics import Rectangle, Color, Line
+from imslib.gfxutil import CRectangle
 
 from audio_cue import AudioCue
 from sprite import Sprite
@@ -92,6 +93,14 @@ class SunRoom(Scene):
         )
         self.meter = Meter((0, 0), (0, 0), trash_limit, self.trash_meter)
 
+        # Add visual mapping directions to colors for the user (can delete later)
+        self.vis_help_x_axis = Line(width=2.5)
+        self.vis_help_y_axis = Line(width=2.5)
+        self.blue_orb = CRectangle(csize=(50,50), source='data/images/LightOrb-Blue.png')
+        self.green_orb = CRectangle(csize=(50,50), source='data/images/LightOrb-Green.png')
+        self.red_orb = CRectangle(csize=(50,50), source='data/images/LightOrb-Red.png')
+        self.mapping_elems = [self.vis_help_x_axis, self.vis_help_y_axis, self.blue_orb, self.green_orb, self.red_orb]
+
         # SunRoom cues
         self.audio_cues = AudioCue(self.cue_data, self.audio_ctrl, func=self.sun_room_cue)
 
@@ -114,7 +123,7 @@ class SunRoom(Scene):
         return None
 
     def get_canvas_elements(self):
-        return [self.track, self.meter]
+        return [self.track, self.meter] + self.mapping_elems
 
     def on_gem_hit(self, gem_idx, fx: Sprite):
         gem = self.track.gems[gem_idx]
@@ -178,6 +187,12 @@ class SunRoom(Scene):
         meter_width = self.scene_width / 20
         meter_height = self.scene_height / 4
         self.meter.on_resize((meter_xpos, meter_ypos), (meter_width, meter_height))
+
+        self.vis_help_x_axis.points = [new_pos[0] + new_size[0] - 150, new_pos[1] + 150, new_pos[0] + new_size[0] - 100, new_pos[1] + 150]
+        self.vis_help_y_axis.points = [new_pos[0] + new_size[0] - 150, new_pos[1] + 100, new_pos[0] + new_size[0] - 150, new_pos[1] + 200]
+        self.blue_orb.cpos = (new_pos[0] + new_size[0] - 150, new_pos[1] + 200)
+        self.green_orb.cpos = (new_pos[0] + new_size[0] - 100, new_pos[1] + 150)
+        self.red_orb.cpos = (new_pos[0] + new_size[0] - 150, new_pos[1] + 100)
 
 
 class LaundryRoom(Scene):
