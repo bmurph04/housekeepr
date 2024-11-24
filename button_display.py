@@ -6,11 +6,16 @@ from kivy.core.window import Window
 from imslib.gfxutil import CEllipse
 
 class ButtonDisplay(InstructionGroup):
-    def __init__(self, pos, key):
+    def __init__(self, pos, key, ellipse=None):
         super(ButtonDisplay, self).__init__()
         self.key = key
         self.pos = pos
-        self.ellipse = CEllipse(cpos=self.pos, size=(50, 50))
+        if ellipse:
+            self.size = ellipse.size
+            self.ellipse = ellipse
+        else:
+            self.size = (50, 50)
+            self.ellipse = CEllipse(cpos=self.pos, size=self.size)
         self.color = Color(hsv=(.1, .2, 1))
         self.add(self.color)
         self.add(self.ellipse)
@@ -26,7 +31,7 @@ class ButtonDisplay(InstructionGroup):
 
         self.old_color = self.color.hsv
         self.color.hsv = (.1, .3, 0.5)
-        self.ellipse.csize = (30, 30)
+        self.ellipse.csize = (self.size[0]*0.75, self.size[1]*0.75)
 
     # back to normal state
     def on_button_up(self, button):
@@ -34,7 +39,7 @@ class ButtonDisplay(InstructionGroup):
             return
 
         self.color.hsv = self.old_color
-        self.ellipse.csize = (50, 50)
+        self.ellipse.csize = self.size
 
     def on_update(self):
         return True

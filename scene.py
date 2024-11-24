@@ -7,7 +7,7 @@ from imslib.gfxutil import CRectangle
 from audio_cue import AudioCue
 from sprite import Sprite
 from meter import Meter
-from config import SUN_ROOM, LAUNDRY_ROOM, LIVING_ROOM, trash_limit
+from config import SUN_ROOM, LAUNDRY_ROOM, LIVING_ROOM, trash_limit, lane_to_source
 
 
 class Scene():
@@ -83,9 +83,13 @@ class SunRoom(Scene):
             #tex_coords=[0, 1.0 - crop_amnt, 1.0, 1.0 - crop_amnt, 1.0, crop_amnt, 0, crop_amnt],
         )
 
-        self.button = ButtonDisplay(pos=(0, 0), key='spacebar')
         self.button_state = 0
-        self.button.color.rgb = (1.0, 0.0, 0.0)
+        self.button = ButtonDisplay(
+            pos=(0, 0),
+            key='spacebar',
+            ellipse=CRectangle(csize=(160, 160), source=lane_to_source[self.button_state])
+        )
+        self.button.color.rgb = (0.5, 0.5, 0.5, 0.5)
         self.spacebar_pressed = False
 
         self.track = Track(
@@ -151,16 +155,11 @@ class SunRoom(Scene):
             pass # Don't change color if spacebar is pressed
         elif button == 'up':
             self.button_state = 0
-            self.button.color.rgb = (0.0, 0.0, 1.0)
         elif button == 'right':
             self.button_state = 1
-            self.button.color.rgb = (0.0, 1.0, 0.0)
         elif button == 'down':
             self.button_state = 2
-            self.button.color.rgb = (1.0, 0.0, 0.0)
-        elif button == 'left':
-            self.button_state = 3
-            self.button.color.rgb = (1.0, 1.0, 0.0)
+        self.button.ellipse.source = lane_to_source[self.button_state]
         self.track.on_button_down(button)
 
     def on_button_up(self, button):
