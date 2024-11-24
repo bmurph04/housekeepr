@@ -132,7 +132,7 @@ class LaundryGemDisplay(GemDisplay):
         if time < self.key_times[0]:
             return -1000  # appears off screen
          
-        if time >= self.key_times[-1] + 0.25:
+        if time >= self.key_times[-1] + hit_window:
             return -1000
 
         # Find the closest preceding key_time
