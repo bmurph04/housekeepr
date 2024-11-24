@@ -207,6 +207,9 @@ class LaundryRoom(Scene):
     """
     def __init__(self, scene_pos, scene_size, song_data, audio_ctrl):
         super(LaundryRoom, self).__init__(scene_pos, scene_size, audio_ctrl)
+        
+        # LaundryRoom name
+        self.name = LAUNDRY_ROOM
 
         # LaundryRoom song data
         self.song_data = song_data
@@ -223,13 +226,10 @@ class LaundryRoom(Scene):
 
         # LaundryRoom track button
         self.buttons = [
-            ButtonDisplay(pos=(0, 0), key='left'),
-            ButtonDisplay(pos=(0, 0), key='up'),
-            ButtonDisplay(pos=(0, 0), key='right')
+            ButtonDisplay(pos=(0, 0), key='spacebar'),
+            ButtonDisplay(pos=(0, 0), key='spacebar'),
+            ButtonDisplay(pos=(0, 0), key='spacebar')
         ]
-        self.buttons[0].color.rgb = (1.0, 0.0, 0.0)
-        self.buttons[1].color.rgb = (0.0, 1.0, 0.0)
-        self.buttons[2].color.rgb = (0.0, 0.0, 1.0)
 
         self.track = Track(
             (0, 0),
@@ -242,8 +242,25 @@ class LaundryRoom(Scene):
 
         # LaundryRoom cues
         self.audio_cues = AudioCue(self.cue_data, self.audio_ctrl, func=self.laundry_room_cue)
-
+        
         self.on_resize(scene_pos, scene_size)
+
+    def laundry_room_hit(self, time, gems, hit_effect, callback):
+        gem_hit = False
+        for idx, gem in enumerate(gems):
+            hit_start, hit_end = gem.get_hit_window()
+            if time > hit_start and time < hit_end:
+                gem_hit = True
+                break
+        if gem_hit == False:
+            self.audio_ctrl.play_miss_fx()
+            return 0
+            
+        self.audio_ctrl.set_mute(False)
+        self.on_gem_hit(idx, hit_effect)
+        callback()
+        self.audio_ctrl.play_hit_fx()
+        return 50
 
     def laundry_room_cue(self, idx, key_time_windows):
         # Only one key-time, play audio cue based on what number should be said
@@ -263,7 +280,16 @@ class LaundryRoom(Scene):
         return [self.track, self.meter]
 
     def on_gem_hit(self, gem_idx, fx: Sprite):
+        gem = self.track.gems[gem_idx]
+        gem.on_hit()
         self.trash_meter = max(self.trash_meter - 1, 0)
+        # fx.emitter_x = self.button.pos[0]
+        # fx.emitter_y = self.button.pos[1]
+        # fx.start(duration=0.05)
+
+        # need to set fx position
+        fx.set_pos(self.track.buttons[0].pos)
+        fx.play()
 
     def on_button_down(self, button):
         self.track.on_button_down(button)
