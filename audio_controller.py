@@ -18,6 +18,10 @@ class AudioController(object):
         self.bg_track.pause()
         self.miss_fx.pause()
 
+    def reset(self):
+        self.bg_track.pause()
+        self.bg_track.reset()
+
     # start / stop the song
     def toggle(self):
         self.bg_track.play_toggle()

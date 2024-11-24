@@ -11,6 +11,7 @@ from kivy.graphics import Line
 from kivy.core.window import Window
 from kivy.uix.label import Label
 
+from config import trash_limit
 from audio_controller import AudioController
 from track import Track
 from player import Player
@@ -27,11 +28,18 @@ from button_display import ButtonDisplay
 from scene_display import SceneDisplay
 
 
-
-
 class GameScreen(Screen):
     def __init__(self, globals, **kwargs):
         super(GameScreen, self).__init__(always_update=False, **kwargs)
+
+        self.note_ps = ParticleSystem("data/particles/stars.pex")
+        self.add_widget(self.note_ps)
+
+        self.reset(globals)
+
+    def reset(self, globals):
+        globals.audio_controller.reset()
+        self.canvas.clear()
 
         self.sun_song_data = SongData(gems_file='data/annotations/misc_lvl_gems.txt', cues_file='data/annotations/misc_lvl_cues.txt')
         self.laundry_song_data = SongData(gems_file='data/annotations/epiano_gems.txt', cues_file='data/annotations/epiano_cues.txt')
@@ -40,35 +48,16 @@ class GameScreen(Screen):
         self.scene_display = SceneDisplay(self.sun_song_data, self.laundry_song_data, self.living_song_data, globals.audio_controller)
         self.canvas.add(self.scene_display)
 
-        # TODO: figure this out
-        self.note_ps = ParticleSystem("data/particles/stars.pex")
-
-        # Add visual mapping directions to colors for the user (can delete later)
-        vis_help_x_axis = Line(points=(Window.width - 150, 150, Window.width - 100, 150), width=2.5)
-        vis_help_y_axis = Line(points=(Window.width - 150, 100, Window.width - 150, 200), width=2.5)
-        self.canvas.add(vis_help_x_axis)
-        self.canvas.add(vis_help_y_axis)
-
-        blue_orb = CRectangle(cpos=(Window.width-150, 200), csize=(50,50), source='data/images/LightOrb-Blue.png')
-        green_orb = CRectangle(cpos=(Window.width-100, 150), csize=(50,50), source='data/images/LightOrb-Green.png')
-        red_orb = CRectangle(cpos=(Window.width-150, 100), csize=(50,50), source='data/images/LightOrb-Red.png')
-        self.canvas.add(blue_orb)
-        self.canvas.add(green_orb)
-        self.canvas.add(red_orb)
-
-        self.add_widget(self.note_ps)
-
         ##### VFX ####
 
         self.vfx_test = Sprite((Window.width/2 - 200, Window.height/2 - 20), (320, 320), "vfx_ring", 50, loop=True)
         self.vfx_test.play()
         self.canvas.add(self.vfx_test)
-        
+
         self.hit_effect = Sprite((Window.width/2, Window.height/2), (320, 320), "vfx_ring", 70, loop=False)
         self.hit_effect.set_pos(self.scene_display.scenes[0].track.buttons[0].pos)
         self.canvas.add(self.hit_effect)
 
-        
         self.anim_group = AnimGroup()
         self.canvas.add(self.anim_group)
         ##############
@@ -86,6 +75,9 @@ class GameScreen(Screen):
         # TODO: revisit
         #laser = Laser(random_color=True, start_alpha=0.6, duration=0.26)
         #self.anim_group.add(laser)
+
+    def on_enter(self):
+        self.reset(self.globals)
 
     def on_key_down(self, keycode, modifiers):
         if keycode[1] == 'p':
@@ -110,6 +102,11 @@ class GameScreen(Screen):
         self.globals.on_update()
         self.player.on_update(time)
         self.scene_display.on_update(time)
+
+        # Check for game over
+        for scene in self.scene_display.scenes:
+            if scene.trash_meter >= trash_limit:
+                self.switch_to("gameover")
 
         # vfx update
         self.vfx_test.on_update(time)

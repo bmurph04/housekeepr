@@ -5,7 +5,6 @@ from kivy.core.window import Window
 from kivy.graphics import Color, Rectangle
 
 
-
 class SceneDisplay(InstructionGroup):
     def __init__(self, sun_song_data, laundry_song_data, living_song_data, audio_ctrl):
         super(SceneDisplay, self).__init__()
@@ -50,6 +49,8 @@ class SceneDisplay(InstructionGroup):
         self.transition_time = 99999
 
     def update_visible_scenes(self, num_visible):
+        num_visible = min(max(num_visible, 0), len(self.scenes))
+
         old_visible = self.num_visible_scenes
         self.num_visible_scenes = num_visible
         self.transition_time = 0
@@ -89,10 +90,13 @@ class SceneDisplay(InstructionGroup):
                 self.add(scene.bg)
 
             if i >= self.num_visible_scenes:
-                if scene.track in self.children:
-                    self.remove(scene.track)
-            elif scene.track not in self.children:
-                self.add(scene.track)
+                for elem in scene.get_canvas_elements():
+                    if elem in self.children:
+                        self.remove(elem)
+            else:
+                for elem in scene.get_canvas_elements():
+                    if elem not in self.children:
+                        self.add(elem)
 
         # Restore overlays at the end of the draw list
         if self.dark_color in self.children:
@@ -104,7 +108,7 @@ class SceneDisplay(InstructionGroup):
             self.add(overlay)
 
     def set_active_scene(self, idx):
-        self.active_scene = idx
+        self.active_scene = min(idx, self.num_visible_scenes - 1)
 
     def on_button_down(self, key):
         self.scenes[self.active_scene].on_button_down(key)
@@ -123,8 +127,9 @@ class SceneDisplay(InstructionGroup):
         self.transition_time += dt
         self.time = time
 
-        # Update every track in every scene
-        self.scenes[self.active_scene].on_update(time)
+        # Update all visible scenes
+        for i in range(self.num_visible_scenes):
+            self.scenes[i].on_update(time, dt)
 
         self.on_resize((Window.width, Window.height))
 
