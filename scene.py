@@ -351,8 +351,8 @@ class LivingRoom(Scene):
         )
 
         self.button = ButtonDisplay(pos=(0, 0), key='spacebar')
-        self.button_state = 0
-        self.button.color.rgb = (1.0, 0.0, 0.0)
+        self.button_state = 3
+        self.button.color.rgb = (1.0, 1.0, 0.0)
         self.spacebar_pressed = False
 
         self.track = Track(
@@ -405,18 +405,8 @@ class LivingRoom(Scene):
     def on_button_down(self, button):
         if self.spacebar_pressed == True:
             pass # Don't change color if spacebar is pressed
-        elif button == 'up':
-            self.button_state = 0
-            self.button.color.rgb = (0.0, 0.0, 1.0)
-        elif button == 'right':
-            self.button_state = 1
-            self.button.color.rgb = (0.0, 1.0, 0.0)
-        elif button == 'down':
-            self.button_state = 2
-            self.button.color.rgb = (1.0, 0.0, 0.0)
-        elif button == 'left':
-            self.button_state = 3
-            self.button.color.rgb = (1.0, 1.0, 0.0)
+        self.button_state = 3
+        self.button.color.rgb = (1.0, 1.0, 0.0)
         self.track.on_button_down(button)
 
     def on_button_up(self, button):
