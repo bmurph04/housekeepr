@@ -11,6 +11,7 @@ from kivy.graphics import Line
 from kivy.core.window import Window
 from kivy.uix.label import Label
 
+from config import trash_limit
 from audio_controller import AudioController
 from track import Track
 from player import Player
@@ -47,12 +48,11 @@ class GameScreen(Screen):
         self.vfx_test = Sprite((Window.width/2 - 200, Window.height/2 - 20), (320, 320), "vfx_ring", 50, loop=True)
         self.vfx_test.play()
         self.canvas.add(self.vfx_test)
-        
+
         self.hit_effect = Sprite((Window.width/2, Window.height/2), (320, 320), "vfx_ring", 70, loop=False)
         self.hit_effect.set_pos(self.scene_display.scenes[0].track.buttons[0].pos)
         self.canvas.add(self.hit_effect)
 
-        
         self.anim_group = AnimGroup()
         self.canvas.add(self.anim_group)
         ##############
@@ -94,6 +94,11 @@ class GameScreen(Screen):
         self.globals.on_update()
         self.player.on_update(time)
         self.scene_display.on_update(time)
+
+        # Check for game over
+        for scene in self.scene_display.scenes:
+            if scene.trash_meter >= trash_limit:
+                self.switch_to("gameover")
 
         # vfx update
         self.vfx_test.on_update(time)

@@ -55,10 +55,6 @@ class Scene():
         self.meter.set_value(self.trash_meter)
         self.meter.on_update(time)
 
-        if self.trash_meter >= trash_limit:
-            # TODO
-            print("GAME OVER")
-
     def on_resize(self, new_pos, new_size):
         pass
 
