@@ -21,6 +21,14 @@ class Player(object):
         self.active_scene = scene
         self.gems = scene.track.gems
 
+        # Update gem start such that any gems that were skipped while
+        # the scene was inactive do not count as missed
+        for i in range(scene.gem_start, len(self.gems)):
+            hit_start, hit_end = self.gems[i].get_hit_window()
+            if self.time <= hit_end:
+                scene.gem_start = i
+                break
+
     # called by MainWidget
     def on_button_down(self, button):
         lane = self.active_scene.get_lane_from_button(button)
