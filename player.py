@@ -1,3 +1,4 @@
+from config import SUN_ROOM, LAUNDRY_ROOM, LIVING_ROOM
 # Handles game logic and keeps track of score.
 # Controls the GameDisplay and AudioCtrl based on what happens
 class Player(object):
@@ -23,6 +24,11 @@ class Player(object):
 
     # called by MainWidget
     def on_button_down(self, button):
+        if self.active_scene.name == LAUNDRY_ROOM:
+            self.search_start, points = self.active_scene.scene_hit(self.time, self.search_start, self.gems, self.hit_effect, self.callback)
+            self.score += points
+            return
+        
         lane = self.active_scene.get_lane_from_button(button)
         if lane is None:
             return

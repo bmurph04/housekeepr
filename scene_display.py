@@ -37,9 +37,9 @@ class SceneDisplay(InstructionGroup):
             song_data=self.living_song_data,
             audio_ctrl=audio_ctrl
         )
-        self.scenes.append(self.sun_room_scene)
+        #self.scenes.append(self.sun_room_scene)
         self.scenes.append(self.laundry_room_scene)
-        self.scenes.append(self.living_room_scene)
+        #self.scenes.append(self.living_room_scene)
         self.pos_anims = [KFAnim((0, 0)), KFAnim((0, 0)), KFAnim((0, 0))]
         self.size_anims = [KFAnim((0, 0)), KFAnim((0, 0)), KFAnim((0, 0))]
         self.dark_color = Color(0, 0, 0, 0.75)

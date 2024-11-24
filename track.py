@@ -43,12 +43,21 @@ class Track(InstructionGroup):
         self.gems = []
         for gem_info in self.gem_data:
             i, g_lane, key_times = gem_info
-            if scene_name == SUN_ROOM:
-                gem = GemDisplay(i, g_lane, key_times, self)
-            elif scene_name == LAUNDRY_ROOM:
-                gem = LaundryGemDisplay(i, g_lane, key_times, self)
-            elif scene_name == LIVING_ROOM:
-                gem = GemDisplay(i, g_lane, key_times, self)
+            if scene_name == LAUNDRY_ROOM:
+                gem = LaundryGemDisplay(i, g_lane, key_times)
+            else:
+                gem = GemDisplay(i, g_lane, key_times)
+            gem_xpos_start = self.pos[0] + self.size[0]
+            gem_xpos_end = self.pos[0]
+            gem_ypos = (self.pos[1] + 0.5 * self.size[1]) + 100 * (gem.g_lane - len(self.buttons) // 2)
+            gem.set_key_pos(gem_xpos_start, gem_xpos_end, gem_ypos)
+            
+            # if scene_name == SUN_ROOM:
+            #     gem = GemDisplay(i, g_lane, key_times, self)
+            # elif scene_name == LAUNDRY_ROOM:
+            #     gem = LaundryGemDisplay(i, g_lane, key_times, self)
+            # elif scene_name == LIVING_ROOM:
+            #     gem = GemDisplay(i, g_lane, key_times, self)
             self.gems.append(gem)
             self.add(gem)
 
@@ -60,6 +69,12 @@ class Track(InstructionGroup):
 
         self.border.pos = new_pos
         self.border.size = new_size
+        
+        for gem in self.gems:
+            gem_xpos_start = self.pos[0] + self.size[0]
+            gem_xpos_end = self.pos[0]
+            gem_ypos = (self.pos[1] + 0.5 * self.size[1]) + 100 * (gem.g_lane - len(self.buttons) // 2)
+            gem.set_key_pos(gem_xpos_start, gem_xpos_end, gem_ypos)
 
         for i, b in enumerate(self.buttons):
             # Set button position

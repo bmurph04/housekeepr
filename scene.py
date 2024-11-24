@@ -66,6 +66,9 @@ class SunRoom(Scene):
     """
     def __init__(self, scene_pos, scene_size, song_data, audio_ctrl):
         super(SunRoom, self).__init__(scene_pos, scene_size, audio_ctrl)
+        
+        # Sun room name
+        self.name = SUN_ROOM
 
         self.song_data = song_data
         self.gem_data = self.song_data.get_gem_data_for_scene(SUN_ROOM)
@@ -226,9 +229,9 @@ class LaundryRoom(Scene):
 
         # LaundryRoom track button
         self.buttons = [
-            ButtonDisplay(pos=(0, 0), key='spacebar'),
-            ButtonDisplay(pos=(0, 0), key='spacebar'),
-            ButtonDisplay(pos=(0, 0), key='spacebar')
+            ButtonDisplay(pos=(0, 0), key=None),
+            ButtonDisplay(pos=(0, 0), key=None),
+            ButtonDisplay(pos=(0, 0), key=None)
         ]
 
         self.track = Track(
@@ -242,26 +245,24 @@ class LaundryRoom(Scene):
 
         # LaundryRoom cues
         self.audio_cues = AudioCue(self.cue_data, self.audio_ctrl, func=self.laundry_room_cue)
-        
-        self.on_resize(scene_pos, scene_size)
 
-    def laundry_room_hit(self, time, gems, hit_effect, callback):
-        gem_hit = False
-        for idx, gem in enumerate(gems):
+    def scene_hit(self, time, search_start, gems, hit_effect, callback):
+        for idx in range(search_start, len(gems)):
+            gem = gems[idx]
             hit_start, hit_end = gem.get_hit_window()
             if time > hit_start and time < hit_end:
-                gem_hit = True
-                break
-        if gem_hit == False:
-            self.audio_ctrl.play_miss_fx()
-            return 0
-            
-        self.audio_ctrl.set_mute(False)
-        self.on_gem_hit(idx, hit_effect)
-        callback()
-        self.audio_ctrl.play_hit_fx()
-        return 50
+                self.audio_ctrl.set_mute(False)
+                self.on_gem_hit(idx, hit_effect)
+                callback()
+                self.audio_ctrl.play_hit_fx()
+                return idx + 1, 50
 
+        self.audio_ctrl.play_miss_fx()
+        return search_start, 0
+            
+        
+            
+        
     def laundry_room_cue(self, idx, key_time_windows):
         # Only one key-time, play audio cue based on what number should be said
         self.audio_ctrl.play_audio_cue('data/audio/C5-tone.wav')
@@ -332,6 +333,9 @@ class LivingRoom(Scene):
     """
     def __init__(self, scene_pos, scene_size, song_data, audio_ctrl):
         super(LivingRoom, self).__init__(scene_pos, scene_size, audio_ctrl)
+        
+        # Living room name
+        self.name = LIVING_ROOM
 
         self.song_data = song_data
         self.gem_data = self.song_data.get_gem_data_for_scene(LIVING_ROOM)
