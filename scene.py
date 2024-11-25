@@ -223,16 +223,18 @@ class LaundryRoom(Scene):
         self.scene_width, self.scene_height = scene_size
 
         # LaundryRoom background
-        self.bg = Rectangle(source='data/images/laundry_temp.png', pos=(self.scene_xpos, self.scene_ypos), size=(self.scene_width, self.scene_height))
+        self.bg = Rectangle(source='data/images/laundry-bg-LG.png', pos=(self.scene_xpos, self.scene_ypos), size=(self.scene_width, self.scene_height))
 
         # LaundryRoom track
 
         # LaundryRoom track button
         self.buttons = [
-            ButtonDisplay(pos=(0, 0), key='up'),
-            ButtonDisplay(pos=(0, 0), key='right'),
-            ButtonDisplay(pos=(0, 0), key='down')
+            ButtonDisplay(pos=(0, 0), key='left', ellipse=CRectangle(csize=(80, 80), source=lane_to_source[0])),
+            ButtonDisplay(pos=(0, 0), key='up', ellipse=CRectangle(csize=(80, 80), source=lane_to_source[1])),
+            ButtonDisplay(pos=(0, 0), key='right', ellipse=CRectangle(csize=(80, 80), source=lane_to_source[2]))
         ]
+        for button in self.buttons:
+            button.color.rgb = (0.5, 0.5, 0.5, 0.5)
 
         self.track = Track(
             (0, 0),
@@ -246,34 +248,17 @@ class LaundryRoom(Scene):
         # LaundryRoom cues
         self.audio_cues = AudioCue(self.cue_data, self.audio_ctrl, func=self.laundry_room_cue)
 
-    def scene_hit(self, time, search_start, gems, hit_effect, callback):
-        for idx in range(search_start, len(gems)):
-            gem = gems[idx]
-            hit_start, hit_end = gem.get_hit_window()
-            if time > hit_start and time < hit_end:
-                self.audio_ctrl.set_mute(False)
-                self.on_gem_hit(idx, hit_effect)
-                callback()
-                self.audio_ctrl.play_hit_fx()
-                return idx + 1, 50
-
-        self.audio_ctrl.play_miss_fx()
-        return search_start, 0
-            
-        
-            
-        
     def laundry_room_cue(self, idx, key_time_windows):
         # Only one key-time, play audio cue based on what number should be said
         self.audio_ctrl.play_audio_cue('data/audio/C5-tone.wav')
         return False
 
     def get_lane_from_button(self, button):
-        if button == 'up':
+        if button == 'left':
             return 0
-        elif button == 'right':
+        elif button == 'up':
             return 1
-        elif button == 'down':
+        elif button == 'right':
             return 2
         return None
 
@@ -283,7 +268,7 @@ class LaundryRoom(Scene):
     def on_gem_hit(self, gem_idx, fx: Sprite):
         gem = self.track.gems[gem_idx]
         gem.on_hit()
-        self.trash_meter = max(self.trash_meter - 1, 0)
+        self.trash_meter = max(self.trash_meter - 5, 0)
         # fx.emitter_x = self.button.pos[0]
         # fx.emitter_y = self.button.pos[1]
         # fx.start(duration=0.05)
@@ -387,7 +372,7 @@ class LivingRoom(Scene):
         return [self.track, self.meter]
 
     def on_gem_hit(self, gem_idx, fx: Sprite):
-        self.trash_meter = max(self.trash_meter - 1, 0)
+        self.trash_meter = max(self.trash_meter - 5, 0)
 
         gem = self.track.gems[gem_idx]
         gem.on_hit()

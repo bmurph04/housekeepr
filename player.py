@@ -15,6 +15,9 @@ class Player(object):
         self.callback = screen_callback
 
     def set_active_scene(self, scene):
+        if scene == self.active_scene:
+            return
+
         if self.active_scene:
             self.active_scene.is_active = False
         scene.is_active = True

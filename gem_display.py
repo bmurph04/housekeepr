@@ -128,11 +128,14 @@ class LaundryGemDisplay(GemDisplay):
         self.add(self.color)
         self.add(self.ellipse)
 
+    def get_hit_window(self):
+        return (self.hit_time, self.hit_time + hit_window * 2)
+
     def time_to_xpos(self, time):
         if time < self.key_times[0]:
             return -1000  # appears off screen
          
-        if time >= self.key_times[-1] + hit_window:
+        if time >= self.key_times[-1] + hit_window * 2:
             return -1000
 
         # Find the closest preceding key_time
