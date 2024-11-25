@@ -41,11 +41,16 @@ class GameScreen(Screen):
         globals.audio_controller.reset()
         self.canvas.clear()
 
-        self.sun_song_data = SongData(gems_file='data/annotations/misc_lvl_gems.txt', cues_file='data/annotations/misc_lvl_cues.txt')
-        self.laundry_song_data = SongData(gems_file='data/annotations/epiano_gems.txt', cues_file='data/annotations/epiano_cues.txt')
-        self.living_song_data = SongData(gems_file='data/annotations/afx_gems.txt', cues_file='data/annotations/afx_cues.txt')
+        # self.sun_song_data = SongData(gems_file='data/annotations/lofi_gems.txt', cues_file='data/annotations/lofi_cues.txt')
+        # self.laundry_song_data = SongData(gems_file='data/annotations/epiano_gems.txt', cues_file='data/annotations/epiano_cues.txt')
+        # self.living_song_data = SongData(gems_file='data/annotations/afx_gems.txt', cues_file='data/annotations/afx_cues.txt')
 
-        self.scene_display = SceneDisplay(self.sun_song_data, self.laundry_song_data, self.living_song_data, globals.audio_controller)
+        self.misc_lvl_song_data_sun = SongData(gems_file='data/annotations/misc_lvl_gems_sun.txt', cues_file='data/annotations/misc_lvl_cues_sun.txt')
+        self.misc_lvl_song_data_laundry = SongData(gems_file='data/annotations/misc_lvl_gems_laundry.txt', cues_file='data/annotations/misc_lvl_cues_laundry.txt')
+        self.misc_lvl_song_data_living = SongData(gems_file='data/annotations/misc_lvl_gems_living.txt', cues_file='data/annotations/misc_lvl_cues_living.txt')
+
+        # TODO: Change depending on the level
+        self.scene_display = SceneDisplay(self.misc_lvl_song_data_sun, self.misc_lvl_song_data_laundry, self.misc_lvl_song_data_living, globals.audio_controller)
         self.canvas.add(self.scene_display)
 
         ##### VFX ####
