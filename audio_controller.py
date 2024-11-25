@@ -1,13 +1,13 @@
 from imslib.wavegen import WaveGenerator
 from imslib.wavesrc import WaveBuffer, WaveFile
 import random
+import numpy as np
 
 class AudioController(object):
     def __init__(self, mixer):
         super(AudioController, self).__init__()
 
         self.mixer = mixer
-
         # song
         self.bg_track = WaveGenerator(WaveFile("data/audio/misc_lvl_v2.wav"))
         self.miss_fx = WaveGenerator(WaveFile("data/audio/miss_fx.wav"))
@@ -54,7 +54,49 @@ class AudioController(object):
         self.hit_fx.reset()
         self.hit_fx.play()
     
-    def play_audio_cue(self, path):
+    def play_audio_cue(self, path, semitone_delta=0):
         self.bubble_cue = WaveGenerator(WaveFile(path))
-        self.mixer.add(self.bubble_cue)
-        self.bubble_cue.play()
+        self.sample_player = SamplePlayer(self.bubble_cue, self.mixer)
+        self.sample_player.play(semitone_delta=semitone_delta)
+
+class SpeedModulator(object):
+    def __init__(self, generator, speed = 1.0):
+        super(SpeedModulator, self).__init__()
+        self.generator = generator
+        self.speed = speed
+
+    def set_speed(self, speed):
+        self.speed = speed
+
+    def generate(self, num_frames, num_channels):
+        frames_to_request = int(num_frames * self.speed)
+        original_time_output, continue_flag = self.generator.generate(frames_to_request, num_channels)
+        data_by_channel = original_time_output.reshape(-1, num_channels)
+
+        modulated_by_channel = np.zeros((num_frames, num_channels))
+        # interp each channel
+        for i in range(num_channels):
+            x1 = np.arange(0, frames_to_request)
+            x2 = np.arange(0, num_frames) * self.speed
+            modulated_by_channel[:, i] = np.interp(x2, x1, data_by_channel[:, i])
+        
+        # re-interleave
+        modulated_output = np.empty(num_frames * num_channels)
+        for i in range(num_channels):
+            modulated_output[i::num_channels] = modulated_by_channel[:, i]
+        
+        return (modulated_output, continue_flag)
+
+
+class SamplePlayer(object):
+    def __init__(self, wave_buffer, mixer):
+        super(SamplePlayer, self).__init__()
+        self.wave_buffer = wave_buffer
+        self.mixer = mixer
+
+    # play the sample, transposed by semitone_delta semitones (can be + or -)
+    def play(self, semitone_delta):
+        # calculate the speed factor
+        speed_factor = 2 ** (semitone_delta / 12)
+        speed_mod = SpeedModulator(self.wave_buffer, speed_factor)
+        self.mixer.add(speed_mod)
