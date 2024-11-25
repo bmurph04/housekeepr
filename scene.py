@@ -23,6 +23,7 @@ class Scene():
         self.scene_size = scene_size
         self.audio_ctrl = audio_ctrl
         self.gem_start = 0 # Index of the first gem to search at
+        self.audio_cues = None
         self.is_active = False
         self.track = None # Defined within each scene subclass
         self.meter = None # Defined within each scene subclass
@@ -55,6 +56,11 @@ class Scene():
         self.trash_meter += dt * self.trash_rate
         self.meter.set_value(self.trash_meter)
         self.meter.on_update(time)
+        
+        if not self.is_active:
+            return
+        self.track.on_update(time)
+        self.audio_cues.on_update(time)
 
     def on_resize(self, new_pos, new_size):
         pass
@@ -168,13 +174,6 @@ class SunRoom(Scene):
             self.spacebar_pressed = False
         self.track.on_button_up(button)
 
-    def on_update(self, time, dt):
-        super(SunRoom, self).on_update(time, dt)
-        if not self.is_active:
-            return
-        self.track.on_update(time)
-        self.audio_cues.on_update(time)
-
     def on_resize(self, new_pos, new_size):
         super(SunRoom, self).on_resize(new_pos, new_size)
         self.scene_xpos, self.scene_ypos = new_pos
@@ -282,13 +281,6 @@ class LaundryRoom(Scene):
 
     def on_button_up(self, button):
         self.track.on_button_up(button)
-
-    def on_update(self, time, dt):
-        super(LaundryRoom, self).on_update(time, dt)
-        if not self.is_active:
-            return
-        self.track.on_update(time)
-        self.audio_cues.on_update(time)
 
     def on_resize(self, new_pos, new_size):
         super(LaundryRoom, self).on_resize(new_pos, new_size)
@@ -398,13 +390,6 @@ class LivingRoom(Scene):
         if button == 'spacebar':
             self.spacebar_pressed = False
         self.track.on_button_up(button)
-
-    def on_update(self, time, dt):
-        super(LivingRoom, self).on_update(time, dt)
-        if not self.is_active:
-            return
-        self.track.on_update(time)
-        self.audio_cues.on_update(time)
 
     def on_resize(self, new_pos, new_size):
         super(LivingRoom, self).on_resize(new_pos, new_size)

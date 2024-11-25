@@ -20,18 +20,28 @@ class Player(object):
 
         if self.active_scene:
             self.active_scene.is_active = False
+        
+            # For every gem that is currently on the screen, remove it
+            gem_idx = self.active_scene.gem_start
+            while self.gems[gem_idx].get_appear_time() < self.time:
+                if self.gems[gem_idx].get_appear_time() <= self.time <= self.gems[gem_idx].get_hit_window()[1]:
+                    self.gems[gem_idx].on_pass()
+                gem_idx += 1
+            self.active_scene.gem_start = gem_idx
+        
+        
         scene.is_active = True
         self.active_scene = scene
         self.gems = scene.track.gems
 
         # Update gem start such that any gems that were skipped while
-        # the scene was inactive do not count as missed
-        for i in range(scene.gem_start, len(self.gems)):
-            hit_start, hit_end = self.gems[i].get_hit_window()
-            if self.time <= hit_end:
-                scene.gem_start = i
-                break
-
+        # the scene was inactive do not count as missed and are not shown
+        gem_idx = scene.gem_start
+        while self.gems[gem_idx].get_appear_time() < self.time:
+            self.gems[gem_idx].on_pass()
+            gem_idx += 1
+        scene.gem_start = gem_idx
+            
     # called by MainWidget
     def on_button_down(self, button):
         lane = self.active_scene.get_lane_from_button(button)

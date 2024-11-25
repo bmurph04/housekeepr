@@ -83,6 +83,9 @@ class GemDisplay(InstructionGroup):
 
     def get_hit_window(self):
         return (self.hit_time - hit_window / 2, self.hit_time + hit_window / 2)
+    
+    def get_appear_time(self):
+        return self.appear_time
 
     def get_lane(self):
         return self.g_lane
