@@ -18,5 +18,5 @@ lane_to_source = {
     0: 'data/images/LightOrb-Blue-smallres.png',
     1: 'data/images/LightOrb-Green-smallres.png',
     2: 'data/images/LightOrb-Red-smallres.png',
-    3: 'data/images/LightOrb-Red-smallres.png',
+    3: 'data/images/paper_temp.png',
 }
