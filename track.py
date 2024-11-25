@@ -77,7 +77,7 @@ class Track(InstructionGroup):
             gem_xpos_start = self.pos[0] + self.size[0]
             gem_xpos_end = self.pos[0]
             if self.scene_name == LAUNDRY_ROOM:
-                gem_ypos = (self.pos[1] + 0.5 * self.size[1]) + 100 * (gem.g_lane - len(self.buttons) // 2)
+                gem_ypos = (self.pos[1] + 0.5 * self.size[1]) + 100 * (len(self.buttons) // 2 - gem.g_lane)
             else:
                 gem_ypos = self.pos[1] + self.size[1]/2
             gem.set_key_pos(gem_xpos_start, gem_xpos_end, gem_ypos)
@@ -85,7 +85,7 @@ class Track(InstructionGroup):
         for i, b in enumerate(self.buttons):
             # Set button position
             x = self.pos[0]
-            y = (self.pos[1] + 0.5 * self.size[1]) + 100 * (i - len(self.buttons) // 2)
+            y = (self.pos[1] + 0.5 * self.size[1]) + 100 * (len(self.buttons) // 2 - i)
             b.set_pos((x, y))
 
             self.lines[i].points = (x, y, x + self.size[0], y)

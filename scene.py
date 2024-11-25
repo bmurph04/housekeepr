@@ -229,9 +229,9 @@ class LaundryRoom(Scene):
 
         # LaundryRoom track button
         self.buttons = [
-            ButtonDisplay(pos=(0, 0), key='down'),
+            ButtonDisplay(pos=(0, 0), key='up'),
             ButtonDisplay(pos=(0, 0), key='right'),
-            ButtonDisplay(pos=(0, 0), key='up')
+            ButtonDisplay(pos=(0, 0), key='down')
         ]
 
         self.track = Track(
@@ -269,11 +269,11 @@ class LaundryRoom(Scene):
         return False
 
     def get_lane_from_button(self, button):
-        if button == 'down':
+        if button == 'up':
             return 0
         elif button == 'right':
             return 1
-        elif button == 'up':
+        elif button == 'down':
             return 2
         return None
 
@@ -289,7 +289,7 @@ class LaundryRoom(Scene):
         # fx.start(duration=0.05)
 
         # need to set fx position
-        fx.set_pos(self.track.buttons[0].pos)
+        fx.set_pos(self.track.buttons[gem.g_lane].pos)
         fx.play()
 
     def on_button_down(self, button):
