@@ -70,7 +70,7 @@ class GameScreen(Screen):
 
     def instantiate_screen_fx(self):
         # vignette = Vignette(color=Color(1, 0.75, 0.3), start_alpha=1, duration=0.9)
-        vignette = Vignette(random_color=True, start_alpha=1, duration=1.1)
+        vignette = Vignette(random_color=True, start_alpha=0.55, duration=1.1)
         self.vfx_anim_group.add(vignette)
 
         # TODO: revisit
