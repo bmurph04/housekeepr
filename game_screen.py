@@ -39,6 +39,7 @@ class GameScreen(Screen):
 
     def reset(self, globals):
         globals.audio_controller.reset()
+        globals.audio_controller.toggle()
         self.canvas.clear()
 
         # self.sun_song_data = SongData(gems_file='data/annotations/lofi_gems.txt', cues_file='data/annotations/lofi_cues.txt')
