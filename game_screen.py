@@ -46,7 +46,6 @@ class GameScreen(Screen):
         # self.living_song_data = SongData(gems_file='data/annotations/afx_gems.txt', cues_file='data/annotations/afx_cues.txt')
 
         self.misc_lvl_song_data_sun = SongData(gems_file='data/annotations/misc_lvl_gems_sun.txt', cues_file='data/annotations/misc_lvl_cues_sun.txt')
-        # TODO: CHANGE TO MISC LVL LAUNDRY
         self.misc_lvl_song_data_laundry = SongData(gems_file='data/annotations/misc_lvl_gems_laundry.txt', cues_file='data/annotations/misc_lvl_cues_laundry.txt')
         self.misc_lvl_song_data_living = SongData(gems_file='data/annotations/misc_lvl_gems_living.txt', cues_file='data/annotations/misc_lvl_cues_living.txt')
 
