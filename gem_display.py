@@ -128,7 +128,7 @@ class LaundryGemDisplay(GemDisplay):
         self.add(self.ellipse)
 
     def get_hit_window(self):
-        return (self.hit_time, self.hit_time + hit_window * 2)
+        return (self.hit_time - hit_window, self.hit_time + hit_window)
 
     def time_to_xpos(self, time):
         if time < self.key_times[0]:

@@ -229,9 +229,9 @@ class LaundryRoom(Scene):
 
         # LaundryRoom track button
         self.buttons = [
-            ButtonDisplay(pos=(0, 0), key='left', ellipse=CRectangle(csize=(80, 80), source=lane_to_source[0])),
-            ButtonDisplay(pos=(0, 0), key='up', ellipse=CRectangle(csize=(80, 80), source=lane_to_source[1])),
-            ButtonDisplay(pos=(0, 0), key='right', ellipse=CRectangle(csize=(80, 80), source=lane_to_source[2]))
+            ButtonDisplay(pos=(0, 0), key='up', ellipse=CRectangle(csize=(80, 80), source=lane_to_source[0])),
+            ButtonDisplay(pos=(0, 0), key='right', ellipse=CRectangle(csize=(80, 80), source=lane_to_source[1])),
+            ButtonDisplay(pos=(0, 0), key='down', ellipse=CRectangle(csize=(80, 80), source=lane_to_source[2]))
         ]
         for button in self.buttons:
             button.color.rgb = (0.5, 0.5, 0.5, 0.5)
@@ -254,11 +254,11 @@ class LaundryRoom(Scene):
         return False
 
     def get_lane_from_button(self, button):
-        if button == 'left':
+        if button == 'up':
             return 0
-        elif button == 'up':
-            return 1
         elif button == 'right':
+            return 1
+        elif button == 'down':
             return 2
         return None
 
