@@ -82,7 +82,7 @@ class GemDisplay(InstructionGroup):
         self.ellipse.cpos = (x, y)
 
     def get_hit_window(self):
-        return (self.hit_time - hit_window / 2, self.hit_time + hit_window / 2)
+        return (self.hit_time - hit_window, self.hit_time + hit_window)
     
     def get_appear_time(self):
         return self.appear_time
@@ -129,9 +129,6 @@ class LaundryGemDisplay(GemDisplay):
         
         self.add(self.color)
         self.add(self.ellipse)
-
-    def get_hit_window(self):
-        return (self.hit_time - hit_window, self.hit_time + hit_window)
 
     def time_to_xpos(self, time):
         if time < self.key_times[0]:
