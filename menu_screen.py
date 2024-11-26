@@ -22,11 +22,44 @@ class MenuScreen(Screen):
             font_size=self.font_sz,
             size=(self.button_sz * 4, self.button_sz),
         )
-        self.button_play.bind(on_release=lambda x: self.switch_to("game"))
+        self.button_play.bind(on_release=lambda x: self.switch_to("afx"))
+        
+        self.button_lofi = Button(
+            text='Lofi',
+            font_size=self.font_sz,
+            size=(self.button_sz * 2, self.button_sz),
+        )
+        self.button_lofi.bind(on_release=lambda x: self.switch_to("lofi"))
+        
+        self.button_epiano = Button(
+            text='Epiano',
+            font_size=self.font_sz,
+            size=(self.button_sz * 2, self.button_sz),
+        )
+        self.button_epiano.bind(on_release=lambda x: self.switch_to("epiano"))
+        
+        self.button_afx = Button(
+            text='Afx',
+            font_size=self.font_sz,
+            size=(self.button_sz * 2, self.button_sz),
+        )
+        self.button_afx.bind(on_release=lambda x: self.switch_to("afx"))
+        
+        self.button_misc = Button(
+            text='Misc',
+            font_size=self.font_sz,
+            size=(self.button_sz * 2, self.button_sz),
+        )
+        self.button_misc.bind(on_release=lambda x: self.switch_to("misc"))
 
         self.canvas.add(self.logo)
         self.canvas.add(self.info)
         self.add_widget(self.button_play)
+        
+        self.add_widget(self.button_lofi)
+        self.add_widget(self.button_epiano)
+        self.add_widget(self.button_afx)
+        self.add_widget(self.button_misc)
 
         self.on_resize((Window.width, Window.height))
 
@@ -41,5 +74,9 @@ class MenuScreen(Screen):
 
     def on_resize(self, win_size):
         self.button_play.pos = (Window.width/2 - self.button_sz * 2, Window.height/2 - 150)
+        self.button_lofi.pos = (Window.width/2 - self.button_sz * 4, Window.height/2 - 300)
+        self.button_epiano.pos = (Window.width/2 - self.button_sz * 2, Window.height/2 - 300)
+        self.button_afx.pos = (Window.width/2 + self.button_sz * 0, Window.height/2 - 300)
+        self.button_misc.pos = (Window.width/2 + self.button_sz * 2, Window.height/2 - 300)
         self.logo.cpos = (Window.width/2, Window.height/2 + 150)
         self.info.cpos = (Window.width/2, Window.height/2 + 150)

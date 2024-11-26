@@ -71,7 +71,7 @@ class SunRoom(Scene):
     Class defining the SunRoom scene's visual/gameplay elements.
 
     """
-    def __init__(self, scene_pos, scene_size, song_data, audio_ctrl):
+    def __init__(self, song_data, audio_ctrl, scene_pos=(0,0), scene_size=(0,0)):
         super(SunRoom, self).__init__(scene_pos, scene_size, audio_ctrl)
         
         # Sun room name
@@ -207,7 +207,7 @@ class LaundryRoom(Scene):
     Class defining the LaundryRoom scene's visual/gameplay elements.
 
     """
-    def __init__(self, scene_pos, scene_size, song_data, audio_ctrl):
+    def __init__(self, song_data, audio_ctrl, scene_pos=(0,0), scene_size=(0,0)):
         super(LaundryRoom, self).__init__(scene_pos, scene_size, audio_ctrl)
         
         # LaundryRoom name
@@ -308,7 +308,7 @@ class LivingRoom(Scene):
     Class defining the LivingRoom scene's visual/gameplay elements.
 
     """
-    def __init__(self, scene_pos, scene_size, song_data, audio_ctrl):
+    def __init__(self, song_data, audio_ctrl, scene_pos=(0,0), scene_size=(0,0)):
         super(LivingRoom, self).__init__(scene_pos, scene_size, audio_ctrl)
         
         # Living room name

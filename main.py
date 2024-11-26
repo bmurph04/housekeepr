@@ -7,6 +7,7 @@ from audio_controller import AudioController
 from menu_screen import MenuScreen
 from game_screen import GameScreen
 from game_over_screen import GameOverScreen
+from config import level_data
 
 class Globals():
     def __init__(self):
@@ -23,7 +24,8 @@ if __name__ == "__main__":
     sm = ScreenManager(globals=Globals())
 
     sm.add_screen(MenuScreen(sm.globals, name='menu'))
-    sm.add_screen(GameScreen(sm.globals, name='game'))
+    for level_name, (level_bg_track, level_data) in level_data.items():
+        sm.add_screen(GameScreen(sm.globals, name=level_name, level_bg_track=level_bg_track, level_data=level_data))
     sm.add_screen(GameOverScreen(sm.globals, name='gameover'))
 
     run(sm)

@@ -9,15 +9,18 @@ class AudioController(object):
 
         self.mixer = mixer
         # song
-        self.bg_track = WaveGenerator(WaveFile("data/audio/misc_lvl_v2.wav"))
+        self.bg_track = WaveGenerator(WaveFile("data/audio/timp.wav"))
         self.miss_fx = WaveGenerator(WaveFile("data/audio/miss_fx.wav"))
+        
+    def set_bg_track(self, bg_track_file):
+        self.bg_track = WaveGenerator(WaveFile(bg_track_file))
         self.mixer.add(self.bg_track)
         self.mixer.add(self.miss_fx)
-
+        
         # start paused
         self.bg_track.pause()
         self.miss_fx.pause()
-
+         
     def reset(self):
         self.bg_track.pause()
         self.bg_track.reset()

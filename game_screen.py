@@ -29,12 +29,13 @@ from scene_display import SceneDisplay
 
 
 class GameScreen(Screen):
-    def __init__(self, globals, **kwargs):
+    def __init__(self, globals, level_bg_track, level_data, **kwargs):
         super(GameScreen, self).__init__(always_update=False, **kwargs)
-
+        self.level_bg_track = level_bg_track
+        self.level_data = level_data
         self.note_ps = ParticleSystem("data/particles/stars.pex")
         self.add_widget(self.note_ps)
-
+        
         self.reset(globals)
 
     def reset(self, globals):
@@ -44,14 +45,15 @@ class GameScreen(Screen):
 
         # self.sun_song_data = SongData(gems_file='data/annotations/lofi_gems.txt', cues_file='data/annotations/lofi_cues.txt')
         # self.laundry_song_data = SongData(gems_file='data/annotations/epiano_gems.txt', cues_file='data/annotations/epiano_cues.txt')
-        # self.living_song_data = SongData(gems_file='data/annotations/afx_gems.txt', cues_file='data/annotations/afx_cues.txt')
-
-        self.misc_lvl_song_data_sun = SongData(gems_file='data/annotations/misc_lvl_gems_sun.txt', cues_file='data/annotations/misc_lvl_cues_sun.txt')
-        self.misc_lvl_song_data_laundry = SongData(gems_file='data/annotations/misc_lvl_gems_laundry.txt', cues_file='data/annotations/misc_lvl_cues_laundry.txt')
-        self.misc_lvl_song_data_living = SongData(gems_file='data/annotations/misc_lvl_gems_living.txt', cues_file='data/annotations/misc_lvl_cues_living.txt')
+        # self.living_song_data = SongData(gems_file='data/annotations/afx_gems.txt', cues_file='data/annotations/afx_cues.txt')            
+            
+        # self.misc_lvl_song_data_sun = SongData(gems_file='data/annotations/misc_lvl_gems_sun.txt', cues_file='data/annotations/misc_lvl_cues_sun.txt')
+        # self.misc_lvl_song_data_laundry = SongData(gems_file='data/annotations/misc_lvl_gems_laundry.txt', cues_file='data/annotations/misc_lvl_cues_laundry.txt')
+        # self.misc_lvl_song_data_living = SongData(gems_file='data/annotations/misc_lvl_gems_living.txt', cues_file='data/annotations/misc_lvl_cues_living.txt')
 
         # TODO: Change depending on the level
-        self.scene_display = SceneDisplay(self.misc_lvl_song_data_sun, self.misc_lvl_song_data_laundry, self.misc_lvl_song_data_living, globals.audio_controller)
+        # self.scene_display = SceneDisplay(self.misc_lvl_song_data_sun, self.misc_lvl_song_data_laundry, self.misc_lvl_song_data_living, globals.audio_controller)
+        self.scene_display = SceneDisplay(self.level_data, globals.audio_controller)
         self.canvas.add(self.scene_display)
 
         ##### VFX ####
@@ -78,7 +80,9 @@ class GameScreen(Screen):
         #self.anim_group.add(laser)
 
     def on_enter(self):
+        self.globals.audio_controller.set_bg_track(self.level_bg_track)
         self.reset(self.globals)
+        
 
     def on_key_down(self, keycode, modifiers):
         if keycode[1] == 'p':

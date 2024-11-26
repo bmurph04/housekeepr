@@ -1,12 +1,15 @@
 from kivy.graphics.instructions import InstructionGroup
 from scene import SunRoom, LaundryRoom, LivingRoom
+from song_data import SongData
 from imslib.gfxutil import KFAnim
 from kivy.core.window import Window
 from kivy.graphics import Color, Rectangle
 
+from config import SUN_ROOM, LAUNDRY_ROOM, LIVING_ROOM
+
 
 class SceneDisplay(InstructionGroup):
-    def __init__(self, sun_song_data, laundry_song_data, living_song_data, audio_ctrl):
+    def __init__(self, level_data, audio_ctrl):
         super(SceneDisplay, self).__init__()
 
         self.scenes = []
@@ -15,31 +18,16 @@ class SceneDisplay(InstructionGroup):
         self.transition_time = 0
         self.active_scene = 0
 
-        self.sun_song_data = sun_song_data
-        self.laundry_song_data = laundry_song_data
-        self.living_song_data = living_song_data
+        for scene, (gems_file, cues_file) in level_data.items():
+            if scene == SUN_ROOM:
+                self.scenes.append(SunRoom(SongData(gems_file, cues_file), audio_ctrl))
+            elif scene == LAUNDRY_ROOM:
+                self.scenes.append(LaundryRoom(SongData(gems_file, cues_file), audio_ctrl))
+            elif scene == LIVING_ROOM:
+                self.scenes.append(LivingRoom(SongData(gems_file, cues_file), audio_ctrl))
+            else:
+                raise NameError(f"scene {scene} does not exist in config")
 
-        self.sun_room_scene = SunRoom(
-            scene_pos=(0, 0),
-            scene_size=(0, 0),
-            song_data=self.sun_song_data,
-            audio_ctrl=audio_ctrl
-        )
-        self.laundry_room_scene = LaundryRoom(
-            scene_pos=(0, 0),
-            scene_size=(0, 0),
-            song_data=self.laundry_song_data,
-            audio_ctrl=audio_ctrl
-        )
-        self.living_room_scene = LivingRoom(
-            scene_pos=(0, 0),
-            scene_size=(0, 0),
-            song_data=self.living_song_data,
-            audio_ctrl=audio_ctrl
-        )
-        self.scenes.append(self.sun_room_scene)
-        self.scenes.append(self.laundry_room_scene)
-        self.scenes.append(self.living_room_scene)
         self.pos_anims = [KFAnim((0, 0)), KFAnim((0, 0)), KFAnim((0, 0))]
         self.size_anims = [KFAnim((0, 0)), KFAnim((0, 0)), KFAnim((0, 0))]
         self.dark_color = Color(0, 0, 0, 0.75)
