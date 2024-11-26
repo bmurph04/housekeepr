@@ -56,11 +56,11 @@ class Scene():
         self.trash_meter += dt * self.trash_rate
         self.meter.set_value(self.trash_meter)
         self.meter.on_update(time)
+        self.audio_cues.on_update(time)
         
         if not self.is_active:
             return
         self.track.on_update(time)
-        self.audio_cues.on_update(time)
 
     def on_resize(self, new_pos, new_size):
         pass
@@ -124,11 +124,11 @@ class SunRoom(Scene):
     def sun_room_cue(self, idx, key_time_windows):
         # If at the last key_time, which is the hit cue, play hit noise
         if idx == len(key_time_windows) - 1:
-            self.audio_ctrl.play_audio_cue('data/audio/C5-tone.wav')
+            self.audio_ctrl.play_audio_cue('data/audio/dubstep02.wav') # TODO: Change to more fitting cue
             return False # Cue is over, continue_flag = False
         # Otherwise play bubble noise
         else:
-            self.audio_ctrl.play_audio_cue('data/audio/C4-tone.wav')
+            self.audio_ctrl.play_audio_cue('data/audio/dubstep04.wav') # TODO: Change to more fitting cue
             return True # Cue is still going, continue_flag = True
 
     def get_lane_from_button(self, button):
@@ -152,6 +152,8 @@ class SunRoom(Scene):
         # need to set fx position
         fx.set_pos(self.track.buttons[0].pos)
         fx.play()
+        
+        return 50 # score += 50
 
 
     def on_gem_pass(self, gem_idx):
@@ -267,7 +269,7 @@ class LaundryRoom(Scene):
     def on_gem_hit(self, gem_idx, fx: Sprite):
         gem = self.track.gems[gem_idx]
         gem.on_hit()
-        self.trash_meter = max(self.trash_meter - 5, 0)
+        self.trash_meter = max(self.trash_meter - 1, 0)
         # fx.emitter_x = self.button.pos[0]
         # fx.emitter_y = self.button.pos[1]
         # fx.start(duration=0.05)
@@ -275,6 +277,8 @@ class LaundryRoom(Scene):
         # need to set fx position
         fx.set_pos(self.track.buttons[gem.g_lane].pos)
         fx.play()
+        
+        return 30 # score += 30
 
     def on_button_down(self, button):
         self.track.on_button_down(button)
@@ -375,6 +379,8 @@ class LivingRoom(Scene):
         # need to set fx position
         fx.set_pos(self.track.buttons[0].pos)
         fx.play()
+        
+        return 40 # score += 40
 
     def on_gem_pass(self, gem_idx):
         self.track.gems[gem_idx].on_pass()
