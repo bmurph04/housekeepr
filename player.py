@@ -21,7 +21,7 @@ class Player(object):
         if self.active_scene:
             self.active_scene.is_active = False
         
-            # For every gem that is currently on the screen, remove it
+            # For every gem that is currently on the screen being switched from, remove it
             gem_idx = self.active_scene.gem_start
             while self.gems[gem_idx].get_appear_time() < self.time:
                 if self.gems[gem_idx].get_appear_time() <= self.time <= self.gems[gem_idx].get_hit_window()[1]:

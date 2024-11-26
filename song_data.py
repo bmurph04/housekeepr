@@ -22,28 +22,12 @@ class SongData(object):
     
     def cue_from_line(self, line):
         contents = line.strip().split(' ')
-        cue_scene = int(contents[0])
-        key_times = [float(t) for t in contents[1:]]
-        return (cue_scene, key_times)
+        key_times = [float(t) for t in contents]
+        return key_times
     
-    def get_gem_data_for_scene(self, scene):
+    def get_gem_data(self):
         # TODO: return correct data for the given scene
         return self.gem_data
     
-    def get_cue_data_for_scene(self, scene):
-        cue_data_for_scene = []
-        for idx, (cue_scene, key_times) in enumerate(self.cue_data):
-            if cue_scene == scene:
-                cue_data_for_scene.append(self.cue_data[idx])
-        return cue_data_for_scene
-
     def get_cue_data(self):
         return self.cue_data
-    
-    # Eventually, each line in gem annotation layer should probably have:
-        # scene, lane/color (rotation), key_times (gem bubbling + hit time)
-    # gem index i is determined by line
-    
-    # Eventually, each line in cue annotation layer should probably have:
-        # scene, key_times (audio cue times)
-    # cue index i is determined by line

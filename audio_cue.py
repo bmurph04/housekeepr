@@ -6,18 +6,15 @@ class AudioCue(object):
 
     Args:
         cue_data: array of annotation-layer data for each cue.
-        bubble_cue_audio_path: directory to the audio that should play for when the cue bubbles.
-        hit_cue_audio_path: directory to the audio that should play for the hit cue.
+        play_scene_cue: function that determines what and how the cues are played for the corresponding scene.
     """
-    def __init__(self, cue_data, audio_ctrl, func):
+    def __init__(self, cue_data, func):
         self.cue_data = cue_data
-        self.audio_ctrl = audio_ctrl
         self.play_scene_cue = func
         
     def on_update(self, time):
         # Iterate through every line in cue data
-        for cue_data_idx, cue_info in enumerate(self.cue_data.copy()):
-            cue_scene, key_times = cue_info # Get cue scene and key_times from line
+        for cue_data_idx, key_times in enumerate(self.cue_data.copy()):
             
             # Don't try to find cues if current time is before the cue
             if time < key_times[0]:
@@ -36,21 +33,7 @@ class AudioCue(object):
                     # If cue is still going, pop this key time from the list of key_times for this cue in cue data.
                         # This prevents cue noise from playing multiple times if on_update updates within the same time window
                     if continue_flag:
-                        self.cue_data[cue_data_idx][1].pop(idx)
+                        self.cue_data[cue_data_idx].pop(idx)
                     # If cue is done (this is the last key time), remove the cue from cue_data
                     else:
                         self.cue_data.pop(cue_data_idx)
-                    
-                        
-    # def play_scene_cue(self, scene, idx, key_time_windows):
-    #     # Change audio cue behavior depending on what scene it corresponds to
-    #     match scene:
-    #         case SUN_ROOM:
-    #             # If at the last key_time, which is the hit cue, play hit noise
-    #             if idx == len(key_time_windows) - 1:
-    #                 self.audio_ctrl.play_audio_cue(self.hit_cue_audio_path)
-    #                 return False # Cue is over, continue_flag = False
-    #             # Otherwise play bubble noise
-    #             else:
-    #                 self.audio_ctrl.play_audio_cue(self.bubble_cue_audio_path)
-    #                 return True # Cue is still going, continue_flag = True

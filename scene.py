@@ -78,8 +78,8 @@ class SunRoom(Scene):
         self.name = SUN_ROOM
 
         self.song_data = song_data
-        self.gem_data = self.song_data.get_gem_data_for_scene(SUN_ROOM)
-        self.cue_data = self.song_data.get_cue_data_for_scene(SUN_ROOM)
+        self.gem_data = self.song_data.get_gem_data()
+        self.cue_data = self.song_data.get_cue_data()
 
         self.scene_xpos, self.scene_ypos = scene_pos
         self.scene_width, self.scene_height = scene_size
@@ -117,7 +117,7 @@ class SunRoom(Scene):
         self.mapping_elems = [self.vis_help_x_axis, self.vis_help_y_axis, self.blue_orb, self.green_orb, self.red_orb]
 
         # SunRoom cues
-        self.audio_cues = AudioCue(self.cue_data, self.audio_ctrl, func=self.sun_room_cue)
+        self.audio_cues = AudioCue(self.cue_data, func=self.sun_room_cue)
 
         self.on_resize(scene_pos, scene_size)
 
@@ -215,8 +215,8 @@ class LaundryRoom(Scene):
 
         # LaundryRoom song data
         self.song_data = song_data
-        self.gem_data = self.song_data.get_gem_data_for_scene(LAUNDRY_ROOM)
-        self.cue_data = self.song_data.get_cue_data_for_scene(LAUNDRY_ROOM)
+        self.gem_data = self.song_data.get_gem_data()
+        self.cue_data = self.song_data.get_cue_data()
 
         self.scene_xpos, self.scene_ypos = scene_pos
         self.scene_width, self.scene_height = scene_size
@@ -245,7 +245,7 @@ class LaundryRoom(Scene):
         self.meter = Meter((0, 0), (0, 0), trash_limit, self.trash_meter)
 
         # LaundryRoom cues
-        self.audio_cues = AudioCue(self.cue_data, self.audio_ctrl, func=self.laundry_room_cue)
+        self.audio_cues = AudioCue(self.cue_data, func=self.laundry_room_cue)
 
     def laundry_room_cue(self, idx, key_time_windows):
         # Only one key-time, play audio cue based on what number should be said
@@ -315,8 +315,8 @@ class LivingRoom(Scene):
         self.name = LIVING_ROOM
 
         self.song_data = song_data
-        self.gem_data = self.song_data.get_gem_data_for_scene(LIVING_ROOM)
-        self.cue_data = self.song_data.get_cue_data_for_scene(LIVING_ROOM)
+        self.gem_data = self.song_data.get_gem_data()
+        self.cue_data = self.song_data.get_cue_data()
     
         self.scene_xpos, self.scene_ypos = scene_pos
         self.scene_width, self.scene_height = scene_size
@@ -342,7 +342,7 @@ class LivingRoom(Scene):
         self.meter = Meter((0, 0), (0, 0), trash_limit, self.trash_meter)
 
         # LivingRoom cues
-        self.audio_cues = AudioCue(self.cue_data, self.audio_ctrl, func=self.living_room_cue)
+        self.audio_cues = AudioCue(self.cue_data, func=self.living_room_cue)
 
         self.on_resize(scene_pos, scene_size)
 
