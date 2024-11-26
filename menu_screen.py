@@ -17,12 +17,12 @@ class MenuScreen(Screen):
 
         self.font_sz = metrics.dp(20)
         self.button_sz = metrics.dp(60)
-        self.button_play = Button(
-            text='Play',
-            font_size=self.font_sz,
-            size=(self.button_sz * 4, self.button_sz),
-        )
-        self.button_play.bind(on_release=lambda x: self.switch_to("afx"))
+        # self.button_play = Button(
+        #     text='Play',
+        #     font_size=self.font_sz,
+        #     size=(self.button_sz * 4, self.button_sz),
+        # )
+        # self.button_play.bind(on_release=lambda x: self.switch_to("misc"))
         
         self.button_lofi = Button(
             text='Lofi',
@@ -54,7 +54,7 @@ class MenuScreen(Screen):
 
         self.canvas.add(self.logo)
         self.canvas.add(self.info)
-        self.add_widget(self.button_play)
+        #self.add_widget(self.button_play)
         
         self.add_widget(self.button_lofi)
         self.add_widget(self.button_epiano)
@@ -73,10 +73,10 @@ class MenuScreen(Screen):
         pass
 
     def on_resize(self, win_size):
-        self.button_play.pos = (Window.width/2 - self.button_sz * 2, Window.height/2 - 150)
-        self.button_lofi.pos = (Window.width/2 - self.button_sz * 4, Window.height/2 - 300)
-        self.button_epiano.pos = (Window.width/2 - self.button_sz * 2, Window.height/2 - 300)
-        self.button_afx.pos = (Window.width/2 + self.button_sz * 0, Window.height/2 - 300)
-        self.button_misc.pos = (Window.width/2 + self.button_sz * 2, Window.height/2 - 300)
+        #self.button_play.pos = (Window.width/2 - self.button_sz * 2, Window.height/2 - 150)
+        self.button_lofi.pos = (Window.width/2 - self.button_sz * 4, Window.height/2 - 150)
+        self.button_epiano.pos = (Window.width/2 - self.button_sz * 2, Window.height/2 - 150)
+        self.button_afx.pos = (Window.width/2 + self.button_sz * 0, Window.height/2 - 150)
+        self.button_misc.pos = (Window.width/2 + self.button_sz * 2, Window.height/2 - 150)
         self.logo.cpos = (Window.width/2, Window.height/2 + 150)
         self.info.cpos = (Window.width/2, Window.height/2 + 150)
