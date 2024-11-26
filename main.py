@@ -26,6 +26,6 @@ if __name__ == "__main__":
     sm.add_screen(MenuScreen(sm.globals, name='menu'))
     for level_name, (level_bg_track, level_data) in level_data.items():
         sm.add_screen(GameScreen(sm.globals, name=level_name, level_bg_track=level_bg_track, level_data=level_data))
-    sm.add_screen(GameOverScreen(sm.globals, name='gameover'))
+        sm.add_screen(GameOverScreen(sm.globals, name=level_name +'_gameover', level_name=level_name))
 
     run(sm)

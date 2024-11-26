@@ -9,9 +9,9 @@ from kivy import metrics
 
 
 class GameOverScreen(Screen):
-    def __init__(self, globals, **kwargs):
+    def __init__(self, globals, level_name, **kwargs):
         super(GameOverScreen, self).__init__(always_update=False, **kwargs)
-
+        self.level_name = level_name
         self.info = CLabelRect(cpos=(0,0), text="Game Over")
 
         self.font_sz = metrics.dp(20)
@@ -21,7 +21,7 @@ class GameOverScreen(Screen):
             font_size=self.font_sz,
             size=(self.button_sz * 4, self.button_sz),
         )
-        self.button_restart.bind(on_release=lambda x: self.switch_to("game"))
+        self.button_restart.bind(on_release=lambda x: self.switch_to(self.level_name))
         self.button_menu = Button(
             text='Menu',
             font_size=self.font_sz,

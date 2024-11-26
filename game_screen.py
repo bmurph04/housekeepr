@@ -111,7 +111,8 @@ class GameScreen(Screen):
         # Check for game over
         for scene in self.scene_display.scenes:
             if scene.trash_meter >= trash_limit:
-                self.switch_to("gameover")
+                self.globals.audio_controller.reset()
+                self.switch_to(self.name + "_gameover")
 
         # vfx update
         self.vfx_anim_group.on_update()
