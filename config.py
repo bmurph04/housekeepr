@@ -37,3 +37,9 @@ level_data = {
         LIVING_ROOM: ('data/annotations/misc_lvl_gems_living.txt', 'data/annotations/misc_lvl_cues_living.txt')
         }),    
 }
+
+hit_fx = {
+    SUN_ROOM: 'data/audio/dubstep01.wav',
+    LAUNDRY_ROOM: 'data/audio/dubstep04.wav',
+    LIVING_ROOM: 'data/audio/dubstep04.wav'
+}

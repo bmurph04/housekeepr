@@ -124,11 +124,11 @@ class SunRoom(Scene):
     def sun_room_cue(self, idx, key_time_windows):
         # If at the last key_time, which is the hit cue, play hit noise
         if idx == len(key_time_windows) - 1:
-            self.audio_ctrl.play_audio_cue('data/audio/dubstep02.wav') # TODO: Change to more fitting cue
+            self.audio_ctrl.play_audio_cue('data/audio/C5-tone.wav') # TODO: Change to more fitting cue
             return False # Cue is over, continue_flag = False
         # Otherwise play bubble noise
         else:
-            self.audio_ctrl.play_audio_cue('data/audio/dubstep04.wav') # TODO: Change to more fitting cue
+            self.audio_ctrl.play_audio_cue('data/audio/C4-tone.wav') # TODO: Change to more fitting cue
             return True # Cue is still going, continue_flag = True
 
     def get_lane_from_button(self, button):
@@ -269,7 +269,7 @@ class LaundryRoom(Scene):
     def on_gem_hit(self, gem_idx, fx: Sprite):
         gem = self.track.gems[gem_idx]
         gem.on_hit()
-        self.trash_meter = max(self.trash_meter - 1, 0)
+        self.trash_meter = max(self.trash_meter - 2, 0)
         # fx.emitter_x = self.button.pos[0]
         # fx.emitter_y = self.button.pos[1]
         # fx.start(duration=0.05)

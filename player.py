@@ -1,4 +1,4 @@
-from config import SUN_ROOM, LAUNDRY_ROOM, LIVING_ROOM
+from config import SUN_ROOM, LAUNDRY_ROOM, LIVING_ROOM, hit_fx
 # Handles game logic and keeps track of score.
 # Controls the GameDisplay and AudioCtrl based on what happens
 class Player(object):
@@ -70,7 +70,7 @@ class Player(object):
             self.audio_ctrl.set_mute(False)
             self.score += self.active_scene.on_gem_hit(hit_idx, self.hit_effect)
             self.callback()
-            self.audio_ctrl.play_hit_fx()
+            self.audio_ctrl.play_hit_fx(hit_fx[self.active_scene.name])
         else:
             self.audio_ctrl.play_miss_fx()
 
