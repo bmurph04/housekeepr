@@ -37,7 +37,7 @@ class Player(object):
         # Update gem start such that any gems that were skipped while
         # the scene was inactive do not count as missed and are not shown
         gem_idx = scene.gem_start
-        while self.gems[gem_idx].get_appear_time() < self.time:
+        while max(0, self.gems[gem_idx].get_appear_time()) < self.time: # max() used for first gem whose appear time is a negative value (-0.25)
             self.gems[gem_idx].on_pass()
             gem_idx += 1
         scene.gem_start = gem_idx

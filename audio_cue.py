@@ -21,7 +21,7 @@ class AudioCue(object):
                 return
             
             # Get the time windows in which a cue will play once current time reaches window
-            key_time_windows = [(key_time, key_time + freeze_length) for key_time in key_times]
+            key_time_windows = [(key_time, key_time + 0.15) for key_time in key_times]
             
             # Iterate through each window of time
             for idx, (key_time_start, key_time_end) in enumerate(key_time_windows):
