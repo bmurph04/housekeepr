@@ -120,6 +120,7 @@ class LaundryGemDisplay(GemDisplay):
         self.g_lane = g_lane
 
         self.key_times = key_times
+        self.appear_time = key_times[0]
 
         self.ps = ps
 

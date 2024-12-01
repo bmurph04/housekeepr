@@ -368,7 +368,7 @@ class LivingRoom(Scene):
         return [self.track, self.meter]
 
     def on_gem_hit(self, gem_idx, fx: Sprite):
-        self.trash_meter = max(self.trash_meter - 5, 0)
+        self.trash_meter = max(self.trash_meter - 3.5, 0)
 
         gem = self.track.gems[gem_idx]
         gem.on_hit()
