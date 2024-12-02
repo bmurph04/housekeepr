@@ -44,6 +44,8 @@ class GameScreen(Screen):
         globals.audio_controller.toggle()
         self.canvas.clear()
 
+        self.game_over = False
+
         # self.sun_song_data = SongData(gems_file='data/annotations/lofi_gems.txt', cues_file='data/annotations/lofi_cues.txt')
         # self.laundry_song_data = SongData(gems_file='data/annotations/epiano_gems.txt', cues_file='data/annotations/epiano_cues.txt')
         # self.living_song_data = SongData(gems_file='data/annotations/afx_gems.txt', cues_file='data/annotations/afx_cues.txt')            
@@ -109,6 +111,9 @@ class GameScreen(Screen):
         self.scene_display.on_button_up(keycode[1])
 
     def on_update(self):
+        if self.game_over:
+            return
+
         time = self.globals.audio_controller.get_time() # time of song in seconds
         self.globals.on_update()
         self.player.on_update(time)
@@ -120,12 +125,14 @@ class GameScreen(Screen):
             if scene.trash_meter >= trash_limit:
                 self.globals.audio_controller.reset()
                 self.switch_to(self.name + "_gameover")
+                self.game_over = True
 
             if scene.gem_start >= len(scene.track.gems):
                 num_complete += 1
         if num_complete == self.scene_display.num_visible_scenes:
             self.globals.audio_controller.reset()
             self.switch_to(self.name + "_gamewin")
+            self.game_over = True
 
         # vfx update
         self.vfx_anim_group.on_update()
