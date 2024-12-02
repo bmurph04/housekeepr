@@ -158,6 +158,7 @@ class SunRoom(Scene):
 
     def on_gem_pass(self, gem_idx):
         self.track.gems[gem_idx].on_pass()
+        self.trash_meter += 1.5
 
     def on_button_down(self, button):
         if self.spacebar_pressed == True:
@@ -279,6 +280,10 @@ class LaundryRoom(Scene):
         fx.play()
         
         return 30 # score += 30
+    
+    def on_gem_pass(self, gem_idx):
+        self.track.gems[gem_idx].on_pass()
+        self.trash_meter += 1.5
 
     def on_button_down(self, button):
         self.track.on_button_down(button)
@@ -384,6 +389,7 @@ class LivingRoom(Scene):
 
     def on_gem_pass(self, gem_idx):
         self.track.gems[gem_idx].on_pass()
+        self.trash_meter += 1.5
 
     def on_button_down(self, button):
         if self.spacebar_pressed == True:
