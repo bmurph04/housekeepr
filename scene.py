@@ -356,12 +356,20 @@ class LivingRoom(Scene):
         self.on_resize(scene_pos, scene_size)
 
     def living_room_cue(self, idx, key_time_windows):
-        if idx == len(key_time_windows) - 1:
-            self.audio_ctrl.play_audio_cue('data/audio/C5-tone.wav', semitone_delta=6)
-            return False
+        if self.song_data.cues_file == "data/annotations/misc_lvl_cues_living.txt":
+            if idx == len(key_time_windows) - 1:
+                self.audio_ctrl.play_audio_cue('data/audio/C5-tone.wav', semitone_delta=3)
+                return False
+            else:
+                self.audio_ctrl.play_audio_cue('data/audio/C4-tone.wav', semitone_delta=3)
+                return True
         else:
-            self.audio_ctrl.play_audio_cue('data/audio/C4-tone.wav', semitone_delta=6)
-            return True
+            if idx == len(key_time_windows) - 1:
+                self.audio_ctrl.play_audio_cue('data/audio/C5-tone.wav', semitone_delta=6)
+                return False
+            else:
+                self.audio_ctrl.play_audio_cue('data/audio/C4-tone.wav', semitone_delta=6)
+                return True
 
     def get_lane_from_button(self, button):
         if button == 'spacebar':
