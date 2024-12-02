@@ -109,11 +109,3 @@ class Beaver(InstructionGroup):
         self.sprite.on_update()
         if time.time() - self.time_since_action > 1.69 and self.state == 1:
             self.go_to_idle()
-
-        # laundry offset
-        if self.state == 5:
-            self.set_pos((self.pos[0], self.pos[1] - 50))
-            print("offsetting y pos")
-
-
-

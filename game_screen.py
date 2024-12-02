@@ -110,7 +110,6 @@ class GameScreen(Screen):
             self.beaver.setState(5)
         else:
             self.beaver.setState(cur_scene + 1)
-        print("bs=", self.beaver.state)
 
     def on_key_down(self, keycode, modifiers):
         if keycode[1] == 'p':
@@ -132,7 +131,6 @@ class GameScreen(Screen):
 
         if keycode[1] == 'spacebar':
             self.beaver.hit_gem()
-            print(self.scene_display.scenes[self.scene_display.active_scene].name)
 
         if keycode[1] == 'up':
             color = 0
