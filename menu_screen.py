@@ -16,7 +16,8 @@ class MenuScreen(Screen):
 
         self.background = Sprite((Window.width/2, Window.height/2), (Window.width, Window.height), "title_movie", fps=24, loop=True)
         self.background.play()
-        self.logo = CRectangle(csize=(668, 368), source="./data/images/housekeepr-logo1.png") 
+        self.logo = CRectangle(csize=(668, 900), source="./data/images/housekeepr-logo2.png") 
+        # self.logo = CRectangle(csize=(668, 900), source="./data/images/housekeepr-logo1.png") 
         self.info = CLabelRect(cpos=(0,0), text="")
 
         self.font_sz = metrics.dp(20)
