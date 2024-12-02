@@ -68,6 +68,7 @@ class GameScreen(Screen):
 
         self.player = Player(globals.audio_controller, self.hit_effect, self.instantiate_screen_fx)
         self.player.set_active_scene(self.scene_display.scenes[0])
+        globals.player = self.player
 
         self.on_resize((Window.width, Window.height))
 
@@ -113,11 +114,18 @@ class GameScreen(Screen):
         self.player.on_update(time)
         self.scene_display.on_update(time)
 
-        # Check for game over
+        # Check for game over/win
+        num_complete = 0
         for scene in self.scene_display.scenes:
             if scene.trash_meter >= trash_limit:
                 self.globals.audio_controller.reset()
                 self.switch_to(self.name + "_gameover")
+
+            if scene.gem_start >= len(scene.track.gems):
+                num_complete += 1
+        if num_complete == self.scene_display.num_visible_scenes:
+            self.globals.audio_controller.reset()
+            self.switch_to(self.name + "_gamewin")
 
         # vfx update
         self.vfx_anim_group.on_update()
