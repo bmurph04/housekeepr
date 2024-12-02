@@ -34,7 +34,7 @@ class SceneDisplay(InstructionGroup):
         self.pos_anims = [KFAnim((0, 0)), KFAnim((0, 0)), KFAnim((0, 0))]
         self.size_anims = [KFAnim((0, 0)), KFAnim((0, 0)), KFAnim((0, 0))]
         self.dark_color = Color(0, 0, 0, 0.75)
-        self.overlays = [Rectangle(), Rectangle(), Rectangle()]
+        self.overlays = [Rectangle(size=(0,0)), Rectangle(size=(0,0)), Rectangle(size=(0,0))]
 
         self.update_visible_scenes(1)
         self.transition_time = 99999
@@ -117,7 +117,7 @@ class SceneDisplay(InstructionGroup):
         dt = time - self.time
         self.transition_time += dt
         self.time = time
-        
+
         if self.scene_timings is not None:
             self.scene_timings.on_update(time)
 
