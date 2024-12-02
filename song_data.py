@@ -24,7 +24,7 @@ class SongData(object):
         contents = line.strip().split(' ')
         key_times = [float(t) for t in contents]
         return key_times
-    
+
     def get_gem_data(self):
         # TODO: return correct data for the given scene
         return self.gem_data

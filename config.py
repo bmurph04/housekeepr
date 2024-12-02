@@ -21,21 +21,23 @@ lane_to_source = {
     3: 'data/images/paper_temp.png',
 }
 
+# the order of the rooms in this list determines the order in which they are displayed
 level_data = {
     'lofi': ('data/audio/inoffensive-lofi.wav', {
         SUN_ROOM: ('data/annotations/lofi_gems_sun.txt', 'data/annotations/lofi_cues_sun.txt')
-    }),
+    }, None),
     'epiano': ('data/audio/epiano-BS-uncomfortable_mix.wav', {
         LAUNDRY_ROOM: ('data/annotations/epiano_gems_laundry.txt', 'data/annotations/epiano_cues_laundry.txt')
-    }),
+    }, None),
     'afx': ('data/audio/20241114_afxtypebeat.wav', {
-        LIVING_ROOM: ('data/annotations/afx_gems_living.txt', 'data/annotations/afx_cues_living.txt')
-    }),
+        LIVING_ROOM: ('data/annotations/afx_gems_living.txt', 'data/annotations/afx_cues_living.txt'),
+        SUN_ROOM: ('data/annotations/afx_gems_sun.txt', 'data/annotations/afx_cues_sun.txt'),
+    }, 'data/annotations/afx_scene_timings.txt'),
     'misc': ('data/audio/misc_lvl_v2.wav', {
         SUN_ROOM: ('data/annotations/misc_lvl_gems_sun.txt', 'data/annotations/misc_lvl_cues_sun.txt'),
         LAUNDRY_ROOM: ('data/annotations/misc_lvl_gems_laundry.txt', 'data/annotations/misc_lvl_cues_laundry.txt'),
         LIVING_ROOM: ('data/annotations/misc_lvl_gems_living.txt', 'data/annotations/misc_lvl_cues_living.txt')
-        }),    
+        }, 'data/annotations/misc_lvl_scene_timings.txt')
 }
 
 hit_fx = {

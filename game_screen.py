@@ -29,10 +29,11 @@ from scene_display import SceneDisplay
 
 
 class GameScreen(Screen):
-    def __init__(self, globals, level_bg_track, level_data, **kwargs):
+    def __init__(self, globals, level_bg_track, level_data, level_scene_timings, **kwargs):
         super(GameScreen, self).__init__(always_update=False, **kwargs)
         self.level_bg_track = level_bg_track
         self.level_data = level_data
+        self.level_scene_timings = level_scene_timings
         self.note_ps = ParticleSystem("data/particles/stars.pex")
         self.add_widget(self.note_ps)
         
@@ -53,7 +54,7 @@ class GameScreen(Screen):
 
         # TODO: Change depending on the level
         # self.scene_display = SceneDisplay(self.misc_lvl_song_data_sun, self.misc_lvl_song_data_laundry, self.misc_lvl_song_data_living, globals.audio_controller)
-        self.scene_display = SceneDisplay(self.level_data, globals.audio_controller)
+        self.scene_display = SceneDisplay(self.level_data, globals.audio_controller, self.level_scene_timings)
         self.canvas.add(self.scene_display)
 
         ##### VFX ####

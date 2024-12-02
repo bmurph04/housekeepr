@@ -1,15 +1,15 @@
 from kivy.graphics.instructions import InstructionGroup
 from scene import SunRoom, LaundryRoom, LivingRoom
 from song_data import SongData
+from scene_timing import SceneTiming
 from imslib.gfxutil import KFAnim
 from kivy.core.window import Window
 from kivy.graphics import Color, Rectangle
 
 from config import SUN_ROOM, LAUNDRY_ROOM, LIVING_ROOM
 
-
 class SceneDisplay(InstructionGroup):
-    def __init__(self, level_data, audio_ctrl):
+    def __init__(self, level_data, audio_ctrl, level_scene_timings=None):
         super(SceneDisplay, self).__init__()
 
         self.scenes = []
@@ -17,6 +17,9 @@ class SceneDisplay(InstructionGroup):
         self.time = 0
         self.transition_time = 0
         self.active_scene = 0
+        self.scene_timings = None
+        if level_scene_timings is not None:
+            self.scene_timings = SceneTiming(scene_timings_path=level_scene_timings, func=self.update_visible_scenes)
 
         for scene, (gems_file, cues_file) in level_data.items():
             if scene == SUN_ROOM:
@@ -114,11 +117,13 @@ class SceneDisplay(InstructionGroup):
         dt = time - self.time
         self.transition_time += dt
         self.time = time
+        
+        if self.scene_timings is not None:
+            self.scene_timings.on_update(time)
 
         # Update all visible scenes
         for i in range(self.num_visible_scenes):
             self.scenes[i].on_update(time, dt)
-
         self.on_resize((Window.width, Window.height))
 
     def on_resize(self, win_size):
