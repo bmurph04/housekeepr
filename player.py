@@ -73,7 +73,7 @@ class Player(object):
             self.audio_ctrl.play_hit_fx(hit_fx[self.active_scene.name])
         else:
             self.audio_ctrl.play_miss_fx()
-            self.active_scene.trash_meter += 2
+            self.active_scene.trash_meter += 1.25
 
     # called by MainWidget
     def on_button_up(self, button):

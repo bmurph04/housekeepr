@@ -127,10 +127,10 @@ class GameScreen(Screen):
                 self.switch_to(self.name + "_gameover")
                 self.game_over = True
 
-            if scene.gem_start >= len(scene.track.gems):
+            if scene.scene_complete:
                 num_complete += 1
         if num_complete == self.scene_display.num_visible_scenes:
-            self.globals.audio_controller.reset()
+            #self.globals.audio_controller.reset()
             self.switch_to(self.name + "_gamewin")
             self.game_over = True
 
