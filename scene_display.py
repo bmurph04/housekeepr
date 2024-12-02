@@ -5,8 +5,52 @@ from scene_timing import SceneTiming
 from imslib.gfxutil import KFAnim
 from kivy.core.window import Window
 from kivy.graphics import Color, Rectangle
+from imslib.gfxutil import CLabelRect, CRectangle, KFAnim
+from sprite import Sprite
 
-from config import SUN_ROOM, LAUNDRY_ROOM, LIVING_ROOM
+from config import SUN_ROOM, LAUNDRY_ROOM, LIVING_ROOM, trash_limit
+
+
+class CenterMeters(InstructionGroup):
+    def __init__(self):
+        super(CenterMeters, self).__init__()
+
+        self.spacing = 200
+        self.size = 250
+
+        self.colors = [
+            Color(0.0, 1.0, 0.0, 1.0),
+            Color(0.0, 1.0, 0.0, 1.0),
+            Color(0.0, 1.0, 0.0, 1.0)
+        ]
+
+        self.scenes = [
+            CRectangle(source="./data/images/LightOrb-Blue.png"),
+            CRectangle(source="./data/images/jeans.png"),
+            CRectangle(source="./data/images/paper_temp.png")
+        ]
+
+        for i, scene in enumerate(self.scenes):
+            self.add(self.colors[i])
+            self.add(scene)
+
+    def on_update(self, values):
+        assert 2 <= len(values) <= 3
+
+        if len(values) == 2:
+            self.scenes[0].cpos = (Window.width/2 - self.spacing/2, Window.height/2)
+            self.scenes[1].cpos = (Window.width/2 + self.spacing/2, Window.height/2)
+            self.scenes[2].cpos = (-100, -100)
+        else:
+            self.scenes[0].cpos = (Window.width/2 - self.spacing, Window.height/2)
+            self.scenes[1].cpos = (Window.width/2, Window.height/2)
+            self.scenes[2].cpos = (Window.width/2 + self.spacing, Window.height/2)
+
+        for i, v in enumerate(values):
+            self.colors[i].r = (v ** 0.5) * 2
+            self.colors[i].g = ((1.0 - v) ** 2) * 2
+            self.scenes[i].csize = (self.size * v, self.size * v)
+
 
 class SceneDisplay(InstructionGroup):
     def __init__(self, level_data, audio_ctrl, level_scene_timings=None):
@@ -36,6 +80,7 @@ class SceneDisplay(InstructionGroup):
         self.size_anims = [KFAnim((0, 0)), KFAnim((0, 0)), KFAnim((0, 0))]
         self.dark_color = Color(0, 0, 0, 0.75)
         self.overlays = [Rectangle(size=(0,0)), Rectangle(size=(0,0)), Rectangle(size=(0,0))]
+        self.meters = CenterMeters()
 
         self.update_visible_scenes(1)
         self.transition_time = 99999
@@ -102,6 +147,12 @@ class SceneDisplay(InstructionGroup):
                 self.remove(overlay)
             self.add(overlay)
 
+        # Restore meters
+        if self.meters in self.children:
+            self.remove(self.meters)
+        if self.num_visible_scenes > 1:
+            self.add(self.meters)
+
     def set_active_scene(self, idx):
         self.active_scene = min(idx, self.num_visible_scenes - 1)
 
@@ -126,8 +177,15 @@ class SceneDisplay(InstructionGroup):
             self.scene_timings.on_update(time)
 
         # Update all visible scenes
+        values = []
         for i in range(self.num_visible_scenes):
             self.scenes[i].on_update(time, dt)
+            values.append(self.scenes[i].trash_meter / trash_limit)
+
+        # Only show meters when more than one scene is visible
+        if len(values) > 1:
+            self.meters.on_update(values)
+
         self.on_resize((Window.width, Window.height))
 
     def on_resize(self, win_size):
