@@ -7,11 +7,15 @@ from kivy.uix.label import Label
 from kivy.uix.button import Button
 from kivy import metrics
 
+from sprite import Sprite
+
 
 class MenuScreen(Screen):
     def __init__(self, globals, **kwargs):
         super(MenuScreen, self).__init__(always_update=False, **kwargs)
 
+        self.background = Sprite((Window.width/2, Window.height/2), (Window.width, Window.height), "title_movie", fps=24, loop=True)
+        self.background.play()
         self.logo = CRectangle(csize=(668, 368), source="./data/images/housekeepr-logo1.png") 
         self.info = CLabelRect(cpos=(0,0), text="")
 
@@ -52,6 +56,7 @@ class MenuScreen(Screen):
         )
         self.button_misc.bind(on_release=lambda x: self.switch_to("misc"))
 
+        self.canvas.add(self.background)
         self.canvas.add(self.logo)
         self.canvas.add(self.info)
         #self.add_widget(self.button_play)
@@ -70,7 +75,7 @@ class MenuScreen(Screen):
         pass
 
     def on_update(self):
-        pass
+        self.background.on_update()
 
     def on_resize(self, win_size):
         #self.button_play.pos = (Window.width/2 - self.button_sz * 2, Window.height/2 - 150)
