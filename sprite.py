@@ -41,6 +41,16 @@ class Sprite(InstructionGroup):
     def on_resize(self, win_size):
         pass
 
+    def changeAnimFolder(self, folder_name: str):
+        self.frames = [f"data/images/animation/{folder_name}/{f}" for f in listdir(f"data/images/animation/{folder_name}") if isfile(join(f"data/images/animation/{folder_name}", f))] #list of file paths
+        self.frames.sort()
+        self.frame = 0
+        self.sprite.source = self.frames[self.frame]
+        self.playing = False
+
+    def set_fps(self, fps):
+        self.fps = fps
+
     def set_pos(self, pos: "tuple"):
         self.pos = pos
         self.sprite.cpos = self.pos
@@ -49,9 +59,33 @@ class Sprite(InstructionGroup):
         self.frame = 0
         self.startTime = time.time()
         self.playing = True
-        
 
-    def on_update(self, song_time):
+    def scheduleAnimations(self, folder_names, times, rates, loop_last=True):
+        """
+        :folder_names: list of folder names for each animation
+        :times: list of lengths of each animation before it switches to the next
+        :rates: list of fps rates of each animation
+        :loop_last: bool, whether should loop last animation or not
+
+        Schedules animations
+        """
+        assert (len(folder_names) == len(times) and len(times) == len(rates)), "args should all be same size lists"
+
+        for i in range(len(folder_names)):
+            if loop_last and i == len(folder_names) - 1:
+                self.changeAnimFolder(folder_names[i])
+                self.looping = False
+                self.fps = rates[i]
+                self.play()
+                time.sleep(times[i])
+            else:
+                self.changeAnimFolder(folder_names[i])
+                self.looping = False
+                self.fps = rates[i]
+                self.play()
+                time.sleep(times[i])
+
+    def on_update(self, song_time=0):
         if not self.playing:
             return
         # example: 
