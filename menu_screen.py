@@ -88,3 +88,5 @@ class MenuScreen(Screen):
         self.background.set_size((Window.width, Window.width*0.6))
         self.logo.cpos = (Window.width/2, Window.height/2 + 150)
         self.info.cpos = (Window.width/2, Window.height/2 + 150)
+        self.background.set_pos((Window.width/2, Window.height/2))
+        self.background.set_size((Window.width, Window.height))
