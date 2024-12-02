@@ -11,6 +11,7 @@ from kivy import metrics
 class GameWinScreen(Screen):
     def __init__(self, globals, level_name, **kwargs):
         super(GameWinScreen, self).__init__(always_update=False, **kwargs)
+        self.globals = globals
         self.level_name = level_name
         self.info = CLabelRect(cpos=(0,0), text="You Win!")
         self.score = CLabelRect(cpos=(0,0), text="Score")
@@ -22,13 +23,13 @@ class GameWinScreen(Screen):
             font_size=self.font_sz,
             size=(self.button_sz * 4, self.button_sz),
         )
-        self.button_restart.bind(on_release=lambda x: self.switch_to(self.level_name))
+        self.button_restart.bind(on_release=lambda x: self.switch_screen(self.level_name))
         self.button_menu = Button(
             text='Menu',
             font_size=self.font_sz,
             size=(self.button_sz * 4, self.button_sz),
         )
-        self.button_menu.bind(on_release=lambda x: self.switch_to("menu"))
+        self.button_menu.bind(on_release=lambda x: self.switch_screen("menu"))
 
         self.canvas.add(self.info)
         self.canvas.add(self.score)
@@ -36,6 +37,10 @@ class GameWinScreen(Screen):
         self.add_widget(self.button_menu)
 
         self.on_resize((Window.width, Window.height))
+    
+    def switch_screen(self, screen_name):
+        self.globals.audio_controller.reset()
+        self.switch_to(screen_name)
 
     def on_key_down(self, keycode, modifiers):
         pass
@@ -45,6 +50,7 @@ class GameWinScreen(Screen):
 
     def on_update(self):
         self.score.set_text(f"Final Score: {self.globals.player.score}")
+        self.globals.on_update()
 
     def on_resize(self, win_size):
         self.button_restart.pos = (Window.width/2 - self.button_sz * 2, Window.height/2)
