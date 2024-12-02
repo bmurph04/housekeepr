@@ -55,6 +55,10 @@ class Sprite(InstructionGroup):
         self.pos = pos
         self.sprite.cpos = self.pos
 
+    def set_size(self, size: "tuple"):
+        self.size = size
+        self.sprite.csize = self.size
+
     def play(self):
         self.frame = 0
         self.startTime = time.time()
