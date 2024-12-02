@@ -158,7 +158,7 @@ class SunRoom(Scene):
 
     def on_gem_pass(self, gem_idx):
         self.track.gems[gem_idx].on_pass()
-        self.trash_meter += 1.5
+        self.trash_meter += 2
 
     def on_button_down(self, button):
         if self.spacebar_pressed == True:
@@ -389,7 +389,7 @@ class LivingRoom(Scene):
 
     def on_gem_pass(self, gem_idx):
         self.track.gems[gem_idx].on_pass()
-        self.trash_meter += 1.5
+        self.trash_meter += 2
 
     def on_button_down(self, button):
         if self.spacebar_pressed == True:
