@@ -13,6 +13,7 @@ class SceneDisplay(InstructionGroup):
         super(SceneDisplay, self).__init__()
 
         self.scenes = []
+        self.last_num_visible_scenes = 0
         self.num_visible_scenes = 0
         self.time = 0
         self.transition_time = 0
@@ -39,12 +40,15 @@ class SceneDisplay(InstructionGroup):
         self.update_visible_scenes(1)
         self.transition_time = 99999
 
-    def update_visible_scenes(self, num_visible):
+    def update_visible_scenes(self, num_visible, reset_transition=True):
         num_visible = min(max(num_visible, 0), len(self.scenes))
 
-        old_visible = self.num_visible_scenes
-        self.num_visible_scenes = num_visible
-        self.transition_time = 0
+        if reset_transition:
+            self.last_num_visible_scenes = self.num_visible_scenes
+            self.num_visible_scenes = num_visible
+            self.transition_time = 0
+
+        old_visible = self.last_num_visible_scenes
 
         anim_time = 0.75
         self.pos_anims[0] = KFAnim( # Top left
@@ -127,6 +131,9 @@ class SceneDisplay(InstructionGroup):
         self.on_resize((Window.width, Window.height))
 
     def on_resize(self, win_size):
+        # Refresh anims with new screen sizes
+        self.update_visible_scenes(self.num_visible_scenes, reset_transition=False)
+
         for i, scene in enumerate(self.scenes):
             overlay = self.overlays[i]
             pos = self.pos_anims[i].eval(self.transition_time)

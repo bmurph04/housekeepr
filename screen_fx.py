@@ -16,7 +16,7 @@ import random
 from kivy.core.window import Window
 
 class Vignette(InstructionGroup):
-    def __init__(self, pos=(Window.width/2, Window.height/2), size=(Window.width, Window.height), duration=0.4, color=Color(1, 0.5, 0), start_alpha = 0.5, random_color=False):
+    def __init__(self, pos, size, duration=0.4, color=Color(1, 0.5, 0), start_alpha = 0.5, random_color=False):
         super(Vignette, self).__init__()
         
         self.pos = pos

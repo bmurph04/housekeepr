@@ -36,7 +36,7 @@ class GameScreen(Screen):
         self.level_scene_timings = level_scene_timings
         self.note_ps = ParticleSystem("data/particles/stars.pex")
         self.add_widget(self.note_ps)
-        
+
         self.reset(globals)
 
     def reset(self, globals):
@@ -72,8 +72,13 @@ class GameScreen(Screen):
         self.on_resize((Window.width, Window.height))
 
     def instantiate_screen_fx(self):
-        # vignette = Vignette(color=Color(1, 0.75, 0.3), start_alpha=1, duration=0.9)
-        vignette = Vignette(random_color=True, start_alpha=0.55, duration=1.1)
+        vignette = Vignette(
+            (Window.width/2, Window.height/2),
+            (Window.width, Window.height),
+            random_color=True,
+            start_alpha=0.55,
+            duration=1.1
+        )
         self.vfx_anim_group.add(vignette)
 
         # TODO: revisit
@@ -83,7 +88,6 @@ class GameScreen(Screen):
     def on_enter(self):
         self.globals.audio_controller.set_bg_track(self.level_bg_track)
         self.reset(self.globals)
-        
 
     def on_key_down(self, keycode, modifiers):
         if keycode[1] == 'p':
