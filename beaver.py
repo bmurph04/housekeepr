@@ -22,7 +22,12 @@ class Beaver(InstructionGroup):
 
         self.states = ["idle", "switch", "sweep", "hit_blue", "hit_green", "hit_red"]
         self.rates = [2, 24, 24, 24, 24]
-        self.state = 0
+        self.state = 0 
+        # state 0 : idle
+        # state 1 : color mirrors
+        # state 2 : sweeping
+        # state 5 : idle no mirror
+                    
 
         self.pos = pos
         self.size = size
@@ -49,6 +54,9 @@ class Beaver(InstructionGroup):
         self.sprite.sprite.csize = size
 
     def hit_gem(self):
+        if self.state == 5:
+            return
+        
         if self.state < 2:
             self.state = 1
             self.sprite.changeAnimFolder("beaver_" + self.states[3:][self.color])
@@ -66,7 +74,8 @@ class Beaver(InstructionGroup):
 
 
     def go_to_idle(self):
-        self.state = 0
+        if not self.state == 5:
+            self.state = 0
         self.sprite.set_fps(2)
         self.sprite.changeAnimFolder("beaver_idle")
         self.sprite.play()
@@ -87,7 +96,7 @@ class Beaver(InstructionGroup):
     def setState(self, state):
         self.state = state
 
-        if state > 1:
+        if state > 1 and not state == 5:
             self.sprite.changeAnimFolder("beaver_sweep")
             self.set_size((320, 320))
         else:
@@ -100,6 +109,11 @@ class Beaver(InstructionGroup):
         self.sprite.on_update()
         if time.time() - self.time_since_action > 1.69 and self.state == 1:
             self.go_to_idle()
+
+        # laundry offset
+        if self.state == 5:
+            self.set_pos((self.pos[0], self.pos[1] - 50))
+            print("offsetting y pos")
 
 
 

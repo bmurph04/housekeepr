@@ -27,6 +27,8 @@ from screen_fx import Vignette, Laser
 from button_display import ButtonDisplay
 from scene_display import SceneDisplay
 
+from beaver import Beaver
+
 
 class GameScreen(Screen):
     def __init__(self, globals, level_bg_track, level_data, level_scene_timings, **kwargs):
@@ -58,6 +60,10 @@ class GameScreen(Screen):
         # self.scene_display = SceneDisplay(self.misc_lvl_song_data_sun, self.misc_lvl_song_data_laundry, self.misc_lvl_song_data_living, globals.audio_controller)
         self.scene_display = SceneDisplay(self.level_data, globals.audio_controller, self.level_scene_timings)
         self.canvas.add(self.scene_display)
+
+        self.beaver = Beaver((Window.width/16 - 40, Window.height/1.5), (160, 160))
+        self.canvas.add(self.beaver)
+        
 
         ##### VFX ####
         self.hit_effect = Sprite((Window.width/2, Window.height/2), (320, 320), "vfx_ring", 70, loop=False)
@@ -91,6 +97,12 @@ class GameScreen(Screen):
     def on_enter(self):
         self.globals.audio_controller.set_bg_track(self.level_bg_track)
         self.reset(self.globals)
+        cur_scene = self.scene_display.scenes[self.scene_display.active_scene].name
+        if cur_scene == 1:
+            self.beaver.setState(5)
+        else:
+            self.beaver.setState(cur_scene + 1)
+        print("bs=", self.beaver.state)
 
     def on_key_down(self, keycode, modifiers):
         if keycode[1] == 'p':
@@ -101,7 +113,34 @@ class GameScreen(Screen):
             if keycode[1] == k and i < self.scene_display.num_visible_scenes:
                 self.player.set_active_scene(self.scene_display.scenes[i])
                 self.scene_display.set_active_scene(i)
+
+                if self.scene_display.scenes[i].name == 0:
+                    self.beaver.setState(0)
+                if self.scene_display.scenes[i].name == 1:
+                    self.beaver.setState(5)
+                if self.scene_display.scenes[i].name == 2:
+                    self.beaver.setState(2)
                 break
+
+        if keycode[1] == 'spacebar':
+            self.beaver.hit_gem()
+            print(self.scene_display.scenes[self.scene_display.active_scene].name)
+
+        if keycode[1] == 'up':
+            color = 0
+            self.globals.audio_controller.color = 0
+            self.beaver.change_to_color(color)
+
+        if keycode[1] == 'right':
+            color = 1
+            self.globals.audio_controller.color = 1
+            self.beaver.change_to_color(color)
+
+
+        if keycode[1] == 'down':
+            color = 2
+            self.globals.audio_controller.color = 2
+            self.beaver.change_to_color(color)
 
         self.player.on_button_down(keycode[1])
         self.scene_display.on_button_down(keycode[1])
@@ -135,6 +174,13 @@ class GameScreen(Screen):
 
         # vfx update
         self.vfx_anim_group.on_update()
+        self.beaver.on_update()
+        # print(self.scene_display.scenes)
+        # print(self.scene_display.active_scene)
+        current_btn_x, current_btn_y = self.scene_display.scenes[self.scene_display.active_scene].track.buttons[0].pos
+        self.beaver.set_pos((current_btn_x - 111, current_btn_y))
+        if self.beaver.state == 5:
+            self.beaver.set_pos((current_btn_x - 111, current_btn_y - 69))
 
     def on_resize(self, win_size):
         self.scene_display.on_resize(win_size)
