@@ -7,7 +7,7 @@ from imslib.gfxutil import topleft_label, resize_topleft_label, CLabelRect, CEll
 from imslib.kivyparticle import ParticleSystem
 from imslib.screen import Screen
 
-from kivy.graphics import Line
+from kivy.graphics import Color, Line
 from kivy.core.window import Window
 from kivy.uix.label import Label
 
@@ -58,6 +58,15 @@ class GameScreen(Screen):
         # self.scene_display = SceneDisplay(self.misc_lvl_song_data_sun, self.misc_lvl_song_data_laundry, self.misc_lvl_song_data_living, globals.audio_controller)
         self.scene_display = SceneDisplay(self.level_data, globals.audio_controller, self.level_scene_timings)
         self.canvas.add(self.scene_display)
+
+        self.shadow_color = Color(0.2, 0.2, 0.2, 0.9)
+        self.shadow_text = CLabelRect(cpos=(0,0), text="Score", font_size=30)
+        self.score_color = Color(1.0, 1.0, 1.0, 0.9)
+        self.score_text = CLabelRect(cpos=(0,0), text="Score", font_size=30)
+        self.canvas.add(self.shadow_color)
+        self.canvas.add(self.shadow_text)
+        self.canvas.add(self.score_color)
+        self.canvas.add(self.score_text)
 
         ##### VFX ####
         self.hit_effect = Sprite((Window.width/2, Window.height/2), (320, 320), "vfx_ring", 70, loop=False)
@@ -136,5 +145,15 @@ class GameScreen(Screen):
         # vfx update
         self.vfx_anim_group.on_update()
 
+        self.shadow_text.set_text(f"Score: {self.player.score}")
+        self.score_text.set_text(f"Score: {self.player.score}")
+
     def on_resize(self, win_size):
         self.scene_display.on_resize(win_size)
+
+        shadow_offset = 2
+        self.score_text.cpos = (Window.width/2, 100)
+        self.shadow_text.cpos = (
+            self.score_text.cpos[0] - shadow_offset,
+            self.score_text.cpos[1] - shadow_offset
+        )
