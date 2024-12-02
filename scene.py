@@ -30,6 +30,7 @@ class Scene():
         self.bg = None # Defined within each scene subclass
         self.trash_meter = 0 # Amount of trash built up
         self.trash_rate = 1 # Amount of trash gained per second
+        self.scene_complete = False
 
     def get_lane_from_button(self, button):
         """
@@ -53,12 +54,17 @@ class Scene():
         pass
 
     def on_update(self, time, dt):
-        self.trash_meter += dt * self.trash_rate
-        self.meter.set_value(self.trash_meter)
-        self.meter.on_update(time)
-        self.audio_cues.on_update(time)
+        if time >= self.gem_data[-1][-1][-1]:
+            self.scene_complete = True
+        
+        if not self.scene_complete:
+            self.trash_meter += dt * self.trash_rate
+            self.meter.set_value(self.trash_meter)
+            self.meter.on_update(time)
+            self.audio_cues.on_update(time)
         
         if not self.is_active:
+            self.trash_meter += dt * self.trash_rate/8
             return
         self.track.on_update(time)
 
@@ -158,7 +164,7 @@ class SunRoom(Scene):
 
     def on_gem_pass(self, gem_idx):
         self.track.gems[gem_idx].on_pass()
-        self.trash_meter += 2
+        self.trash_meter += 1
 
     def on_button_down(self, button):
         if self.spacebar_pressed == True:
@@ -270,7 +276,7 @@ class LaundryRoom(Scene):
     def on_gem_hit(self, gem_idx, fx: Sprite):
         gem = self.track.gems[gem_idx]
         gem.on_hit()
-        self.trash_meter = max(self.trash_meter - 2, 0)
+        self.trash_meter = max(self.trash_meter - 3.5, 0)
         # fx.emitter_x = self.button.pos[0]
         # fx.emitter_y = self.button.pos[1]
         # fx.start(duration=0.05)
@@ -283,7 +289,7 @@ class LaundryRoom(Scene):
     
     def on_gem_pass(self, gem_idx):
         self.track.gems[gem_idx].on_pass()
-        self.trash_meter += 1.5
+        self.trash_meter += 1
 
     def on_button_down(self, button):
         self.track.on_button_down(button)
@@ -389,7 +395,7 @@ class LivingRoom(Scene):
 
     def on_gem_pass(self, gem_idx):
         self.track.gems[gem_idx].on_pass()
-        self.trash_meter += 2
+        self.trash_meter += 1
 
     def on_button_down(self, button):
         if self.spacebar_pressed == True:
