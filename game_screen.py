@@ -7,7 +7,7 @@ from imslib.gfxutil import topleft_label, resize_topleft_label, CLabelRect, CEll
 from imslib.kivyparticle import ParticleSystem
 from imslib.screen import Screen
 
-from kivy.graphics import Line
+from kivy.graphics import Color, Line
 from kivy.core.window import Window
 from kivy.uix.label import Label
 
@@ -64,6 +64,14 @@ class GameScreen(Screen):
         self.beaver = Beaver((Window.width/16 - 40, Window.height/1.5), (160, 160))
         self.canvas.add(self.beaver)
         
+        self.shadow_color = Color(0.2, 0.2, 0.2, 0.9)
+        self.shadow_text = CLabelRect(cpos=(0,0), text="Score", font_size=30)
+        self.score_color = Color(1.0, 1.0, 1.0, 0.9)
+        self.score_text = CLabelRect(cpos=(0,0), text="Score", font_size=30)
+        self.canvas.add(self.shadow_color)
+        self.canvas.add(self.shadow_text)
+        self.canvas.add(self.score_color)
+        self.canvas.add(self.score_text)
 
         ##### VFX ####
         self.hit_effect = Sprite((Window.width/2, Window.height/2), (320, 320), "vfx_ring", 70, loop=False)
@@ -182,5 +190,15 @@ class GameScreen(Screen):
         if self.beaver.state == 5:
             self.beaver.set_pos((current_btn_x - 111, current_btn_y - 69))
 
+        self.shadow_text.set_text(f"Score: {self.player.score}")
+        self.score_text.set_text(f"Score: {self.player.score}")
+
     def on_resize(self, win_size):
         self.scene_display.on_resize(win_size)
+
+        shadow_offset = 2
+        self.score_text.cpos = (Window.width/2, 100)
+        self.shadow_text.cpos = (
+            self.score_text.cpos[0] - shadow_offset,
+            self.score_text.cpos[1] - shadow_offset
+        )
