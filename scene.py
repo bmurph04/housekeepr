@@ -371,10 +371,10 @@ class LivingRoom(Scene):
                 return True
         else:
             if idx == len(key_time_windows) - 1:
-                self.audio_ctrl.play_audio_cue('data/audio/C5-tone.wav', semitone_delta=6)
+                self.audio_ctrl.play_audio_cue('data/audio/C5-tone.wav', semitone_delta=-2)
                 return False
             else:
-                self.audio_ctrl.play_audio_cue('data/audio/C4-tone.wav', semitone_delta=6)
+                self.audio_ctrl.play_audio_cue('data/audio/C4-tone.wav', semitone_delta=-2)
                 return True
 
     def get_lane_from_button(self, button):
