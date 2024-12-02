@@ -12,27 +12,23 @@ from config import SUN_ROOM, LAUNDRY_ROOM, LIVING_ROOM, trash_limit
 
 
 class CenterMeters(InstructionGroup):
-    def __init__(self):
+    def __init__(self, icon_names):
         super(CenterMeters, self).__init__()
+
+        # Append default icons so the length is 3
+        while len(icon_names) < 3:
+            icon_names.append("./data/images/LightOrb-Blue.png")
 
         self.spacing = 200
         self.size = 250
 
-        self.colors = [
-            Color(0.0, 1.0, 0.0, 1.0),
-            Color(0.0, 1.0, 0.0, 1.0),
-            Color(0.0, 1.0, 0.0, 1.0)
-        ]
-
-        self.scenes = [
-            CRectangle(source="./data/images/LightOrb-Blue.png"),
-            CRectangle(source="./data/images/jeans.png"),
-            CRectangle(source="./data/images/paper_temp.png")
-        ]
-
-        for i, scene in enumerate(self.scenes):
-            self.add(self.colors[i])
-            self.add(scene)
+        self.colors = []
+        self.scenes = []
+        for n in icon_names:
+            self.colors.append(Color(0.0, 1.0, 0.0, 1.0))
+            self.scenes.append(CRectangle(source=n))
+            self.add(self.colors[-1])
+            self.add(self.scenes[-1])
 
     def on_update(self, values):
         assert 2 <= len(values) <= 3
@@ -66,13 +62,17 @@ class SceneDisplay(InstructionGroup):
         if level_scene_timings is not None:
             self.scene_timings = SceneTiming(scene_timings_path=level_scene_timings, func=self.update_visible_scenes)
 
+        icon_names = []
         for scene, (gems_file, cues_file) in level_data.items():
             if scene == SUN_ROOM:
                 self.scenes.append(SunRoom(SongData(gems_file, cues_file), audio_ctrl))
+                icon_names.append("./data/images/LightOrb-Blue.png")
             elif scene == LAUNDRY_ROOM:
                 self.scenes.append(LaundryRoom(SongData(gems_file, cues_file), audio_ctrl))
+                icon_names.append("./data/images/jeans.png")
             elif scene == LIVING_ROOM:
                 self.scenes.append(LivingRoom(SongData(gems_file, cues_file), audio_ctrl))
+                icon_names.append("./data/images/paper_temp.png")
             else:
                 raise NameError(f"scene {scene} does not exist in config")
 
@@ -80,7 +80,7 @@ class SceneDisplay(InstructionGroup):
         self.size_anims = [KFAnim((0, 0)), KFAnim((0, 0)), KFAnim((0, 0))]
         self.dark_color = Color(0, 0, 0, 0.75)
         self.overlays = [Rectangle(size=(0,0)), Rectangle(size=(0,0)), Rectangle(size=(0,0))]
-        self.meters = CenterMeters()
+        self.meters = CenterMeters(icon_names)
 
         self.update_visible_scenes(1)
         self.transition_time = 99999
