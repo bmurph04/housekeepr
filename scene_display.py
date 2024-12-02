@@ -108,11 +108,11 @@ class SceneDisplay(InstructionGroup):
     def on_button_down(self, key):
         self.scenes[self.active_scene].on_button_down(key)
 
-        # Test
-        if key == 'w':
-            self.update_visible_scenes(self.num_visible_scenes + 1)
-        elif key == 's':
-            self.update_visible_scenes(self.num_visible_scenes - 1)
+        # # Test
+        # if key == 'w':
+        #     self.update_visible_scenes(self.num_visible_scenes + 1)
+        # elif key == 's':
+        #     self.update_visible_scenes(self.num_visible_scenes - 1)
 
     def on_button_up(self, key):
         self.scenes[self.active_scene].on_button_up(key)
