@@ -104,5 +104,3 @@ class Sprite(InstructionGroup):
             self.frame = len(self.frames) - 1
         
         self.sprite.source = self.frames[self.frame]
-
-
