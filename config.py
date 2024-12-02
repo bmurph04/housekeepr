@@ -41,7 +41,7 @@ level_data = {
 }
 
 hit_fx = {
-    SUN_ROOM: 'data/audio/dubstep01.wav',
+    SUN_ROOM: 'data/audio/snare1.wav',
     LAUNDRY_ROOM: 'data/audio/dubstep04.wav',
     LIVING_ROOM: 'data/audio/dubstep04.wav'
 }
