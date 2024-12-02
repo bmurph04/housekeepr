@@ -95,7 +95,7 @@ class GameScreen(Screen):
             return
 
         for i, k in enumerate(['1', '2', '3']):
-            if keycode[1] == k:
+            if keycode[1] == k and i < self.scene_display.num_visible_scenes:
                 self.player.set_active_scene(self.scene_display.scenes[i])
                 self.scene_display.set_active_scene(i)
                 break
