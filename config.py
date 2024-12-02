@@ -19,6 +19,9 @@ lane_to_source = {
     1: 'data/images/LightOrb-Green-smallres.png',
     2: 'data/images/LightOrb-Red-smallres.png',
     3: 'data/images/paper_temp.png',
+    4: 'data/images/jeans.png',
+    5: 'data/images/socks.png',
+    6: 'data/images/shirt.png',
 }
 
 # the order of the rooms in this list determines the order in which they are displayed

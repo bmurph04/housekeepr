@@ -126,7 +126,7 @@ class LaundryGemDisplay(GemDisplay):
 
         self.color = Color(1.0, 1.0, 1.0)
         self.gem_size = (80, 80)
-        self.ellipse = CRectangle(cpos=(-1000, 0), csize=self.gem_size, source=lane_to_source[self.g_lane])
+        self.ellipse = CRectangle(cpos=(-1000, 0), csize=self.gem_size, source=lane_to_source[self.g_lane + 4])
         
         self.add(self.color)
         self.add(self.ellipse)

@@ -231,9 +231,9 @@ class LaundryRoom(Scene):
 
         # LaundryRoom track button
         self.buttons = [
-            ButtonDisplay(pos=(0, 0), key='up', ellipse=CRectangle(csize=(80, 80), source=lane_to_source[0])),
-            ButtonDisplay(pos=(0, 0), key='right', ellipse=CRectangle(csize=(80, 80), source=lane_to_source[1])),
-            ButtonDisplay(pos=(0, 0), key='down', ellipse=CRectangle(csize=(80, 80), source=lane_to_source[2]))
+            ButtonDisplay(pos=(0, 0), key='up', ellipse=CRectangle(csize=(80, 80), source=lane_to_source[4])),
+            ButtonDisplay(pos=(0, 0), key='right', ellipse=CRectangle(csize=(80, 80), source=lane_to_source[5])),
+            ButtonDisplay(pos=(0, 0), key='down', ellipse=CRectangle(csize=(80, 80), source=lane_to_source[6]))
         ]
         for button in self.buttons:
             button.color.rgb = (0.5, 0.5, 0.5, 0.5)
