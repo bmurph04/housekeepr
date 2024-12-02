@@ -23,7 +23,7 @@ class Player(object):
         
             # For every gem that is currently on the screen being switched from, remove it
             gem_idx = self.active_scene.gem_start
-            while self.gems[gem_idx].get_appear_time() < self.time and gem_idx <= len(self.gems):
+            while gem_idx < len(self.gems) and self.gems[gem_idx].get_appear_time() < self.time:
                 if self.gems[gem_idx].get_appear_time() <= self.time <= self.gems[gem_idx].get_hit_window()[1]:
                     self.gems[gem_idx].on_pass()
                 gem_idx += 1
@@ -37,7 +37,7 @@ class Player(object):
         # Update gem start such that any gems that were skipped while
         # the scene was inactive do not count as missed and are not shown
         gem_idx = scene.gem_start
-        while max(0, self.gems[gem_idx].get_appear_time()) < self.time and gem_idx <= len(self.gems): # max() used for first gem whose appear time is a negative value (-0.25)
+        while gem_idx < len(self.gems) and max(0, self.gems[gem_idx].get_appear_time()) < self.time: # max() used for first gem whose appear time is a negative value (-0.25)
             self.gems[gem_idx].on_pass()
             gem_idx += 1
         scene.gem_start = gem_idx
