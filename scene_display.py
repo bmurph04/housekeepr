@@ -78,7 +78,7 @@ class SceneDisplay(InstructionGroup):
 
         self.pos_anims = [KFAnim((0, 0)), KFAnim((0, 0)), KFAnim((0, 0))]
         self.size_anims = [KFAnim((0, 0)), KFAnim((0, 0)), KFAnim((0, 0))]
-        self.dark_color = Color(0, 0, 0, 0.75)
+        self.dark_color = Color(0, 0, 0, 0.5)
         self.overlays = [Rectangle(size=(0,0)), Rectangle(size=(0,0)), Rectangle(size=(0,0))]
         self.meters = CenterMeters(icon_names)
 
