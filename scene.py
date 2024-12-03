@@ -204,11 +204,15 @@ class SunRoom(Scene):
         meter_height = self.scene_height / 4
         self.meter.on_resize((meter_xpos, meter_ypos), (meter_width, meter_height))
 
-        self.vis_help_x_axis.points = [new_pos[0] + new_size[0] - 150, new_pos[1] + 150, new_pos[0] + new_size[0] - 100, new_pos[1] + 150]
-        self.vis_help_y_axis.points = [new_pos[0] + new_size[0] - 150, new_pos[1] + 100, new_pos[0] + new_size[0] - 150, new_pos[1] + 200]
-        self.blue_orb.cpos = (new_pos[0] + new_size[0] - 150, new_pos[1] + 200)
-        self.green_orb.cpos = (new_pos[0] + new_size[0] - 100, new_pos[1] + 150)
-        self.red_orb.cpos = (new_pos[0] + new_size[0] - 150, new_pos[1] + 100)
+        self.vis_help_x_axis.points = [new_pos[0] + 100, new_pos[1] + new_size[1] - 150, new_pos[0] + 150, new_pos[1] + new_size[1] - 150]
+        self.vis_help_y_axis.points = [new_pos[0] + 100, new_pos[1] + new_size[1] - 100, new_pos[0] + 100, new_pos[1] + new_size[1] - 200]
+
+        self.blue_orb.cpos = (new_pos[0] + 100, new_pos[1] + new_size[1] - 100)
+        self.green_orb.cpos = (new_pos[0] + 150, new_pos[1] + new_size[1] - 150)
+        self.red_orb.cpos = (new_pos[0] + 100, new_pos[1] + new_size[1] - 200)
+        # self.blue_orb.cpos = (new_pos[0] + new_size[0] - 150, new_pos[1] + 200)
+        # self.green_orb.cpos = (new_pos[0] + new_size[0] - 100, new_pos[1] + 150)
+        # self.red_orb.cpos = (new_pos[0] + new_size[0] - 150, new_pos[1] + 100)
 
     def on_update(self, time, dt):
         super(SunRoom, self).on_update(time, dt)
