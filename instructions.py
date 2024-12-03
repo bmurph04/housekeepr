@@ -1,0 +1,2 @@
+class Instructions(object):
+    pass 

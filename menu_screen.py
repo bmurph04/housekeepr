@@ -18,7 +18,7 @@ class MenuScreen(Screen):
         self.background.play()
         self.logo = CRectangle(csize=(668, 900), source="./data/images/housekeepr-logo2.png") 
         # self.logo = CRectangle(csize=(668, 900), source="./data/images/housekeepr-logo1.png") 
-        self.info = CLabelRect(cpos=(0,0), text="")
+        self.info = CLabelRect(cpos=(0, 0), text="listen and react to the audio cues to help bober the beaver clean up the house!")
 
         self.font_sz = metrics.dp(20)
         self.button_sz = metrics.dp(60)
@@ -85,7 +85,7 @@ class MenuScreen(Screen):
         self.button_afx.pos = (Window.width/2 + self.button_sz * 0, Window.height/2 - 150)
         self.button_misc.pos = (Window.width/2 + self.button_sz * 2, Window.height/2 - 150)
         self.logo.cpos = (Window.width/2, Window.height/2 + 150)
-        self.info.cpos = (Window.width/2, Window.height/2 + 150)
+        self.info.cpos = (Window.width/2, Window.height/2 - 250)
         if (Window.width / Window.height) > 1.67:
             self.background.set_pos((Window.width/2, Window.height/2))
             self.background.set_size((Window.width, Window.width*0.6))

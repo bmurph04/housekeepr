@@ -36,9 +36,8 @@ class GameScreen(Screen):
         self.level_bg_track = level_bg_track
         self.level_data = level_data
         self.level_scene_timings = level_scene_timings
-        self.note_ps = ParticleSystem("data/particles/stars.pex")
-        self.add_widget(self.note_ps)
-
+        if 'name' in kwargs:
+            self.level_name = kwargs['name']
         self.reset(globals)
 
     def reset(self, globals):
@@ -48,22 +47,31 @@ class GameScreen(Screen):
 
         self.game_over = False
 
-        # self.sun_song_data = SongData(gems_file='data/annotations/lofi_gems.txt', cues_file='data/annotations/lofi_cues.txt')
-        # self.laundry_song_data = SongData(gems_file='data/annotations/epiano_gems.txt', cues_file='data/annotations/epiano_cues.txt')
-        # self.living_song_data = SongData(gems_file='data/annotations/afx_gems.txt', cues_file='data/annotations/afx_cues.txt')            
-            
-        # self.misc_lvl_song_data_sun = SongData(gems_file='data/annotations/misc_lvl_gems_sun.txt', cues_file='data/annotations/misc_lvl_cues_sun.txt')
-        # self.misc_lvl_song_data_laundry = SongData(gems_file='data/annotations/misc_lvl_gems_laundry.txt', cues_file='data/annotations/misc_lvl_cues_laundry.txt')
-        # self.misc_lvl_song_data_living = SongData(gems_file='data/annotations/misc_lvl_gems_living.txt', cues_file='data/annotations/misc_lvl_cues_living.txt')
-
         # TODO: Change depending on the level
         # self.scene_display = SceneDisplay(self.misc_lvl_song_data_sun, self.misc_lvl_song_data_laundry, self.misc_lvl_song_data_living, globals.audio_controller)
-        self.scene_display = SceneDisplay(self.level_data, globals.audio_controller, self.level_scene_timings)
+        self.scene_display = SceneDisplay(self.level_name, self.level_data, globals.audio_controller, self.level_scene_timings)
         self.canvas.add(self.scene_display)
 
         self.beaver = Beaver((Window.width/16 - 40, Window.height/1.5), (160, 160))
         self.canvas.add(self.beaver)
-        
+
+        if self.name == 'lofi':
+            self.instructions_text = CLabelRect(cpos=(0,0), text="Use the arrow keys to change the color of bober's prism\nPress the spacebar according to the high pitched audio cue")
+        elif self.name == 'epiano':
+            self.instructions_text = CLabelRect(cpos=(0,0), text="Press the arrow keys to fold laundry\nEach item takes 7 ticks to reach bober")
+        elif self.name == 'afx':
+            self.instructions_text = CLabelRect(cpos=(0,0), text="Listen carefully to the audio cue\nRepeat the rhythm by pressing the spacebar")
+        elif self.name == 'misc':
+            self.instructions_text = CLabelRect(cpos=(0,0), text="Use 1, 2, 3 keys to switch between the different rooms!")
+        else:
+            raise ValueError("Invalid level name")
+        self.canvas.add(self.instructions_text)
+
+        self.meter_text = None
+        if self.name == 'lofi':
+            self.meter_text = CLabelRect(cpos=(0,0), text="Don't let the trash\nmeter fill up!")
+            self.canvas.add(self.meter_text)
+
         self.shadow_color = Color(0.2, 0.2, 0.2, 0.9)
         self.shadow_text = CLabelRect(cpos=(0,0), text="Score", font_size=30)
         self.score_color = Color(1.0, 1.0, 1.0, 0.9)
@@ -206,6 +214,11 @@ class GameScreen(Screen):
 
     def on_resize(self, win_size):
         self.scene_display.on_resize(win_size)
+        
+        self.instructions_text.cpos = (Window.width/2, Window.height - Window.height/8)
+
+        if self.meter_text is not None:
+            self.meter_text.cpos = (Window.width/13, Window.height/3.5)
 
         shadow_offset = 2
         self.score_text.cpos = (Window.width/2, 100)

@@ -49,7 +49,7 @@ class CenterMeters(InstructionGroup):
 
 
 class SceneDisplay(InstructionGroup):
-    def __init__(self, level_data, audio_ctrl, level_scene_timings=None):
+    def __init__(self, level_name, level_data, audio_ctrl, level_scene_timings=None):
         super(SceneDisplay, self).__init__()
 
         self.scenes = []
@@ -58,6 +58,7 @@ class SceneDisplay(InstructionGroup):
         self.time = 0
         self.transition_time = 0
         self.active_scene = 0
+        self.level_name = level_name
         self.scene_timings = None
         if level_scene_timings is not None:
             self.scene_timings = SceneTiming(scene_timings_path=level_scene_timings, func=self.update_visible_scenes)
@@ -86,7 +87,13 @@ class SceneDisplay(InstructionGroup):
         self.transition_time = 99999
 
     def update_visible_scenes(self, num_visible, reset_transition=True):
+        # indicate that a scene is being added
         num_visible = min(max(num_visible, 0), len(self.scenes))
+        
+        if self.level_name == 'afx':
+            if num_visible == 2:
+                self.incoming_scene_text = CLabelRect(text="Use number keys [1] [2] to switch scenes. keep an eye on the meters!", cpos=(Window.width/2, Window.height/2 + 100))
+                self.add(self.incoming_scene_text)
 
         if reset_transition:
             self.last_num_visible_scenes = self.num_visible_scenes

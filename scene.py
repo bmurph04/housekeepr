@@ -2,7 +2,7 @@ from track import Track
 from button_display import ButtonDisplay
 from kivy.core.window import Window
 from kivy.graphics import Rectangle, Color, Line
-from imslib.gfxutil import CRectangle
+from imslib.gfxutil import CRectangle, CLabelRect
 
 from audio_cue import AudioCue
 from sprite import Sprite
@@ -209,7 +209,6 @@ class SunRoom(Scene):
         self.blue_orb.cpos = (new_pos[0] + new_size[0] - 150, new_pos[1] + 200)
         self.green_orb.cpos = (new_pos[0] + new_size[0] - 100, new_pos[1] + 150)
         self.red_orb.cpos = (new_pos[0] + new_size[0] - 150, new_pos[1] + 100)
-
 
 class LaundryRoom(Scene):
     """
