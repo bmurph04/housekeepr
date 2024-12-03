@@ -69,7 +69,7 @@ class Player(object):
             self.active_scene.gem_start = hit_idx + 1
             self.audio_ctrl.set_mute(False)
             self.score += self.active_scene.on_gem_hit(hit_idx, self.hit_effect)
-            self.callback()
+            self.callback(self.gems[hit_idx])
             self.audio_ctrl.play_hit_fx(hit_fx[self.active_scene.name])
         else:
             self.audio_ctrl.play_miss_fx()

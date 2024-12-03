@@ -88,11 +88,24 @@ class GameScreen(Screen):
 
         self.on_resize((Window.width, Window.height))
 
-    def instantiate_screen_fx(self):
+    def instantiate_screen_fx(self, hit_gem):
+        #if self.player.active_scene.name == 
+
+        v_color = None
+        if hit_gem.g_lane == 0:
+            v_color = Color(0.02, 0.5, 0.8)
+        elif hit_gem.g_lane == 1:
+            v_color = Color(0.06, 0.83, 0.12)
+        elif hit_gem.g_lane == 2:
+            v_color = Color(0.83, 0.07, 0.21)
+        elif hit_gem.g_lane == 3:
+            v_color = Color(0.92, 0.79, 0.02)
+
         vignette = Vignette(
             (Window.width/2, Window.height/2),
             (Window.width, Window.height),
-            random_color=True,
+            color=v_color,
+            random_color=v_color is None,
             start_alpha=0.55,
             duration=1.1
         )
