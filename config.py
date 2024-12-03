@@ -24,6 +24,13 @@ lane_to_source = {
     6: 'data/images/shirt.png',
 }
 
+lane_to_color = {
+    0: (0.02, 0.5, 0.8),
+    1: (0.06, 0.83, 0.12),
+    2: (0.83, 0.07, 0.21),
+    3: (0.92, 0.79, 0.02)
+}
+
 # the order of the rooms in this list determines the order in which they are displayed
 level_data = {
     'lofi': ('data/audio/inoffensive-lofi.wav', {

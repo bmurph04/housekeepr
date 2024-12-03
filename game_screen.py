@@ -11,7 +11,7 @@ from kivy.graphics import Color, Line
 from kivy.core.window import Window
 from kivy.uix.label import Label
 
-from config import trash_limit
+from config import trash_limit, lane_to_color
 from audio_controller import AudioController
 from track import Track
 from player import Player
@@ -100,14 +100,8 @@ class GameScreen(Screen):
         #if self.player.active_scene.name == 
 
         v_color = None
-        if hit_gem.g_lane == 0:
-            v_color = Color(0.02, 0.5, 0.8)
-        elif hit_gem.g_lane == 1:
-            v_color = Color(0.06, 0.83, 0.12)
-        elif hit_gem.g_lane == 2:
-            v_color = Color(0.83, 0.07, 0.21)
-        elif hit_gem.g_lane == 3:
-            v_color = Color(0.92, 0.79, 0.02)
+        if hit_gem.g_lane in lane_to_color:
+            v_color = Color(*lane_to_color[hit_gem.g_lane])
 
         vignette = Vignette(
             (Window.width/2, Window.height/2),

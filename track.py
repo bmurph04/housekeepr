@@ -24,6 +24,7 @@ class Track(InstructionGroup):
         self.size = size
 
         self.lines = []
+        self.line_colors = []
 
         # Highlight the track boundaries
         self.border_color = Color(hsv=(0, 0, 1), a=0.05)
@@ -34,10 +35,10 @@ class Track(InstructionGroup):
         # Nowbar buttons
         self.buttons = buttons
         for i, b in enumerate(self.buttons):
-            line = Line(width=2)
-            self.lines.append(line)
-            self.add(Color(1, 1, 1))
-            self.add(line)
+            self.lines.append(Line(width=2))
+            self.line_colors.append(Color(1, 1, 1))
+            self.add(self.line_colors[-1])
+            self.add(self.lines[-1])
             self.add(b)
 
         # Gems

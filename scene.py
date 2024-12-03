@@ -7,7 +7,7 @@ from imslib.gfxutil import CRectangle, CLabelRect
 from audio_cue import AudioCue
 from sprite import Sprite
 from meter import Meter
-from config import SUN_ROOM, LAUNDRY_ROOM, LIVING_ROOM, trash_limit, lane_to_source
+from config import SUN_ROOM, LAUNDRY_ROOM, LIVING_ROOM, trash_limit, lane_to_source, lane_to_color
 
 
 class Scene():
@@ -209,6 +209,20 @@ class SunRoom(Scene):
         self.blue_orb.cpos = (new_pos[0] + new_size[0] - 150, new_pos[1] + 200)
         self.green_orb.cpos = (new_pos[0] + new_size[0] - 100, new_pos[1] + 150)
         self.red_orb.cpos = (new_pos[0] + new_size[0] - 150, new_pos[1] + 100)
+
+    def on_update(self, time, dt):
+        super(SunRoom, self).on_update(time, dt)
+
+        if self.gem_start >= len(self.gem_data):
+            return
+
+        cur_gem = self.gem_data[self.gem_start]
+        track = cur_gem[1]
+        if track in lane_to_color:
+            self.track.line_colors[0].rgb = lane_to_color[track]
+        else:
+            self.track.line_colors[0].rgb = (1, 1, 1)
+
 
 class LaundryRoom(Scene):
     """
