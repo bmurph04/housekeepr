@@ -17,6 +17,7 @@ class ButtonDisplay(InstructionGroup):
             self.size = (50, 50)
             self.ellipse = CEllipse(cpos=self.pos, size=self.size)
         self.color = Color(hsv=(.1, .2, 1))
+        self.old_color = None
         self.add(self.color)
         self.add(self.ellipse)
 
@@ -35,7 +36,7 @@ class ButtonDisplay(InstructionGroup):
 
     # back to normal state
     def on_button_up(self, button):
-        if button != self.key:
+        if button != self.key or self.old_color == None:
             return
 
         self.color.hsv = self.old_color
