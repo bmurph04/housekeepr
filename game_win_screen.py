@@ -13,21 +13,23 @@ class GameWinScreen(Screen):
         super(GameWinScreen, self).__init__(always_update=False, **kwargs)
         self.globals = globals
         self.level_name = level_name
-        self.info = CLabelRect(cpos=(0,0), text="You Win!")
-        self.score = CLabelRect(cpos=(0,0), text="Score")
+        self.info = CLabelRect(cpos=(0,0), text="You Win!", font_name="data/fonts/PixelifySans-VariableFont_wght.ttf")
+        self.score = CLabelRect(cpos=(0,0), text="Score", font_name="data/fonts/PixelifySans-VariableFont_wght.ttf")
 
-        self.font_sz = metrics.dp(20)
+        self.font_sz = metrics.dp(40)
         self.button_sz = metrics.dp(100)
         self.button_restart = Button(
             text='Restart',
             font_size=self.font_sz,
             size=(self.button_sz * 4, self.button_sz),
+            font_name="data/fonts/PixelifySans-VariableFont_wght.ttf"
         )
         self.button_restart.bind(on_release=lambda x: self.switch_screen(self.level_name))
         self.button_menu = Button(
             text='Menu',
             font_size=self.font_sz,
             size=(self.button_sz * 4, self.button_sz),
+            font_name="data/fonts/PixelifySans-VariableFont_wght.ttf"
         )
         self.button_menu.bind(on_release=lambda x: self.switch_screen("menu"))
 

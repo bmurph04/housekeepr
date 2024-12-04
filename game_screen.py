@@ -56,26 +56,26 @@ class GameScreen(Screen):
         self.canvas.add(self.beaver)
 
         if self.name == 'lofi':
-            self.instructions_text = CLabelRect(cpos=(0,0), text="Use the arrow keys to change the color of bober's prism\nPress the spacebar according to the high pitched audio cue")
+            self.instructions_text = CLabelRect(cpos=(0,0), text="Use the arrow keys to change the color of bober's prism\nPress the spacebar according to the high pitched audio cue", font_name="data/fonts/PixelifySans-VariableFont_wght.ttf")
         elif self.name == 'epiano':
-            self.instructions_text = CLabelRect(cpos=(0,0), text="Press the arrow keys to fold laundry\nEach item takes 7 ticks to reach bober")
+            self.instructions_text = CLabelRect(cpos=(0,0), text="Press the arrow keys to fold laundry\nEach item takes 7 ticks to reach bober", font_name="data/fonts/PixelifySans-VariableFont_wght.ttf")
         elif self.name == 'afx':
-            self.instructions_text = CLabelRect(cpos=(0,0), text="Listen carefully to the audio cue\nRepeat the rhythm by pressing the spacebar")
+            self.instructions_text = CLabelRect(cpos=(0,0), text="Listen carefully to the audio cue\nRepeat the rhythm by pressing the spacebar", font_name="data/fonts/PixelifySans-VariableFont_wght.ttf")
         elif self.name == 'misc':
-            self.instructions_text = CLabelRect(cpos=(0,0), text="Use 1, 2, 3 keys to switch between the different rooms!")
+            self.instructions_text = CLabelRect(cpos=(0,0), text="Use 1, 2, 3 keys to switch between the different rooms!", font_name="data/fonts/PixelifySans-VariableFont_wght.ttf")
         else:
             raise ValueError("Invalid level name")
         self.canvas.add(self.instructions_text)
 
         self.meter_text = None
         if self.name == 'lofi':
-            self.meter_text = CLabelRect(cpos=(0,0), text="Don't let the trash\nmeter fill up!")
+            self.meter_text = CLabelRect(cpos=(0,0), text="Don't let the trash\nmeter fill up!", font_name="data/fonts/PixelifySans-VariableFont_wght.ttf")
             self.canvas.add(self.meter_text)
 
         self.shadow_color = Color(0.2, 0.2, 0.2, 0.9)
-        self.shadow_text = CLabelRect(cpos=(0,0), text="Score", font_size=30)
+        self.shadow_text = CLabelRect(cpos=(0,0), text="Score", font_size=30, font_name="data/fonts/PixelifySans-VariableFont_wght.ttf")
         self.score_color = Color(1.0, 1.0, 1.0, 0.9)
-        self.score_text = CLabelRect(cpos=(0,0), text="Score", font_size=30)
+        self.score_text = CLabelRect(cpos=(0,0), text="Score", font_size=30, font_name="data/fonts/PixelifySans-VariableFont_wght.ttf")
         self.canvas.add(self.shadow_color)
         self.canvas.add(self.shadow_text)
         self.canvas.add(self.score_color)
