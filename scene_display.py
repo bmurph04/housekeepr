@@ -92,7 +92,7 @@ class SceneDisplay(InstructionGroup):
         
         if self.level_name == 'afx':
             if num_visible == 2:
-                self.incoming_scene_text = CLabelRect(text="Use number keys [1] [2] to switch scenes. keep an eye on the meters!", cpos=(Window.width/2, Window.height/2 + 100))
+                self.incoming_scene_text = CLabelRect(text="Use number keys [1] [2] to switch scenes. keep an eye on the meters!", font_name="data/fonts/PixelifySans-VariableFont_wght.ttf", cpos=(Window.width/2, Window.height/2 + 100))
                 self.add(self.incoming_scene_text)
 
         if reset_transition:
