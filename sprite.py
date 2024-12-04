@@ -107,4 +107,4 @@ class Sprite(InstructionGroup):
         else:
             self.frame = len(self.frames) - 1
         
-        self.sprite.source = self.frames[self.frame]
+        self.sprite.source = self.frames[min(self.frame, len(self.frames) - 1)]
