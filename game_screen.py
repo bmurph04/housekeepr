@@ -114,8 +114,9 @@ class GameScreen(Screen):
         self.vfx_anim_group.add(vignette)
 
         # TODO: revisit
-        #laser = Laser(random_color=True, start_alpha=0.6, duration=0.26)
-        #self.anim_group.add(laser)
+        current_btn_x, current_btn_y = self.scene_display.scenes[self.scene_display.active_scene].track.buttons[0].pos
+        laser = Laser(pos = (current_btn_x, Window.height/2), size=(100, Window.height), random_color=True, start_alpha=0.6, duration=0.26)
+        self.vfx_anim_group.add(laser)
 
     def on_enter(self):
         self.globals.audio_controller.set_bg_track(self.level_bg_track)
