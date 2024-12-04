@@ -115,7 +115,14 @@ class GameScreen(Screen):
 
         # TODO: revisit
         current_btn_x, current_btn_y = self.scene_display.scenes[self.scene_display.active_scene].track.buttons[0].pos
-        laser = Laser(pos = (current_btn_x, Window.height/2), size=(100, Window.height), random_color=True, start_alpha=0.6, duration=0.26)
+        laser = Laser(
+            pos=(current_btn_x, Window.height/2),
+            size=(100, Window.height),
+            color=v_color,
+            random_color=v_color is None,
+            start_alpha=0.6,
+            duration=0.26
+        )
         self.vfx_anim_group.add(laser)
 
     def on_enter(self):
