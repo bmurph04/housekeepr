@@ -40,7 +40,7 @@ class GameOverScreen(Screen):
         self.canvas.add(self.background)
         self.canvas.add(translucent)
         self.canvas.add(self.infobg)
-        self.canvas.add(Color(0.8, 0.1, 0.1))
+        self.canvas.add(Color(0.6, 0.1, 0.1))
         self.canvas.add(self.info)
         self.add_widget(self.button_restart)
         self.add_widget(self.button_menu)
