@@ -220,7 +220,7 @@ class GameScreen(Screen):
         self.instructions_text.cpos = (Window.width/2, Window.height - Window.height/8)
 
         if self.meter_text is not None:
-            self.meter_text.cpos = (Window.width/13, Window.height/3.5)
+            self.meter_text.set_pos((50, Window.height/3.4))
 
         shadow_offset = 2
         self.score_text.cpos = (Window.width/2, 100)

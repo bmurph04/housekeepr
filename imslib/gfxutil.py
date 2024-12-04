@@ -92,6 +92,16 @@ class CLabelRect(InstructionGroup):
         self.rect.texture = self.label.texture
         self.cpos = self.cpos  # to recompute rect pos
 
+    def set_pos(self, pos):
+        """
+        Set the position of the text.
+
+        :param cpos: The new (x,y) position for the text label.
+        """
+
+        self._cpos = (pos[0] + self.label.texture_size[0]*0.5, pos[1] + self.label.texture_size[1]*0.5)
+        self.rect.pos = pos
+
     def set_cpos(self, cpos):
         """
         Set the center position of the text.
