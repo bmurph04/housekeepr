@@ -18,13 +18,14 @@ class GameOverScreen(Screen):
         translucent.a = 0.7
         self.background = CRectangle(cpos=(Window.width/2, Window.height/2), csize=(Window.width, Window.height), source="./data/images/bg_lose.png") 
 
-        self.font_sz = metrics.dp(20)
+        self.font_sz = metrics.dp(40)
         self.button_sz = metrics.dp(100)
         self.button_restart = Button(
             text='Restart',
             font_size=self.font_sz,
             size=(self.button_sz * 4, self.button_sz),
             background_color=[0.4, 0.4, 0.4, 1],
+            font_name="data/fonts/PixelifySans-VariableFont_wght.ttf"
         )
         self.button_restart.bind(on_release=lambda x: self.switch_to(self.level_name))
         self.button_menu = Button(
@@ -32,6 +33,7 @@ class GameOverScreen(Screen):
             font_size=self.font_sz,
             size=(self.button_sz * 4, self.button_sz),
             background_color=[0.4, 0.4, 0.4, 1],
+            font_name="data/fonts/PixelifySans-VariableFont_wght.ttf"
         )
         self.button_menu.bind(on_release=lambda x: self.switch_to("menu"))
 

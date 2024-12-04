@@ -18,7 +18,9 @@ class MenuScreen(Screen):
         self.background.play()
         self.logo = CRectangle(csize=(668, 900), source="./data/images/housekeepr-logo2.png") 
         # self.logo = CRectangle(csize=(668, 900), source="./data/images/housekeepr-logo1.png") 
-        self.info = CLabelRect(cpos=(0, 0), text="listen and react to the audio cues to help bober the beaver clean up the house!")
+        self.info = CLabelRect(cpos=(0, 0), 
+                               text="listen and react to the audio cues to help bober the beaver clean up the house!", 
+                               font_name="data/fonts/PixelifySans-VariableFont_wght.ttf")
 
         self.font_sz = metrics.dp(20)
         self.button_sz = metrics.dp(60)
@@ -33,6 +35,8 @@ class MenuScreen(Screen):
             text='Lofi',
             font_size=self.font_sz,
             size=(self.button_sz * 2, self.button_sz),
+            background_color=[0.4, 0.4, 0.4, 1],
+            font_name="data/fonts/PixelifySans-VariableFont_wght.ttf"
         )
         self.button_lofi.bind(on_release=lambda x: self.switch_to("lofi"))
         
@@ -40,6 +44,8 @@ class MenuScreen(Screen):
             text='Epiano',
             font_size=self.font_sz,
             size=(self.button_sz * 2, self.button_sz),
+            background_color=[0.4, 0.4, 0.4, 1],
+            font_name="data/fonts/PixelifySans-VariableFont_wght.ttf"
         )
         self.button_epiano.bind(on_release=lambda x: self.switch_to("epiano"))
         
@@ -47,6 +53,8 @@ class MenuScreen(Screen):
             text='Afx',
             font_size=self.font_sz,
             size=(self.button_sz * 2, self.button_sz),
+            background_color=[0.4, 0.4, 0.4, 1],
+            font_name="data/fonts/PixelifySans-VariableFont_wght.ttf"
         )
         self.button_afx.bind(on_release=lambda x: self.switch_to("afx"))
         
@@ -54,6 +62,8 @@ class MenuScreen(Screen):
             text='Misc',
             font_size=self.font_sz,
             size=(self.button_sz * 2, self.button_sz),
+            background_color=[0.4, 0.4, 0.4, 1],
+            font_name="data/fonts/PixelifySans-VariableFont_wght.ttf"
         )
         self.button_misc.bind(on_release=lambda x: self.switch_to("misc"))
 

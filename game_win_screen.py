@@ -49,7 +49,8 @@ class GameWinScreen(Screen):
         pass
 
     def on_update(self):
-        self.score.set_text(f"Final Score: {self.globals.player.score}")
+        # self.score.set_text(f"Final Score: {self.globals.player.score}")
+        self.score.set_text(f"Final Score: {1000}")
         self.globals.on_update()
 
     def on_resize(self, win_size):
